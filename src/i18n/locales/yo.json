@@ -17,32 +17,99 @@
     "email": "Ímeèlì",
     "password": "Ọ̀rọ̀ Aṣínà",
     "name": "Orúkọ Kíkún",
+    "namePlaceholder": "Adé Adébáyọ̀",
     "isTeacher": "Èmi ni Olùkọ́",
     "forgot": "Gbàgbé Ọ̀rọ̀ Aṣínà?",
     "or": "tàbí",
     "withGoogle": "Tẹ̀síwájú pẹ̀lú Google",
-    "withFacebook": "Tẹ̀síwájú pẹ̀lú Facebook"
+    "withFacebook": "Tẹ̀síwájú pẹ̀lú Facebook",
+    "rememberMe": "Rántí mi",
+    "loginDescription": "Tẹ àwọn ìwé ẹ̀rí rẹ láti wọlé sí àkáùntì rẹ",
+    "signupDescription": "Ṣẹ̀dá àkáùntì láti bẹ̀rẹ̀ pẹ̀lú KoGidi",
+    "userType": "Èmi jẹ́",
+    "student": "Akẹ́kọ̀ọ́",
+    "teacher": "Olùkọ́",
+    "parent": "Òbí",
+    "creatingAccount": "Ń Ṣẹ̀dá Àkáùntì...",
+    "signingIn": "Ń Wọlé...",
+    "loginSuccess": "Ìwọlé Yọrísírere",
+    "welcomeBack": "Káàbọ̀ sí KoGidi!",
+    "signupSuccess": "Àkáùntì Ti Ṣẹ̀dá",
+    "accountCreated": "Àkáùntì KoGidi rẹ ti ṣẹ̀dá láyọrísí!"
   },
   "landing": {
     "hero": {
+      "badge": "EdTech Àkọ́kọ́ ní Nàìjíríà Láìlọ Íńtánẹ́ẹ̀tì",
       "title": "Kọ́ Láìsí Ìdíwọ́",
-      "subtitle": "Ilé-iṣẹ́ ẹ̀kọ́ láìní-íńtánẹ́ẹ̀tì àkọ́kọ́ ní Nàìjíríà pẹ̀lú aṣàrànwọ́ ohùn",
+      "subtitle": "Ilé-iṣẹ́ ẹ̀kọ́ àkọ́kọ́ láìlọ íńtánẹ́ẹ̀tì ní Nàìjíríà pẹ̀lú aṣàrànwọ́ ohùn tí ó ń kọ́ni ní èdè Gẹ̀ẹ́sì tí ó rọrùn",
       "cta": "Bẹ̀rẹ̀",
       "secondaryCta": "Kọ́ Si"
     },
+    "about": {
+      "title": "Kí Nìdí KoGidi?",
+      "description": "A ṣe àgbékalẹ̀ KoGidi pàtàkì fún àwọn akẹ́kọ̀ọ́ Nàìjíríà, tí ó ń bojútó àwọn ìṣòro pàtàkì tí wọ́n ní nínú ẹ̀kọ́.",
+      "nigerianEducation": "A kọ́ fún Àwọn Akẹ́kọ̀ọ́ Nàìjíríà",
+      "nigerianEducationText": "A ṣe àgbékalẹ̀ KoGidi pẹ̀lú àwọn akẹ́kọ̀ọ́ Nàìjíríà lọ́kàn, tí ó ń gbèrò àwọn ìṣòro pàtàkì tí wọ́n ní pẹ̀lú íńtánẹ́ẹ̀tì àìpé, ìṣòro iná, àti oríṣiríṣi èdè.",
+      "simplifiedEnglish": "Èdè Gẹ̀ẹ́sì Rọrùn",
+      "simplifiedEnglishText": "A lo èdè Gẹ̀ẹ́sì tí ó rọrùn àti àwọn àpẹẹrẹ èdè abínibí láti mú kí àwọn ero tó ṣòro rọrùn láti lóye, tí ó ń bá àyè tí ó wà láàrin ìlànà ẹ̀kọ́ káríayé àti àyíká abínibí mu.",
+      "watchVideo": "Wo Bí KoGidi Ṣe Ń Ṣiṣẹ́",
+      "students": "Àwọn Akẹ́kọ̀ọ́",
+      "teachers": "Àwọn Olùkọ́",
+      "schools": "Àwọn Ilé-ìwé"
+    },
     "features": {
+      "title": "Àwọn Ẹ̀yà Tí Ó Jẹ́ KoGidi Ṣe Pàtàkì",
+      "subtitle": "Ilé-iṣẹ́ wa pèsè àwọn irinṣẹ́ pàtàkì tí a ṣe pàtàkì fún àyíká ẹ̀kọ́ Nàìjíríà",
       "offline": {
         "title": "Kọ́ Láìní-íńtánẹ́ẹ̀tì",
-        "description": "Gba àwọn ẹ̀kọ́ sílẹ̀ kí o kọ́ láìní-íńtánẹ́ẹ̀tì"
+        "description": "Gba àwọn ẹ̀kọ́ sílẹ̀ kí o kọ́ láìní-íńtánẹ́ẹ̀tì. Gbogbo àkóónú wà ní offline lẹ́yìn ìgbà tí o bá ti gbà á sílẹ̀."
       },
       "voice": {
         "title": "Aṣàrànwọ́ Ohùn",
-        "description": "Béèrè àwọn ìbéèrè ní Gẹ̀ẹ́sì tàbí àwọn èdè abínibí"
+        "description": "Béèrè àwọn ìbéèrè ní Gẹ̀ẹ́sì tàbí àwọn èdè abínibí Nàìjíríà kí o gba ìdáhùn lẹ́sẹ̀kẹsẹ̀."
       },
       "progress": {
         "title": "Tẹ̀lé Ìlọsíwájú",
-        "description": "Wo ìrìn-àjò ẹ̀kọ́ rẹ pẹ̀lú àwọn ìyẹ̀wò àti àmì"
+        "description": "Wo ìrìn-àjò ẹ̀kọ́ rẹ pẹ̀lú àwọn chaati tó wúni lórí, àwọn àmì tí o gbà, àti ìṣàkóso òdiwọ̀n."
       }
+    },
+    "stories": {
+      "title": "Àwọn Ìtàn Oníṣẹ́",
+      "subtitle": "Gbọ́ láti ọwọ́ àwọn akẹ́kọ̀ọ́, olùkọ́ àti àwọn òbí tí ń lo KoGidi jákèjádò Nàìjíríà",
+      "student": "Akẹ́kọ̀ọ́",
+      "teacher": "Olùkọ́",
+      "parent": "Òbí",
+      "student1Quote": "KoGidi ràn mí lọ́wọ́ láti lóye àwọn ero iṣirò tí mo ti ń bá wá ìjà fún ọ̀pọ̀lọpọ̀ ọdún. Aṣàrànwọ́ ohùn náà ṣàlàyé àwọn nǹkan ní èdè Gẹ̀ẹ́sì rọrùn tí mo lè lóye.",
+      "student1Benefit": "Láti D di B+ nínú Mathematiki láàrin ìgbà kan",
+      "student2Quote": "Mo fẹ́ràn pé mo lè gba gbogbo àwọn ẹ̀kọ́ mi sílẹ̀ nígbà tí mo wà ní ilé-ìwé kí n sì lè kàwé ní ilé páàpáà láìní dátà. Àwọn ìdánwò ìgbéléwọ̀n ń ràn mí lọ́wọ́ láti múra sílẹ̀ fún ìdánwò.",
+      "student2Benefit": "Lè kàwé nígbàkúgbà, páàpáà láìní iná pẹ̀lú fóònù rẹ̀",
+      "teacherQuote": "KoGidi ti yí bí mo ṣe ń kọ́ni padà. Àwọn àlàyé èdè Gẹ̀ẹ́sì rọrùn ń ran àwọn akẹ́kọ̀ọ́ mi lọ́wọ́ láti mọ kíákíá àwọn ero tí ó ṣòro, mo sì lè ṣàkóso ìlọsíwájú wọn.",
+      "teacherBenefit": "Fífipamọ́ ju wákàtí 5 lọ lọ́sẹ̀ fún ìmúrasílẹ̀ ẹ̀kọ́ àti ìdáámọ̀",
+      "parentQuote": "Bí òbí tí ó máa ń ṣiṣẹ́ púpọ̀, mo yín pé KoGidi ń ràn mí lọ́wọ́ láti ṣàkóso ìlọsíwájú ẹ̀kọ́ àwọn ọmọ mi. Aṣàrànwọ́ ohùn náà ń dáhùn àwọn ìbéèrè wọn nígbà tí mi kò bá wà.",
+      "parentBenefit": "Àwọn márákì àwọn ọmọ dàgbà sí 30% ní oṣù mẹ́ta àkọ́kọ́"
+    },
+    "benefits": {
+      "simplified": "Àwọn àlàyé èdè Gẹ̀ẹ́sì rọrùn tí ó ń bú àwọn akòrí tí ó ṣòro sí èdè tí ó rọrùn láti lóye",
+      "offline": "Iṣẹ́ offline 100% lẹ́yìn tí a bá ti gba àkóónú sílẹ̀, páàpáà láìní íńtánẹ́ẹ̀tì",
+      "voice": "Aṣàrànwọ́ ohùn tí ó gbọ́ àwọn síńbọ̀l Nàìjíríà tí ó sì ń dáhùn ní oríṣiríṣi èdè",
+      "progress": "Ìṣàkóso ìlọsíwájú tó péye pẹ̀lú ìdáhùn àti àwọn ìbàáṣe tí a ṣe pàtàkì fún ẹni kọ̀ọ̀kan",
+      "localized": "Àkóónú tí ó lọ pẹ̀lú àwọn ìlànà ẹ̀kọ́ Nàìjíríà àti àṣà",
+      "affordable": "Owó tí ó wọ̀ṣẹ́ pẹ̀lú àwọn àṣàyàn fún ilé-ìwé, ìdílé, àti àwọn akẹ́kọ̀ọ́ kọ̀ọ̀kan"
+    },
+    "howItWorks": {
+      "title": "Bí KoGidi Ṣe Ń Ṣiṣẹ́",
+      "subtitle": "Bíbẹ̀rẹ̀ pẹ̀lú KoGidi rọrùn púpọ̀",
+      "step1Title": "Gba Àkóónú Sílẹ̀",
+      "step1Text": "Gba àwọn ẹ̀kọ́, fídíò, àti àwọn iṣẹ́ ṣíṣe sílẹ̀ nígbà tí o bá ní íńtánẹ́ẹ̀tì",
+      "step2Title": "Kọ́ & Ṣe Ìgbéléwọ̀n",
+      "step2Text": "Kàwé nígbàkúgbà, níbikíbi - pẹ̀lú tàbí láìpẹ̀lú íńtánẹ́ẹ̀tì. Béèrè ìrànlọ́wọ́ láti ọwọ́ aṣàrànwọ́ ohùn",
+      "step3Title": "Ṣàkóso Ìlọsíwájú",
+      "step3Text": "Ṣàkóso ìdàgbàsókè rẹ pẹ̀lú àwọn ìtúpalẹ̀ tí ó péye àti àwọn àmì àṣeyọrí"
+    },
+    "cta": {
+      "title": "Ṣe O Ti Múra Láti Bẹ̀rẹ̀ Kíkọ́?",
+      "subtitle": "Darapọ̀ mọ́ ẹgbẹẹgbẹ̀rún àwọn akẹ́kọ̀ọ́ Nàìjíríà tí wọ́n ti ń lo KoGidi láti kọ́ níbikíbi, nígbàkúgbà, páàpáà láìní íńtánẹ́ẹ̀tì.",
+      "buttonText": "Bẹ̀rẹ̀ Lónìí"
     },
     "footer": {
       "download": "Gba App",

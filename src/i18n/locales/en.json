@@ -17,32 +17,99 @@
     "email": "Email",
     "password": "Password",
     "name": "Full Name",
+    "namePlaceholder": "John Doe",
     "isTeacher": "I'm a Teacher",
     "forgot": "Forgot Password?",
     "or": "or",
     "withGoogle": "Continue with Google",
-    "withFacebook": "Continue with Facebook"
+    "withFacebook": "Continue with Facebook",
+    "rememberMe": "Remember me",
+    "loginDescription": "Enter your credentials to access your account",
+    "signupDescription": "Create an account to get started with KoGidi",
+    "userType": "I am a",
+    "student": "Student",
+    "teacher": "Teacher",
+    "parent": "Parent",
+    "creatingAccount": "Creating Account...",
+    "signingIn": "Signing In...",
+    "loginSuccess": "Login Successful",
+    "welcomeBack": "Welcome back to KoGidi!",
+    "signupSuccess": "Account Created",
+    "accountCreated": "Your KoGidi account has been successfully created!"
   },
   "landing": {
     "hero": {
+      "badge": "Nigeria's First Offline EdTech",
       "title": "Learn Without Limits",
-      "subtitle": "Nigeria's first offline-first learning platform with voice assistant",
+      "subtitle": "Nigeria's first offline-first learning platform with voice assistant that teaches in simplified English",
       "cta": "Get Started",
       "secondaryCta": "Learn More"
     },
+    "about": {
+      "title": "Why KoGidi?",
+      "description": "KoGidi is designed specifically for Nigerian students, addressing the unique challenges they face in education.",
+      "nigerianEducation": "Built for Nigerian Students",
+      "nigerianEducationText": "KoGidi was built with Nigerian students in mind, considering the unique challenges they face including intermittent internet access, power issues, and diverse language backgrounds.",
+      "simplifiedEnglish": "Simplified English",
+      "simplifiedEnglishText": "We use simplified English and local language examples to make complex concepts easy to understand, bridging the gap between international curriculum standards and local context.",
+      "watchVideo": "Watch How KoGidi Works",
+      "students": "Students",
+      "teachers": "Teachers",
+      "schools": "Schools"
+    },
     "features": {
+      "title": "Features That Make KoGidi Special",
+      "subtitle": "Our platform offers unique tools designed specifically for the Nigerian educational context",
       "offline": {
         "title": "Learn Offline",
-        "description": "Download lessons and learn even without internet"
+        "description": "Download lessons and learn even without internet. All content is available offline once downloaded."
       },
       "voice": {
         "title": "Voice Assistant",
-        "description": "Ask questions in English or local languages"
+        "description": "Ask questions in English or local Nigerian languages and get immediate answers."
       },
       "progress": {
         "title": "Track Progress",
-        "description": "See your learning journey with charts and badges"
+        "description": "See your learning journey with interactive charts, earned badges, and milestone tracking."
       }
+    },
+    "stories": {
+      "title": "User Stories",
+      "subtitle": "Hear from students, teachers and parents using KoGidi across Nigeria",
+      "student": "Student",
+      "teacher": "Teacher",
+      "parent": "Parent",
+      "student1Quote": "KoGidi helped me understand math concepts I struggled with for years. The voice assistant explains things in simple English I can understand.",
+      "student1Benefit": "Improved from D to B+ in Mathematics within one term",
+      "student2Quote": "I love that I can download all my lessons when I'm at school and study at home even without data. The practice quizzes help me prepare for exams.",
+      "student2Benefit": "Can study anytime, even without electricity using her phone",
+      "teacherQuote": "KoGidi has transformed how I teach. The simplified English explanations help my students grasp difficult concepts quickly, and I can track their progress.",
+      "teacherBenefit": "Saving 5+ hours weekly on lesson preparation and grading",
+      "parentQuote": "As a busy parent, I appreciate how KoGidi helps me monitor my children's learning progress. The voice assistant answers their questions when I'm not available.",
+      "parentBenefit": "Children's grades improved by 30% in the first 3 months"
+    },
+    "benefits": {
+      "simplified": "Simplified English explanations that break down complex topics into easy-to-understand language",
+      "offline": "100% offline functionality once content is downloaded, even without internet access",
+      "voice": "Voice assistant that understands Nigerian accents and responds in multiple languages",
+      "progress": "Comprehensive progress tracking with personalized feedback and suggestions",
+      "localized": "Content aligned with Nigerian curriculum standards and cultural context",
+      "affordable": "Affordable pricing with options for schools, families, and individual students"
+    },
+    "howItWorks": {
+      "title": "How KoGidi Works",
+      "subtitle": "Getting started with KoGidi is simple",
+      "step1Title": "Download Content",
+      "step1Text": "Download lessons, videos, and exercises when you have internet access",
+      "step2Title": "Learn & Practice",
+      "step2Text": "Study anytime, anywhere - with or without internet. Ask the voice assistant for help",
+      "step3Title": "Track Progress",
+      "step3Text": "Monitor your improvement with detailed analytics and achievement badges"
+    },
+    "cta": {
+      "title": "Ready to Start Learning?",
+      "subtitle": "Join thousands of Nigerian students already using KoGidi to learn anytime, anywhere, even without internet access.",
+      "buttonText": "Get Started Today"
     },
     "footer": {
       "download": "Download App",

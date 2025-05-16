@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAppContext } from '@/contexts/AppContext';
+import { toast } from "@/components/ui/use-toast";
 
 interface LoginFormProps {
   onSuccess: () => void;
@@ -33,6 +34,11 @@ const LoginForm = ({ onSuccess }: LoginFormProps) => {
     
     try {
       await login(email, password);
+      toast({
+        title: t('auth.loginSuccess'),
+        description: t('auth.welcomeBack'),
+        variant: "default",
+      });
       onSuccess();
     } catch (err) {
       setError('Invalid email or password');
@@ -78,13 +84,13 @@ const LoginForm = ({ onSuccess }: LoginFormProps) => {
           checked={rememberMe} 
           onCheckedChange={(checked) => setRememberMe(!!checked)} 
         />
-        <Label htmlFor="remember-me" className="text-sm">Remember me</Label>
+        <Label htmlFor="remember-me" className="text-sm">{t('auth.rememberMe')}</Label>
       </div>
       
       {error && <p className="text-sm text-destructive">{error}</p>}
       
-      <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? 'Signing In...' : t('auth.login')}
+      <Button type="submit" variant="brand" className="w-full" disabled={isLoading}>
+        {isLoading ? t('auth.signingIn') : t('auth.login')}
       </Button>
       
       <div className="relative my-4">

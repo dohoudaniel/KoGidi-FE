@@ -17,38 +17,79 @@
     "email": "Imel",
     "password": "Kalmar Sirri",
     "name": "Suna Cikakke",
+    "namePlaceholder": "Aminu Ibrahim",
     "isTeacher": "Ni Malami Ne",
     "forgot": "An Manta Kalmar Sirri?",
     "or": "ko",
     "withGoogle": "Ci Gaba da Google",
-    "withFacebook": "Ci Gaba da Facebook"
+    "withFacebook": "Ci Gaba da Facebook",
+    "rememberMe": "Tuna da ni",
+    "loginDescription": "Shigar da takaddun shaida don shiga asusunka",
+    "signupDescription": "Ƙirƙiri asusu don fara amfani da KoGidi",
+    "userType": "Ni ne",
+    "student": "Ɗalibi",
+    "teacher": "Malami",
+    "parent": "Uba/Uwa",
+    "creatingAccount": "Ana Ƙirƙirar Asusu...",
+    "signingIn": "Ana Shiga...",
+    "loginSuccess": "An Yi Nasarar Shiga",
+    "welcomeBack": "Barka da dawowa zuwa KoGidi!",
+    "signupSuccess": "An Ƙirƙiri Asusu",
+    "accountCreated": "An yi nasarar ƙirƙirar asusun KoGidi na ka!"
   },
   "landing": {
     "hero": {
+      "badge": "EdTech Na Farko A Najeriya Da Ba Ya Buƙatar Intanet",
       "title": "Koyi Ba Tare Da Iyaka Ba",
-      "subtitle": "Filatfom na farko a Najeriya don koyo ba tare da intanet ba tare da mataimaki na murya",
+      "subtitle": "Filatfom na farko a Najeriya don koyo ba tare da intanet ba tare da mataimaki na murya wanda ke koyarwa a cikin Turanci mai sauki",
       "cta": "Fara",
       "secondaryCta": "Kara Koyo"
     },
     "features": {
+      "title": "Abubuwan Da Suka Sa KoGidi Ya Zama Na Musamman",
+      "subtitle": "Dandamalin mu yana ba da kayan aiki na musamman da aka tsara musamman don yanayin ilimi na Najeriya",
       "offline": {
         "title": "Koyi Ba Tare Da Intanet Ba",
-        "description": "Sauke darussa kuma koyi ko ba intanet"
+        "description": "Sauke darussa kuma koyi ko ba intanet. Duk abinda ake bukata yana samuwa bayan an sauke shi."
       },
       "voice": {
         "title": "Mataimaki Na Murya",
-        "description": "Tambaya a Turanci ko harsuna na gida"
+        "description": "Tambaya a Turanci ko harsuna na gida na Najeriya kuma sami amsa nan take."
       },
       "progress": {
         "title": "Bi Ci Gaba",
-        "description": "Dubi tafiyar koyo taka ta hanyar tsarin da alamomi"
+        "description": "Dubi tafiyar koyo taka ta hanyar tsarin ma'amala, alamomi na nasara, da kuma abubuwan da aka cim ma."
       }
     },
-    "footer": {
-      "download": "Sauke App",
-      "contact": "Tuntube Mu",
-      "social": "Bi Mu",
-      "copyright": "© 2023 KoGidi. Duk'hakkin mallaka."
+    "stories": {
+      "title": "Labaran Masu Amfani",
+      "subtitle": "Ji daga bakin ɗalibai, malamai da iyaye masu amfani da KoGidi a duk faɗin Najeriya",
+      "student": "Ɗalibi",
+      "teacher": "Malami",
+      "parent": "Uba/Uwa",
+      "student1Quote": "KoGidi ya taimaka min fahimci abubuwan lissafi da na yi kokari da su shekaru da yawa. Mataimaki na murya ya bayyana abubuwa a cikin Turanci mai sauki wanda nake iya fahimta.",
+      "student1Benefit": "Ya inganta daga D zuwa B+ a Lissafi a cikin wani kashi guda",
+      "student2Quote": "Ina son yadda nake iya sauke duk darussa na lokacin da nake makaranta kuma na yi karatu a gida ko ba tare da samar da data ba. Gwaje-gwajen horarwa suna taimaka min shirin jarrabawa.",
+      "student2Benefit": "Ya iya karatun komai lokaci, har ma babu wutar lantarki ta hanyar amfani da wayarta",
+      "teacherQuote": "KoGidi ya canza yadda nake koyarwa. Bayanan Turanci mai sauki suna taimakawa ɗalibaina fahimci abubuwan da suka fi wuya cikin sauri, kuma ina iya bin ci gaba dinsu.",
+      "teacherBenefit": "Ajiye fiye da awa 5 a kowane sati akan shirya darussa da kuma ƙididdiga",
+      "parentQuote": "A matsayin uba/uwa mai aiki sosai, na gode yadda KoGidi ke taimaka min lura da ci gaban koyon 'ya'yana. Mataimaki na murya yana amsa tambayoyinsu lokacin da ba ni nan.",
+      "parentBenefit": "Alamomin yaran sun inganta da kashi 30% a cikin watanni uku na farko"
+    },
+    "howItWorks": {
+      "title": "Yadda KoGidi Ke Aiki",
+      "subtitle": "Farawa da KoGidi mai sauki ne",
+      "step1Title": "Sauke Abinda Ake Buƙata",
+      "step1Text": "Sauke darussa, bidiyo, da ayyuka lokacin da kake da haɗin intanet",
+      "step2Title": "Koyi & Yi Aiki",
+      "step2Text": "Karatu a kowane lokaci, a ko'ina - tare ko babu intanet. Tambayi mataimaki na murya don taimako",
+      "step3Title": "Bi Ci Gaba",
+      "step3Text": "Duba ingantawa taka da ƙididdigar dalla-dalla da kuma alamun nasara"
+    },
+    "cta": {
+      "title": "Shin Ka Shirya Don Fara Koyo?",
+      "subtitle": "Haɗa kai tare da dubbai na ɗalibai Najeriya da suka riga suna amfani da KoGidi don koyo a kowane lokaci, a ko'ina, har ma babu haɗin intanet.",
+      "buttonText": "Fara Yau"
     }
   },
   "dashboard": {

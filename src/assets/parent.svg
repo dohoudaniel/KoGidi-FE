@@ -1,0 +1,15 @@
+
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="100" fill="#CADAD1"/>
+  <circle cx="70" cy="80" r="30" fill="#EBA237"/>
+  <circle cx="130" cy="80" r="30" fill="#1E4B68"/>
+  <path d="M40 180C40 147.909 53.8629 122 70 122C86.1371 122 100 147.909 100 180" stroke="#EBA237" stroke-width="10"/>
+  <path d="M100 180C100 147.909 113.863 122 130 122C146.137 122 160 147.909 160 180" stroke="#1E4B68" stroke-width="10"/>
+  <rect x="60" y="70" width="6" height="10" rx="2" fill="white"/>
+  <rect x="74" y="70" width="6" height="10" rx="2" fill="white"/>
+  <rect x="120" y="70" width="6" height="10" rx="2" fill="white"/>
+  <rect x="134" y="70" width="6" height="10" rx="2" fill="white"/>
+  <path d="M65 90C65 90 67 95 70 95C73 95 75 90 75 90" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M125 90C125 90 127 95 130 95C133 95 135 90 135 90" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <path d="M85 100L115 100" stroke="#CADAD1" stroke-width="3"/>
+</svg>

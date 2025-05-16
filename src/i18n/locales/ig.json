@@ -17,38 +17,79 @@
     "email": "Email",
     "password": "Paswọọdụ",
     "name": "Aha Zuru Ezu",
+    "namePlaceholder": "Chukwu Nneka",
     "isTeacher": "Abụ m Onye Nkuzi",
     "forgot": "Chefuru Paswọọdụ?",
     "or": "ma ọ bụ",
     "withGoogle": "Gaa n'ihu na Google",
-    "withFacebook": "Gaa n'ihu na Facebook"
+    "withFacebook": "Gaa n'ihu na Facebook",
+    "rememberMe": "Cheta m",
+    "loginDescription": "Tinye akwukwo ikike gị maka ịbanye na akaụntụ gị",
+    "signupDescription": "Mepụta akaụntụ ịmalite na KoGidi",
+    "userType": "Abụ m",
+    "student": "Nwa akwụkwọ",
+    "teacher": "Onye nkuzi",
+    "parent": "Nne/Nna",
+    "creatingAccount": "Na-emepụta Akaụntụ...",
+    "signingIn": "Na-abanye...",
+    "loginSuccess": "Mbanye Gara Nke Ọma",
+    "welcomeBack": "Nnọọ ọzọ na KoGidi!",
+    "signupSuccess": "Emepụtara Akaụntụ",
+    "accountCreated": "Emepụtara akaụntụ KoGidi gị nke ọma!"
   },
   "landing": {
     "hero": {
+      "badge": "Nke Mbụ EdTech Na Naịjirịa nwere ike iṅụọrụ enweghị ịntanetị",
       "title": "Mụta N'enweghị Oke",
-      "subtitle": "Platfọm mmụta mbụ na-anaghị achọ ịntanetị na Naịjịrịa nwere enyemaka olu",
+      "subtitle": "Platfọm mmụta mbụ na Naịjirịa nke na-anaghị achọ ịntanetị nwere enyemaka olu nke na-akụzi n'asụsụ Bekee dị mfe",
       "cta": "Bido",
       "secondaryCta": "Mụta Karịa"
     },
     "features": {
+      "title": "Ihe Ndị Mere KoGidi Pụrụ Iche",
+      "subtitle": "Platform anyị na-enye ngwaọrụ pụrụ iche nke ekere maka ihe gbasara mmụta na Naịjirịa",
       "offline": {
         "title": "Mụta N'enweghị Ịntanetị",
-        "description": "Budata ihe ọmụmụ wee mụta ọbụlagodị n'enweghị ịntanetị"
+        "description": "Budata ihe ọmụmụ wee mụta ọbụlagodị n'enweghị ịntanetị. Ihe niile dị mgbe ị budata ha."
       },
       "voice": {
         "title": "Enyemaka Olu",
-        "description": "Jụọ ajụjụ n'asụsụ Bekee ma ọ bụ asụsụ obodo"
+        "description": "Jụọ ajụjụ n'asụsụ Bekee ma ọ bụ asụsụ obodo Naịjirịa nwe ma nata azịza ozugbo."
       },
       "progress": {
         "title": "Chọpụta Ọganihu",
-        "description": "Hụ njem ọmụmụ gị site na chaatị na badji"
+        "description": "Hụ njem ọmụmụ gị site na chaatị ntụgharị, badji nriteụwa, na ntụle ntozu."
       }
     },
-    "footer": {
-      "download": "Budata Ngwa",
-      "contact": "Kpọtụrụ Anyị",
-      "social": "Soro Anyị",
-      "copyright": "© 2023 KoGidi. Ikike niile echekwabara."
+    "stories": {
+      "title": "Akụkọ Ndị Ọrụ",
+      "subtitle": "Gee ntị ebe ndị nwa akwụkwọ, ndị nkuzi na ndị nne na nna na-eji KoGidi na Naịjirịa",
+      "student": "Nwa Akwụkwọ",
+      "teacher": "Onye Nkuzi",
+      "parent": "Nne/Nna",
+      "student1Quote": "KoGidi nyeere m aka ịghọta echiche mgbakọ na mwepụ m na-alụ ọgụ maka ọtụtụ afọ. Enyemaka olu na-akọwa ihe n'asụsụ Bekee dị mfe m nwere ike ịghọta.",
+      "student1Benefit": "Gbanwere site na D ruo B+ na Mgbakọ na mwepụ n'ime otu agba",
+      "student2Quote": "Ahụrụ m n'anya na m nwere ike ibudata ihe ọmụmụ m niile mgbe m nọ n'ụlọ akwụkwọ ma mụrụ n'ụlọ ọbụlagodi n'enweghị data. Ajụjụ omume na-enyere m aka maka njikere maka ule.",
+      "student2Benefit": "Nwere ike ịgụ akwụkwọ n'oge ọbụla, ọbụlagodi n'enweghị ọkụ na-eji ekwentị ya",
+      "teacherQuote": "KoGidi agbanweela ka m si akụzi. Nkọwa asụsụ Bekee dị mfe na-enyere ndị mmụta m aka ịghọta echiche siri ike ngwa ngwa, ma m nwere ike ịtụle ọganihu ha.",
+      "teacherBenefit": "Na-ezopu ihe karịrị elekere 5 kwa izu na njikere maka ihe ọmụmụ na ndetuta",
+      "parentQuote": "Dịka nne na-arụsi ọrụ ike, ahụrụ m ụtọ maka otú KoGidi si enyere m aka ịtụle ọganihu mmụta ụmụ m. Enyemaka olu na-aza ajụjụ ha mgbe m nọghị.",
+      "parentBenefit": "Akara ụmụaka gbasara elu site na 30% n'ime ọnwa atọ mbụ"
+    },
+    "howItWorks": {
+      "title": "Otú KoGidi Si Arụ Ọrụ",
+      "subtitle": "Ịmalite na KoGidi dị mfe",
+      "step1Title": "Budata Ihe Niile",
+      "step1Text": "Budata ihe ọmụmụ, vidio, na ihe omume mgbe ị nwere ịntanetị",
+      "step2Title": "Mụta & Mee Omume",
+      "step2Text": "Gụọ akwụkwọ n'oge ọbụla, ebe ọbụla - jiri ma ọ bụ n'ejighị ịntanetị. Jụọ enyemaka olu maka enyemaka",
+      "step3Title": "Tụle Ọganihu",
+      "step3Text": "Nyocha mmelite gị site na nnyocha zuru ezu na badji nrite"
+    },
+    "cta": {
+      "title": "Ị Kwadola Imaara Ịmụta?",
+      "subtitle": "Soro ọtụtụ puku ndị mmụta Naịjirịa na-eji KoGidi emụta n'oge ọbụla, ebe ọbụla, ọbụlagodi n'enweghị ịntanetị.",
+      "buttonText": "Malite Taa"
     }
   },
   "dashboard": {

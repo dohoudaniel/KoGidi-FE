@@ -25,71 +25,88 @@ export default {
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
+				
+				// KoGidi brand colors
+				kogidi: {
+					dark: '#1E4B68',   // Main wordmark
+					light: '#CADAD1',  // Soft background fill
+					teal: '#6D9F9A',   // Secondary panels/buttons
+					green: '#1B9655',  // Brand buttons, success accents
+					gold: '#EBA237',   // CTAs, warning highlights
+					red: '#D84545',    // Error messages, urgent alerts
+				},
+				
 				primary: {
-					DEFAULT: '#2E7D32',
+					DEFAULT: '#1B9655', // Green as primary
 					foreground: '#ffffff',
-					50: '#e8f5e9',
-					100: '#c8e6c9',
-					200: '#a5d6a7',
-					300: '#81c784',
-					400: '#66bb6a',
-					500: '#2E7D32',
-					600: '#388e3c',
-					700: '#1b5e20',
-					800: '#2e7d32',
-					900: '#1b5e20',
+					50: '#e8f5ee',
+					100: '#c8e6d5',
+					200: '#a5d6b9',
+					300: '#81c79d',
+					400: '#5db880',
+					500: '#1B9655',
+					600: '#188c4f',
+					700: '#147a45',
+					800: '#0f683b',
+					900: '#095631',
+				},
+				secondary: {
+					DEFAULT: '#6D9F9A',
+					foreground: '#ffffff',
+					50: '#edf3f3',
+					100: '#d1e3e1',
+					200: '#b3d2ce',
+					300: '#94c1bb',
+					400: '#6D9F9A',
+					500: '#5c8e89',
+					600: '#4c7d78',
+					700: '#3d6c67',
+					800: '#345b56',
+					900: '#2a4945',
 				},
 				accent: {
-					yellow: {
-						DEFAULT: '#FBC02D',
-						50: '#fffde7',
-						100: '#fff9c4',
-						200: '#fff59d',
-						300: '#fff176',
-						400: '#ffee58',
-						500: '#FBC02D',
-						600: '#fdd835',
-						700: '#fbc02d',
-						800: '#f9a825',
-						900: '#f57f17',
-					},
-					blue: {
-						DEFAULT: '#0288D1',
-						50: '#e1f5fe',
-						100: '#b3e5fc',
-						200: '#81d4fa',
-						300: '#4fc3f7',
-						400: '#29b6f6',
-						500: '#0288D1',
-						600: '#039be5',
-						700: '#0288d1',
-						800: '#0277bd',
-						900: '#01579b',
-					}
+					DEFAULT: '#EBA237',
+					foreground: '#1E4B68',
+					50: '#fef6eb',
+					100: '#fdebd0',
+					200: '#f7d7a5',
+					300: '#f2c27a',
+					400: '#EBA237',
+					500: '#e58e23',
+					600: '#d47a1a',
+					700: '#bd6613',
+					800: '#9a5211',
+					900: '#77400e',
+				},
+				destructive: {
+					DEFAULT: '#D84545',
+					foreground: '#ffffff',
+					50: '#fbeaea',
+					100: '#f5cccc',
+					200: '#ee9d9d',
+					300: '#e76f6f',
+					400: '#D84545',
+					500: '#c33636',
+					600: '#ad292a',
+					700: '#971f21',
+					800: '#81191b',
+					900: '#6b1415',
+				},
+				muted: {
+					DEFAULT: '#CADAD1',
+					foreground: '#1E4B68',
+				},
+				popover: {
+					DEFAULT: '#ffffff',
+					foreground: '#1E4B68',
+				},
+				card: {
+					DEFAULT: '#ffffff',
+					foreground: '#1E4B68',
 				},
 				neutral: {
 					light: '#F5F5F5',
 					dark: '#424242',
-				},
-				secondary: {
-					DEFAULT: 'hsl(var(--secondary))',
-					foreground: 'hsl(var(--secondary-foreground))'
-				},
-				destructive: {
-					DEFAULT: 'hsl(var(--destructive))',
-					foreground: 'hsl(var(--destructive-foreground))'
-				},
-				muted: {
-					DEFAULT: 'hsl(var(--muted))',
-					foreground: 'hsl(var(--muted-foreground))'
-				},
-				popover: {
-					DEFAULT: 'hsl(var(--popover))',
-					foreground: 'hsl(var(--popover-foreground))'
-				},
-				card: {
-					DEFAULT: 'hsl(var(--card))',
-					foreground: 'hsl(var(--card-foreground))'
 				},
 			},
 			fontFamily: {
@@ -126,12 +143,17 @@ export default {
 					'0%': { opacity: '0' },
 					'100%': { opacity: '1' },
 				},
+				'float': {
+					'0%, 100%': { transform: 'translateY(0)' },
+					'50%': { transform: 'translateY(-5px)' },
+				},
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'pulse-light': 'pulse-light 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
 				'fade-in': 'fade-in 0.5s ease-out',
+				'float': 'float 3s ease-in-out infinite',
 			},
 			backgroundImage: {
 				'adire-pattern': "url('/src/assets/adire-pattern.svg')",

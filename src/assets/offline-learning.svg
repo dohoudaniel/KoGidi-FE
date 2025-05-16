@@ -1,0 +1,19 @@
+
+<svg width="150" height="150" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="75" cy="75" r="75" fill="#CADAD1" fill-opacity="0.5"/>
+  <rect x="35" y="35" width="80" height="60" rx="5" fill="#6D9F9A"/>
+  <rect x="45" y="45" width="60" height="40" rx="2" fill="white"/>
+  <rect x="55" y="55" width="40" height="5" rx="1" fill="#1E4B68"/>
+  <rect x="55" y="65" width="40" height="5" rx="1" fill="#1E4B68"/>
+  <rect x="55" y="75" width="20" height="5" rx="1" fill="#1E4B68"/>
+  <path d="M65 105L45 115H105L85 105" stroke="#1B9655" stroke-width="3"/>
+  <path d="M55 115H95" stroke="#1B9655" stroke-width="3"/>
+  <circle cx="115" cy="45" r="10" fill="#EBA237"/>
+  <path d="M115 45L125 35" stroke="#EBA237" stroke-width="2"/>
+  <path d="M115 45L105 35" stroke="#EBA237" stroke-width="2"/>
+  <path d="M115 45L125 55" stroke="#EBA237" stroke-width="2"/>
+  <path d="M115 45L105 55" stroke="#EBA237" stroke-width="2"/>
+  <line x1="25" y1="105" x2="35" y2="105" stroke="#6D9F9A" stroke-width="3" stroke-linecap="round"/>
+  <line x1="20" y1="95" x2="35" y2="95" stroke="#6D9F9A" stroke-width="3" stroke-linecap="round"/>
+  <line x1="25" y1="85" x2="35" y2="85" stroke="#6D9F9A" stroke-width="3" stroke-linecap="round"/>
+</svg>

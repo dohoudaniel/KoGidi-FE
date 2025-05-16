@@ -4,18 +4,21 @@ import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { toast } from "@/components/ui/use-toast";
 
 interface SignupFormProps {
   onSuccess: () => void;
 }
+
+type UserType = 'student' | 'teacher' | 'parent';
 
 const SignupForm = ({ onSuccess }: SignupFormProps) => {
   const { t } = useTranslation();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isTeacher, setIsTeacher] = useState(false);
+  const [userType, setUserType] = useState<UserType>('student');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   
@@ -33,6 +36,11 @@ const SignupForm = ({ onSuccess }: SignupFormProps) => {
     // Simulate API call
     setTimeout(() => {
       setIsLoading(false);
+      toast({
+        title: t('auth.signupSuccess'),
+        description: t('auth.accountCreated'),
+        variant: "default",
+      });
       onSuccess();
     }, 1500);
   };
@@ -44,7 +52,7 @@ const SignupForm = ({ onSuccess }: SignupFormProps) => {
         <Input
           id="name"
           type="text"
-          placeholder="John Doe"
+          placeholder={t('auth.namePlaceholder')}
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
@@ -75,19 +83,66 @@ const SignupForm = ({ onSuccess }: SignupFormProps) => {
         />
       </div>
       
-      <div className="flex items-center space-x-2">
-        <Checkbox 
-          id="is-teacher" 
-          checked={isTeacher} 
-          onCheckedChange={(checked) => setIsTeacher(!!checked)} 
-        />
-        <Label htmlFor="is-teacher" className="text-sm">{t('auth.isTeacher')}</Label>
+      <div className="space-y-2">
+        <Label>{t('auth.userType')}</Label>
+        <RadioGroup 
+          value={userType} 
+          onValueChange={(value) => setUserType(value as UserType)}
+          className="grid grid-cols-3 gap-2 pt-2"
+        >
+          <div className="flex flex-col items-center space-y-2">
+            <div className={`p-3 rounded-lg border-2 ${userType === 'student' ? 'border-kogidi-green bg-kogidi-green/10' : 'border-muted'}`}>
+              <svg width="40" height="40" viewBox="0 0 200 200" className="mx-auto">
+                <circle cx="100" cy="80" r="40" fill={userType === 'student' ? "#1B9655" : "#CADAD1"}/>
+                <path d="M160 180C160 147.909 133.137 122 100 122C66.8629 122 40 147.909 40 180" stroke={userType === 'student' ? "#1B9655" : "#CADAD1"} strokeWidth="12"/>
+              </svg>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="student" id="student" />
+              <Label htmlFor="student" className="cursor-pointer">{t('auth.student')}</Label>
+            </div>
+          </div>
+          
+          <div className="flex flex-col items-center space-y-2">
+            <div className={`p-3 rounded-lg border-2 ${userType === 'teacher' ? 'border-kogidi-green bg-kogidi-green/10' : 'border-muted'}`}>
+              <svg width="40" height="40" viewBox="0 0 200 200" className="mx-auto">
+                <circle cx="100" cy="65" r="35" fill={userType === 'teacher' ? "#1B9655" : "#CADAD1"}/>
+                <path d="M150 180C150 152.386 127.614 130 100 130C72.3858 130 50 152.386 50 180" stroke={userType === 'teacher' ? "#1B9655" : "#CADAD1"} strokeWidth="12"/>
+                <rect x="75" y="25" width="50" height="15" rx="2" fill={userType === 'teacher' ? "#1B9655" : "#CADAD1"}/>
+              </svg>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="teacher" id="teacher" />
+              <Label htmlFor="teacher" className="cursor-pointer">{t('auth.teacher')}</Label>
+            </div>
+          </div>
+          
+          <div className="flex flex-col items-center space-y-2">
+            <div className={`p-3 rounded-lg border-2 ${userType === 'parent' ? 'border-kogidi-green bg-kogidi-green/10' : 'border-muted'}`}>
+              <svg width="40" height="40" viewBox="0 0 200 200" className="mx-auto">
+                <circle cx="70" cy="80" r="30" fill={userType === 'parent' ? "#EBA237" : "#CADAD1"}/>
+                <circle cx="130" cy="80" r="30" fill={userType === 'parent' ? "#1E4B68" : "#CADAD1"}/>
+                <path d="M40 180C40 147.909 53.8629 122 70 122C86.1371 122 100 147.909 100 180" stroke={userType === 'parent' ? "#EBA237" : "#CADAD1"} strokeWidth="10"/>
+                <path d="M100 180C100 147.909 113.863 122 130 122C146.137 122 160 147.909 160 180" stroke={userType === 'parent' ? "#1E4B68" : "#CADAD1"} strokeWidth="10"/>
+              </svg>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="parent" id="parent" />
+              <Label htmlFor="parent" className="cursor-pointer">{t('auth.parent')}</Label>
+            </div>
+          </div>
+        </RadioGroup>
       </div>
       
       {error && <p className="text-sm text-destructive">{error}</p>}
       
-      <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? 'Creating Account...' : t('auth.signup')}
+      <Button 
+        type="submit" 
+        variant="brand" 
+        className="w-full" 
+        disabled={isLoading}
+      >
+        {isLoading ? t('auth.creatingAccount') : t('auth.signup')}
       </Button>
       
       <div className="relative my-4">

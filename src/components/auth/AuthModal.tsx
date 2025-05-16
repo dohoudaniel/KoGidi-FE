@@ -26,13 +26,13 @@ const AuthModal = ({ isOpen, onClose, defaultTab = 'login' }: AuthModalProps) =>
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-center">
+          <DialogTitle className="text-2xl font-bold text-center text-kogidi-dark">
             {activeTab === 'login' ? t('auth.login') : t('auth.signup')}
           </DialogTitle>
-          <DialogDescription className="text-center">
+          <DialogDescription className="text-center text-kogidi-dark/70">
             {activeTab === 'login' 
-              ? 'Enter your credentials to access your account'
-              : 'Create an account to get started'}
+              ? t('auth.loginDescription')
+              : t('auth.signupDescription')}
           </DialogDescription>
         </DialogHeader>
         
