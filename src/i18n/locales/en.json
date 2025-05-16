@@ -1,0 +1,100 @@
+
+{
+  "app": {
+    "name": "KoGidi",
+    "tagline": "Learn Anywhere, Anytime"
+  },
+  "nav": {
+    "home": "Home",
+    "courses": "Courses",
+    "dashboard": "Dashboard",
+    "progress": "Progress",
+    "settings": "Settings"
+  },
+  "auth": {
+    "login": "Log In",
+    "signup": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "name": "Full Name",
+    "isTeacher": "I'm a Teacher",
+    "forgot": "Forgot Password?",
+    "or": "or",
+    "withGoogle": "Continue with Google",
+    "withFacebook": "Continue with Facebook"
+  },
+  "landing": {
+    "hero": {
+      "title": "Learn Without Limits",
+      "subtitle": "Nigeria's first offline-first learning platform with voice assistant",
+      "cta": "Get Started",
+      "secondaryCta": "Learn More"
+    },
+    "features": {
+      "offline": {
+        "title": "Learn Offline",
+        "description": "Download lessons and learn even without internet"
+      },
+      "voice": {
+        "title": "Voice Assistant",
+        "description": "Ask questions in English or local languages"
+      },
+      "progress": {
+        "title": "Track Progress",
+        "description": "See your learning journey with charts and badges"
+      }
+    },
+    "footer": {
+      "download": "Download App",
+      "contact": "Contact Us",
+      "social": "Follow Us",
+      "copyright": "© 2023 KoGidi. All rights reserved."
+    }
+  },
+  "dashboard": {
+    "welcome": "Welcome back",
+    "continue": "Continue Learning",
+    "download": "Download Modules",
+    "ask": "Ask KoGidi",
+    "activity": "Recent Activity",
+    "progress": "Progress"
+  },
+  "courses": {
+    "search": "Search courses...",
+    "filter": "Filter",
+    "language": "Language",
+    "grade": "Grade",
+    "subject": "Subject",
+    "download": "Download",
+    "open": "Open"
+  },
+  "lesson": {
+    "contents": "Contents",
+    "transcript": "Transcript",
+    "notes": "Notes",
+    "quiz": "Quiz"
+  },
+  "voice": {
+    "listening": "Listening...",
+    "speak": "Speak now",
+    "examples": "Try asking:",
+    "exampleQuestions": [
+      "What is photosynthesis?",
+      "How do I solve this equation?",
+      "Translate 'Hello' to Yoruba"
+    ]
+  },
+  "progress": {
+    "bySubject": "By Subject",
+    "byTime": "By Time",
+    "milestones": "Milestones",
+    "export": "Export PDF"
+  },
+  "settings": {
+    "profile": "Profile",
+    "language": "Language",
+    "storage": "Storage",
+    "notifications": "Notifications",
+    "help": "Help & Support"
+  }
+}

@@ -1,0 +1,100 @@
+
+{
+  "app": {
+    "name": "KoGidi",
+    "tagline": "Koyi Duk'ina, Duk'lokaci"
+  },
+  "nav": {
+    "home": "Gida",
+    "courses": "Darussan",
+    "dashboard": "Dashbord",
+    "progress": "Ci Gaba",
+    "settings": "Saituna"
+  },
+  "auth": {
+    "login": "Shiga",
+    "signup": "Yi Rajista",
+    "email": "Imel",
+    "password": "Kalmar Sirri",
+    "name": "Suna Cikakke",
+    "isTeacher": "Ni Malami Ne",
+    "forgot": "An Manta Kalmar Sirri?",
+    "or": "ko",
+    "withGoogle": "Ci Gaba da Google",
+    "withFacebook": "Ci Gaba da Facebook"
+  },
+  "landing": {
+    "hero": {
+      "title": "Koyi Ba Tare Da Iyaka Ba",
+      "subtitle": "Filatfom na farko a Najeriya don koyo ba tare da intanet ba tare da mataimaki na murya",
+      "cta": "Fara",
+      "secondaryCta": "Kara Koyo"
+    },
+    "features": {
+      "offline": {
+        "title": "Koyi Ba Tare Da Intanet Ba",
+        "description": "Sauke darussa kuma koyi ko ba intanet"
+      },
+      "voice": {
+        "title": "Mataimaki Na Murya",
+        "description": "Tambaya a Turanci ko harsuna na gida"
+      },
+      "progress": {
+        "title": "Bi Ci Gaba",
+        "description": "Dubi tafiyar koyo taka ta hanyar tsarin da alamomi"
+      }
+    },
+    "footer": {
+      "download": "Sauke App",
+      "contact": "Tuntube Mu",
+      "social": "Bi Mu",
+      "copyright": "© 2023 KoGidi. Duk'hakkin mallaka."
+    }
+  },
+  "dashboard": {
+    "welcome": "Barka da dawowa",
+    "continue": "Ci Gaba da Koyo",
+    "download": "Sauke Modules",
+    "ask": "Tambayi KoGidi",
+    "activity": "Ayyuka Na Kwanan Nan",
+    "progress": "Ci Gaba"
+  },
+  "courses": {
+    "search": "Bincika darussan...",
+    "filter": "Tace",
+    "language": "Harshe",
+    "grade": "Daraja",
+    "subject": "Batun",
+    "download": "Sauke",
+    "open": "Bude"
+  },
+  "lesson": {
+    "contents": "Abun Ciki",
+    "transcript": "Rubbutawa",
+    "notes": "Bayani",
+    "quiz": "Tambayoyi"
+  },
+  "voice": {
+    "listening": "Ina Sauraro...",
+    "speak": "Yi Magana Yanzu",
+    "examples": "Gwada tambaya:",
+    "exampleQuestions": [
+      "Menene photosynthesis?",
+      "Ta yaya zan warware wannan lissafi?",
+      "Fassara 'Hello' zuwa Hausa"
+    ]
+  },
+  "progress": {
+    "bySubject": "Ta Hanyar Batun",
+    "byTime": "Ta Hanyar Lokaci",
+    "milestones": "Nasarorin",
+    "export": "Fitar da PDF"
+  },
+  "settings": {
+    "profile": "Bayani",
+    "language": "Harshe",
+    "storage": "Ma'ajiya",
+    "notifications": "Sanarwa",
+    "help": "Taimako & Goyon Baya"
+  }
+}

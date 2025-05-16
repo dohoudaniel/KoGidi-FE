@@ -1,0 +1,100 @@
+
+{
+  "app": {
+    "name": "KoGidi",
+    "tagline": "Ẹ̀kọ́ Níbikíbi, Nígbàkígbà"
+  },
+  "nav": {
+    "home": "Ilé",
+    "courses": "Àwọn Ẹ̀kọ́",
+    "dashboard": "Páńẹ́ẹ̀lì",
+    "progress": "Ìlọsíwájú",
+    "settings": "Ìṣètò"
+  },
+  "auth": {
+    "login": "Wọlé",
+    "signup": "Forúkọsílẹ̀",
+    "email": "Ímeèlì",
+    "password": "Ọ̀rọ̀ Aṣínà",
+    "name": "Orúkọ Kíkún",
+    "isTeacher": "Èmi ni Olùkọ́",
+    "forgot": "Gbàgbé Ọ̀rọ̀ Aṣínà?",
+    "or": "tàbí",
+    "withGoogle": "Tẹ̀síwájú pẹ̀lú Google",
+    "withFacebook": "Tẹ̀síwájú pẹ̀lú Facebook"
+  },
+  "landing": {
+    "hero": {
+      "title": "Kọ́ Láìsí Ìdíwọ́",
+      "subtitle": "Ilé-iṣẹ́ ẹ̀kọ́ láìní-íńtánẹ́ẹ̀tì àkọ́kọ́ ní Nàìjíríà pẹ̀lú aṣàrànwọ́ ohùn",
+      "cta": "Bẹ̀rẹ̀",
+      "secondaryCta": "Kọ́ Si"
+    },
+    "features": {
+      "offline": {
+        "title": "Kọ́ Láìní-íńtánẹ́ẹ̀tì",
+        "description": "Gba àwọn ẹ̀kọ́ sílẹ̀ kí o kọ́ láìní-íńtánẹ́ẹ̀tì"
+      },
+      "voice": {
+        "title": "Aṣàrànwọ́ Ohùn",
+        "description": "Béèrè àwọn ìbéèrè ní Gẹ̀ẹ́sì tàbí àwọn èdè abínibí"
+      },
+      "progress": {
+        "title": "Tẹ̀lé Ìlọsíwájú",
+        "description": "Wo ìrìn-àjò ẹ̀kọ́ rẹ pẹ̀lú àwọn ìyẹ̀wò àti àmì"
+      }
+    },
+    "footer": {
+      "download": "Gba App",
+      "contact": "Kan Si Wa",
+      "social": "Tẹ̀lé Wa",
+      "copyright": "© 2023 KoGidi. Gbogbo ẹ̀tọ́ wà ní àbọ̀."
+    }
+  },
+  "dashboard": {
+    "welcome": "Káàbọ̀ padà",
+    "continue": "Tẹ̀síwájú Ẹ̀kọ́",
+    "download": "Gba Àwọn Module Sílẹ̀",
+    "ask": "Béèrè KoGidi",
+    "activity": "Iṣẹ́ Tuntun",
+    "progress": "Ìlọsíwájú"
+  },
+  "courses": {
+    "search": "Wá àwọn ẹ̀kọ́...",
+    "filter": "Àyọ",
+    "language": "Èdè",
+    "grade": "Kíláàsì",
+    "subject": "Ọ̀rọ̀ Ẹ̀kọ́",
+    "download": "Gba Sílẹ̀",
+    "open": "Ṣí"
+  },
+  "lesson": {
+    "contents": "Àwọn Àkóónú",
+    "transcript": "Ìwé Ọ̀rọ̀",
+    "notes": "Àkọsílẹ̀",
+    "quiz": "Ìdánwò"
+  },
+  "voice": {
+    "listening": "Ń Gbọ́rọ̀...",
+    "speak": "Sọ̀rọ̀ báyìí",
+    "examples": "Gbìyànjú béèrè:",
+    "exampleQuestions": [
+      "Kí ni photosynthesis?",
+      "Báwo ni mo ṣe le ṣe àlàyé èyí?",
+      "Túmọ̀ 'Báwo ni' sí Gẹ̀ẹ́sì"
+    ]
+  },
+  "progress": {
+    "bySubject": "Nípa Ẹ̀kọ́",
+    "byTime": "Nípa Àkókò",
+    "milestones": "Àkókò Pàtàkì",
+    "export": "Ṣe Àtẹ̀jáde PDF"
+  },
+  "settings": {
+    "profile": "Profaìlì",
+    "language": "Èdè",
+    "storage": "Ibi Ìpamọ́",
+    "notifications": "Ìfitónilétí",
+    "help": "Ìrànlọ́wọ́ & Àtìlẹ́yìn"
+  }
+}
