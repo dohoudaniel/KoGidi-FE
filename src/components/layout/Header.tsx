@@ -17,6 +17,8 @@ import { useAppContext } from '@/contexts/AppContext';
 import LanguageSelector from '../shared/LanguageSelector';
 import AuthModal from '../auth/AuthModal';
 import { Mic, Menu } from 'lucide-react';
+import { motion } from 'framer-motion';
+import logoSvg from '/src/components/layout/logo.svg';
 
 const Header = () => {
   const { t } = useTranslation();
@@ -39,60 +41,84 @@ const Header = () => {
   };
   
   return (
-    <header className="border-b bg-white sticky top-0 z-40 w-full">
+    <motion.header 
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="border-b bg-white sticky top-0 z-40 w-full"
+    >
       <div className="container flex h-16 items-center justify-between">
         <div className="flex items-center gap-6">
           <Link to="/" className="flex items-center gap-2">
-            <div className="flex items-center gap-1">
-              <img src="logo.svg" alt="KoGidi Logo" className="h-8 w-8" />
+            <motion.div 
+              className="flex items-center gap-1"
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+            >
+              <img src={logoSvg} alt="KoGidi Logo" className="h-8 w-auto" />
               <span className="text-xl font-bold hidden sm:inline-block text-kogidi-dark">{t('app.name')}</span>
-            </div>
+            </motion.div>
           </Link>
           
           <nav className="hidden md:flex gap-6">
-            <Link to="/" className="text-sm font-medium hover:text-kogidi-green transition-colors">
-              {t('nav.home')}
-            </Link>
-            <Link to="/courses" className="text-sm font-medium hover:text-kogidi-green transition-colors">
-              {t('nav.courses')}
-            </Link>
+            <motion.div whileHover={{ scale: 1.05 }}>
+              <Link to="/" className="text-sm font-medium hover:text-kogidi-green transition-colors">
+                {t('nav.home')}
+              </Link>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }}>
+              <Link to="/courses" className="text-sm font-medium hover:text-kogidi-green transition-colors">
+                {t('nav.courses')}
+              </Link>
+            </motion.div>
             {isAuthenticated && (
               <>
-                <Link to="/dashboard" className="text-sm font-medium hover:text-kogidi-green transition-colors">
-                  {t('nav.dashboard')}
-                </Link>
-                <Link to="/progress" className="text-sm font-medium hover:text-kogidi-green transition-colors">
-                  {t('nav.progress')}
-                </Link>
+                <motion.div whileHover={{ scale: 1.05 }}>
+                  <Link to="/dashboard" className="text-sm font-medium hover:text-kogidi-green transition-colors">
+                    {t('nav.dashboard')}
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.05 }}>
+                  <Link to="/progress" className="text-sm font-medium hover:text-kogidi-green transition-colors">
+                    {t('nav.progress')}
+                  </Link>
+                </motion.div>
               </>
             )}
           </nav>
         </div>
         
         <div className="flex items-center gap-4">
-          <Button 
-            variant="ghost" 
-            size="icon"
-            className="rounded-full bg-kogidi-green text-white hover:bg-kogidi-green/90"
-            onClick={handleVoiceClick}
+          <motion.div
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
           >
-            <Mic className="h-4 w-4" />
-            <span className="sr-only">Voice Assistant</span>
-          </Button>
+            <Button 
+              variant="ghost" 
+              size="icon"
+              className="rounded-full bg-kogidi-green text-white hover:bg-kogidi-green/90"
+              onClick={handleVoiceClick}
+            >
+              <Mic className="h-4 w-4" />
+              <span className="sr-only">Voice Assistant</span>
+            </Button>
+          </motion.div>
           
           <LanguageSelector />
           
           {isAuthenticated ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="rounded-full h-8 w-8 p-0">
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src="https://github.com/shadcn.png" alt={user?.name} />
-                    <AvatarFallback className="bg-kogidi-teal text-white">
-                      {user?.name?.charAt(0) || 'U'}
-                    </AvatarFallback>
-                  </Avatar>
-                </Button>
+                <motion.div whileHover={{ scale: 1.05 }}>
+                  <Button variant="ghost" className="rounded-full h-8 w-8 p-0">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src="https://github.com/shadcn.png" alt={user?.name} />
+                      <AvatarFallback className="bg-kogidi-teal text-white">
+                        {user?.name?.charAt(0) || 'U'}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </motion.div>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuLabel>My Account</DropdownMenuLabel>
@@ -114,12 +140,22 @@ const Header = () => {
             </DropdownMenu>
           ) : (
             <div className="hidden sm:flex items-center gap-2">
-              <Button variant="ghost" onClick={handleLoginClick} className="text-kogidi-dark hover:text-kogidi-green">
-                {t('auth.login')}
-              </Button>
-              <Button variant="brand" onClick={handleSignupClick}>
-                {t('auth.signup')}
-              </Button>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button variant="ghost" onClick={handleLoginClick} className="text-kogidi-dark hover:text-kogidi-green">
+                  {t('auth.login')}
+                </Button>
+              </motion.div>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button variant="brand" onClick={handleSignupClick}>
+                  {t('auth.signup')}
+                </Button>
+              </motion.div>
             </div>
           )}
           
@@ -175,7 +211,7 @@ const Header = () => {
         onClose={() => setIsAuthModalOpen(false)} 
         defaultTab={authModalTab}
       />
-    </header>
+    </motion.header>
   );
 };
 
