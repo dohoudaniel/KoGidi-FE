@@ -11,29 +11,61 @@ interface LayoutProps {
   hideFooter?: boolean;
 }
 
+const pageVariants = {
+  initial: {
+    opacity: 0,
+    y: 20,
+  },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+  exit: {
+    opacity: 0,
+    y: -20,
+    transition: {
+      duration: 0.3,
+    },
+  },
+};
+
 const Layout = ({ children, hideFooter = false }: LayoutProps) => {
   const { isVoiceAssistantActive, deactivateVoiceAssistant } = useAppContext();
   
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen overflow-x-hidden">
       <Header />
       <motion.main 
-        className="flex-1"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.3 }}
+        className="flex-1 w-full max-w-[1920px] mx-auto"
+        initial="initial"
+        animate="animate"
+        exit="exit"
+        variants={pageVariants}
+        key="main-content"
       >
         {children}
       </motion.main>
       {!hideFooter && <Footer />}
       
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {isVoiceAssistantActive && (
-          <VoiceAssistant 
-            isOpen={isVoiceAssistantActive} 
-            onClose={deactivateVoiceAssistant} 
-          />
+          <motion.div
+            key="voice-assistant"
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            transition={{ type: "spring", damping: 20, stiffness: 300 }}
+            className="fixed bottom-0 right-0 z-50"
+          >
+            <VoiceAssistant 
+              isOpen={isVoiceAssistantActive} 
+              onClose={deactivateVoiceAssistant} 
+            />
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

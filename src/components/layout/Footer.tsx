@@ -1,155 +1,184 @@
 
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { Github, Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
 
 const Footer = () => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
+  
+  const footerAnimation = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        staggerChildren: 0.1,
+        delayChildren: 0.3
+      }
+    }
+  };
+
+  const itemAnimation = {
+    hidden: { opacity: 0, y: 10 },
+    visible: { opacity: 1, y: 0 }
+  };
   
   return (
-    <footer className="bg-primary text-white">
+    <motion.footer 
+      className="bg-kogidi-dark text-white"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      variants={footerAnimation}
+    >
       <div className="container mx-auto py-12 px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <img src="/src/assets/logo.svg" alt="KoGidi Logo" className="h-8 w-8" />
-              <span className="text-xl font-bold">{t('app.name')}</span>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <motion.div className="space-y-4" variants={itemAnimation}>
+            <Link to="/" className="flex items-center gap-2 group">
+              <motion.img 
+                src="/src/assets/logo.svg" 
+                alt="KoGidi Logo" 
+                className="h-10 w-10" 
+                whileHover={{ scale: 1.1 }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              />
+              <span className="text-xl font-bold group-hover:text-kogidi-teal transition-colors">
+                {t('app.name')}
+              </span>
+            </Link>
             <p className="text-white/80 text-sm">
               {t('app.tagline')}
             </p>
-          </div>
+          </motion.div>
           
-          <div>
-            <h3 className="font-semibold text-lg mb-4">Links</h3>
+          <motion.div variants={itemAnimation}>
+            <h3 className="font-semibold text-lg mb-4 text-white">{t('landing.footer.links')}</h3>
             <ul className="space-y-2">
-              <li>
-                <Link to="/" className="text-white/80 hover:text-white transition-colors text-sm">
+              <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
+                <Link to="/" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm">
                   {t('nav.home')}
                 </Link>
-              </li>
-              <li>
-                <Link to="/courses" className="text-white/80 hover:text-white transition-colors text-sm">
+              </motion.li>
+              <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
+                <Link to="/courses" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm">
                   {t('nav.courses')}
                 </Link>
-              </li>
-              <li>
-                <Link to="/about" className="text-white/80 hover:text-white transition-colors text-sm">
-                  About Us
+              </motion.li>
+              <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
+                <Link to="/about" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm">
+                  {t('landing.footer.about')}
                 </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-white/80 hover:text-white transition-colors text-sm">
+              </motion.li>
+              <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
+                <Link to="/contact" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm">
                   {t('landing.footer.contact')}
                 </Link>
-              </li>
+              </motion.li>
             </ul>
-          </div>
+          </motion.div>
           
-          <div>
-            <h3 className="font-semibold text-lg mb-4">{t('landing.footer.download')}</h3>
+          <motion.div variants={itemAnimation}>
+            <h3 className="font-semibold text-lg mb-4 text-white">{t('landing.footer.download')}</h3>
             <ul className="space-y-2">
-              <li>
-                <a href="#" className="text-white/80 hover:text-white transition-colors text-sm">
-                  iOS App
+              <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
+                <a href="#" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm flex items-center gap-2">
+                  <span className="bg-white/10 p-1 rounded">iOS</span>
+                  App Store
                 </a>
-              </li>
-              <li>
-                <a href="#" className="text-white/80 hover:text-white transition-colors text-sm">
-                  Android App
+              </motion.li>
+              <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
+                <a href="#" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm flex items-center gap-2">
+                  <span className="bg-white/10 p-1 rounded">Android</span>
+                  Google Play
                 </a>
-              </li>
-              <li>
-                <a href="#" className="text-white/80 hover:text-white transition-colors text-sm">
-                  Desktop App
+              </motion.li>
+              <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
+                <a href="#" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm flex items-center gap-2">
+                  <span className="bg-white/10 p-1 rounded">Win/Mac</span>
+                  Desktop
                 </a>
-              </li>
+              </motion.li>
             </ul>
-          </div>
+          </motion.div>
           
-          <div>
-            <h3 className="font-semibold text-lg mb-4">{t('landing.footer.social')}</h3>
-            <div className="flex space-x-4">
-              <a href="#" className="text-white/80 hover:text-white transition-colors">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-5 w-5"
-                >
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
+          <motion.div variants={itemAnimation}>
+            <h3 className="font-semibold text-lg mb-4 text-white">{t('landing.footer.social')}</h3>
+            <div className="flex flex-wrap gap-3">
+              <motion.a 
+                href="#" 
+                className="bg-white/10 hover:bg-kogidi-teal/50 transition-colors text-white rounded-full p-2"
+                whileHover={{ y: -4, scale: 1.15 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Facebook className="h-5 w-5" />
                 <span className="sr-only">Facebook</span>
-              </a>
-              <a href="#" className="text-white/80 hover:text-white transition-colors">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-5 w-5"
-                >
-                  <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-                </svg>
+              </motion.a>
+              <motion.a 
+                href="#" 
+                className="bg-white/10 hover:bg-kogidi-teal/50 transition-colors text-white rounded-full p-2"
+                whileHover={{ y: -4, scale: 1.15 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Twitter className="h-5 w-5" />
                 <span className="sr-only">Twitter</span>
-              </a>
-              <a href="#" className="text-white/80 hover:text-white transition-colors">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-5 w-5"
-                >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
+              </motion.a>
+              <motion.a 
+                href="#" 
+                className="bg-white/10 hover:bg-kogidi-teal/50 transition-colors text-white rounded-full p-2"
+                whileHover={{ y: -4, scale: 1.15 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Instagram className="h-5 w-5" />
                 <span className="sr-only">Instagram</span>
-              </a>
-              <a href="#" className="text-white/80 hover:text-white transition-colors">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-5 w-5"
-                >
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect width="4" height="12" x="2" y="9" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
+              </motion.a>
+              <motion.a 
+                href="#" 
+                className="bg-white/10 hover:bg-kogidi-teal/50 transition-colors text-white rounded-full p-2"
+                whileHover={{ y: -4, scale: 1.15 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Linkedin className="h-5 w-5" />
                 <span className="sr-only">LinkedIn</span>
-              </a>
+              </motion.a>
+              <motion.a 
+                href="#" 
+                className="bg-white/10 hover:bg-kogidi-teal/50 transition-colors text-white rounded-full p-2"
+                whileHover={{ y: -4, scale: 1.15 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Github className="h-5 w-5" />
+                <span className="sr-only">GitHub</span>
+              </motion.a>
             </div>
-          </div>
+            
+            <div className="mt-6">
+              <h4 className="text-sm font-medium text-white mb-2">{t('landing.footer.newsletter')}</h4>
+              <div className="flex max-w-md">
+                <input 
+                  type="email" 
+                  placeholder={t('landing.footer.emailPlaceholder')}
+                  className="bg-white/10 text-white rounded-l px-3 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-kogidi-teal"
+                />
+                <button className="bg-kogidi-gold hover:bg-kogidi-gold/90 text-kogidi-dark px-4 py-2 rounded-r text-sm font-medium transition-colors">
+                  {t('landing.footer.subscribe')}
+                </button>
+              </div>
+            </div>
+          </motion.div>
         </div>
         
-        <div className="border-t border-white/20 mt-8 pt-8 text-center text-white/60 text-sm">
+        <motion.div 
+          variants={itemAnimation}
+          className="border-t border-white/10 mt-10 pt-6 text-center text-white/60 text-sm"
+        >
           <p>{t('landing.footer.copyright')}</p>
-        </div>
+        </motion.div>
       </div>
-    </footer>
+    </motion.footer>
   );
 };
 

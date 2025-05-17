@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -18,13 +17,17 @@ import LanguageSelector from '../shared/LanguageSelector';
 import AuthModal from '../auth/AuthModal';
 import { Mic, Menu } from 'lucide-react';
 import { motion } from 'framer-motion';
-import logoSvg from '/src/components/layout/logo.svg';
+import { useIsMobile } from '@/hooks/use-mobile';
+
+// Direct import from assets folder
+import logoSvg from '@/assets/logo.svg';
 
 const Header = () => {
   const { t } = useTranslation();
   const { isAuthenticated, user, logout, activateVoiceAssistant } = useAppContext();
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalTab, setAuthModalTab] = useState<'login' | 'signup'>('login');
+  const isMobile = useIsMobile();
   
   const handleLoginClick = () => {
     setAuthModalTab('login');
@@ -40,6 +43,24 @@ const Header = () => {
     activateVoiceAssistant();
   };
   
+  const navAnimation = {
+    hidden: { y: -20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.5,
+        staggerChildren: 0.1,
+        delayChildren: 0.1,
+      }
+    }
+  };
+  
+  const navItemAnimation = {
+    hidden: { y: -10, opacity: 0 },
+    visible: { y: 0, opacity: 1 }
+  };
+  
   return (
     <motion.header 
       initial={{ y: -20, opacity: 0 }}
@@ -47,7 +68,7 @@ const Header = () => {
       transition={{ duration: 0.5 }}
       className="border-b bg-white sticky top-0 z-40 w-full"
     >
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <div className="flex items-center gap-6">
           <Link to="/" className="flex items-center gap-2">
             <motion.div 
@@ -55,37 +76,48 @@ const Header = () => {
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 400, damping: 10 }}
             >
-              <img src={logoSvg} alt="KoGidi Logo" className="h-8 w-auto" />
+              <motion.img 
+                src={logoSvg} 
+                alt="KoGidi Logo" 
+                className="h-8 w-auto" 
+                whileHover={{ rotate: [0, -5, 5, -3, 0] }}
+                transition={{ duration: 0.5 }}
+              />
               <span className="text-xl font-bold hidden sm:inline-block text-kogidi-dark">{t('app.name')}</span>
             </motion.div>
           </Link>
           
-          <nav className="hidden md:flex gap-6">
-            <motion.div whileHover={{ scale: 1.05 }}>
+          <motion.nav 
+            className="hidden md:flex gap-6"
+            initial="hidden"
+            animate="visible"
+            variants={navAnimation}
+          >
+            <motion.div variants={navItemAnimation} whileHover={{ scale: 1.05 }}>
               <Link to="/" className="text-sm font-medium hover:text-kogidi-green transition-colors">
                 {t('nav.home')}
               </Link>
             </motion.div>
-            <motion.div whileHover={{ scale: 1.05 }}>
+            <motion.div variants={navItemAnimation} whileHover={{ scale: 1.05 }}>
               <Link to="/courses" className="text-sm font-medium hover:text-kogidi-green transition-colors">
                 {t('nav.courses')}
               </Link>
             </motion.div>
             {isAuthenticated && (
               <>
-                <motion.div whileHover={{ scale: 1.05 }}>
+                <motion.div variants={navItemAnimation} whileHover={{ scale: 1.05 }}>
                   <Link to="/dashboard" className="text-sm font-medium hover:text-kogidi-green transition-colors">
                     {t('nav.dashboard')}
                   </Link>
                 </motion.div>
-                <motion.div whileHover={{ scale: 1.05 }}>
+                <motion.div variants={navItemAnimation} whileHover={{ scale: 1.05 }}>
                   <Link to="/progress" className="text-sm font-medium hover:text-kogidi-green transition-colors">
                     {t('nav.progress')}
                   </Link>
                 </motion.div>
               </>
             )}
-          </nav>
+          </motion.nav>
         </div>
         
         <div className="flex items-center gap-4">
@@ -120,7 +152,7 @@ const Header = () => {
                   </Button>
                 </motion.div>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>My Account</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
@@ -166,36 +198,55 @@ const Header = () => {
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
+            <SheetContent side="right" className="w-[280px]">
               <div className="grid gap-6 py-6">
-                <div className="grid gap-3">
-                  <Link to="/" className="text-lg font-medium">
-                    {t('nav.home')}
-                  </Link>
-                  <Link to="/courses" className="text-lg font-medium">
-                    {t('nav.courses')}
-                  </Link>
+                <Link to="/" className="flex items-center gap-2">
+                  <img src={logoSvg} alt="KoGidi Logo" className="h-6 w-auto" />
+                  <span className="text-xl font-bold text-kogidi-dark">{t('app.name')}</span>
+                </Link>
+                <motion.div 
+                  className="grid gap-3"
+                  initial="hidden"
+                  animate="visible"
+                  variants={navAnimation}
+                >
+                  <motion.div variants={navItemAnimation}>
+                    <Link to="/" className="text-lg font-medium">
+                      {t('nav.home')}
+                    </Link>
+                  </motion.div>
+                  <motion.div variants={navItemAnimation}>
+                    <Link to="/courses" className="text-lg font-medium">
+                      {t('nav.courses')}
+                    </Link>
+                  </motion.div>
                   {isAuthenticated && (
                     <>
-                      <Link to="/dashboard" className="text-lg font-medium">
-                        {t('nav.dashboard')}
-                      </Link>
-                      <Link to="/progress" className="text-lg font-medium">
-                        {t('nav.progress')}
-                      </Link>
-                      <Link to="/settings" className="text-lg font-medium">
-                        {t('nav.settings')}
-                      </Link>
+                      <motion.div variants={navItemAnimation}>
+                        <Link to="/dashboard" className="text-lg font-medium">
+                          {t('nav.dashboard')}
+                        </Link>
+                      </motion.div>
+                      <motion.div variants={navItemAnimation}>
+                        <Link to="/progress" className="text-lg font-medium">
+                          {t('nav.progress')}
+                        </Link>
+                      </motion.div>
+                      <motion.div variants={navItemAnimation}>
+                        <Link to="/settings" className="text-lg font-medium">
+                          {t('nav.settings')}
+                        </Link>
+                      </motion.div>
                     </>
                   )}
-                </div>
+                </motion.div>
                 
                 {!isAuthenticated && (
                   <div className="grid gap-2">
-                    <Button variant="outline" onClick={handleLoginClick}>
+                    <Button variant="outline" onClick={handleLoginClick} className="w-full">
                       {t('auth.login')}
                     </Button>
-                    <Button variant="brand" onClick={handleSignupClick}>
+                    <Button variant="brand" onClick={handleSignupClick} className="w-full">
                       {t('auth.signup')}
                     </Button>
                   </div>
