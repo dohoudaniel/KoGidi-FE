@@ -44,7 +44,7 @@ const Header = () => {
         <div className="flex items-center gap-6">
           <Link to="/" className="flex items-center gap-2">
             <div className="flex items-center gap-1">
-              <img src="../../assets/logo.svg" alt="KoGidi Logo" className="h-8 w-8" />
+              <img src="logo.svg" alt="KoGidi Logo" className="h-8 w-8" />
               <span className="text-xl font-bold hidden sm:inline-block text-kogidi-dark">{t('app.name')}</span>
             </div>
           </Link>
