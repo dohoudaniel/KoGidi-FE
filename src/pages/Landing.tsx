@@ -58,7 +58,7 @@ const Landing = () => {
             
             <div className="mt-12 p-4 bg-white/80 backdrop-blur rounded-xl shadow-lg mx-auto max-w-xl">
               <img 
-                src="/placeholder.svg" 
+                src="/public/placeholder.svg" 
                 alt="KoGidi App Interface" 
                 className="rounded-md w-full aspect-video object-cover"
                 style={{background: "#CADAD1"}}
@@ -102,7 +102,7 @@ const Landing = () => {
             <div className="bg-kogidi-light/30 rounded-lg p-6">
               <div className="aspect-video rounded-lg overflow-hidden relative">
                 <img 
-                  src="/placeholder.svg" 
+                  src="/public/placeholder.svg" 
                   alt="Students using KoGidi" 
                   className="w-full h-full object-cover"
                   style={{background: "#6D9F9A"}}
