@@ -119,7 +119,7 @@ const Landing = () => {
               transition={{ type: "spring", stiffness: 300 }}
             >
               <img 
-                src="/public/placeholder.svg" 
+                src="/public/logo.png" 
                 alt="KoGidi App Interface" 
                 className="rounded-md w-full aspect-video object-cover"
                 style={{background: "#CADAD1"}}
@@ -187,7 +187,7 @@ const Landing = () => {
             >
               <div className="aspect-video rounded-lg overflow-hidden relative">
                 <img 
-                  src="/public/placeholder.svg" 
+                  src="/public/students-and-kogidi.jpeg" 
                   alt="Students using KoGidi" 
                   className="w-full h-full object-cover"
                   style={{background: "#6D9F9A"}}
