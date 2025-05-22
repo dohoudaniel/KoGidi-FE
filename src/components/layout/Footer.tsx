@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Github, Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
+import logoSvg from '@/assets/logo.svg';
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -40,7 +41,7 @@ const Footer = () => {
           <motion.div className="space-y-4" variants={itemAnimation}>
             <Link to="/" className="flex items-center gap-2 group">
               <motion.img 
-                src="/src/assets/logo.svg" 
+                src={logoSvg} 
                 alt="KoGidi Logo" 
                 className="h-10 w-10" 
                 whileHover={{ scale: 1.1 }}

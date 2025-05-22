@@ -1,5 +1,6 @@
 
 import { ReactNode } from 'react';
+import { motion } from 'framer-motion';
 
 interface UserStoryProps {
   name: string;
@@ -11,8 +12,20 @@ interface UserStoryProps {
 
 const UserStory = ({ name, role, image, quote, benefit }: UserStoryProps) => {
   return (
-    <div className="kogidi-card p-6">
-      <div className="flex flex-col items-center text-center mb-4">
+    <motion.div 
+      className="kogidi-card p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
+      whileHover={{ y: -5 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+    >
+      <motion.div 
+        className="flex flex-col items-center text-center mb-4"
+        initial={{ scale: 0.95, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 0.2, duration: 0.5 }}
+      >
         <div className="mb-4 w-24 h-24">
           {image}
         </div>
@@ -20,18 +33,28 @@ const UserStory = ({ name, role, image, quote, benefit }: UserStoryProps) => {
           <h4 className="font-semibold text-lg text-kogidi-dark">{name}</h4>
           <p className="text-kogidi-dark/70 text-sm">{role}</p>
         </div>
-      </div>
+      </motion.div>
       
-      <blockquote className="relative text-kogidi-dark/80 italic mb-4 px-4">
+      <motion.blockquote 
+        className="relative text-kogidi-dark/80 italic mb-4 px-4"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4, duration: 0.5 }}
+      >
         <span className="absolute -top-2 -left-1 text-4xl text-kogidi-gold font-serif">"</span>
         <p className="relative z-10">{quote}</p>
         <span className="absolute -bottom-4 -right-1 text-4xl text-kogidi-gold font-serif">"</span>
-      </blockquote>
+      </motion.blockquote>
       
-      <div className="bg-kogidi-green/10 rounded-md p-3 text-sm">
+      <motion.div 
+        className="bg-kogidi-green/10 rounded-md p-3 text-sm"
+        initial={{ opacity: 0, x: -10 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.6, duration: 0.5 }}
+      >
         <p className="text-kogidi-green font-medium">✓ {benefit}</p>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 

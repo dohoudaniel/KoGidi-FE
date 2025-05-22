@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -15,6 +14,12 @@ import BenefitsList from '@/components/landing/BenefitsList';
 import OfflineLearningIcon from '@/assets/offline-learning.svg';
 import VoiceAssistantIcon from '@/assets/voice-assistant.svg';
 import ProgressTrackingIcon from '@/assets/progress-tracking.svg';
+import AdirePatternSvg from '@/assets/adire-pattern.svg';
+import LeafPatternSvg from '@/assets/leaf-pattern.svg';
+import Student1Svg from '@/assets/student1.svg';
+import Student2Svg from '@/assets/student2.svg';
+import TeacherSvg from '@/assets/teacher.svg';
+import ParentSvg from '@/assets/parent.svg';
 
 // Animation variants
 const containerVariants = {
@@ -64,7 +69,14 @@ const Landing = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        <div className="absolute inset-0 bg-adire-pattern opacity-10"></div>
+        <div 
+          className="absolute inset-0"
+          style={{ 
+            backgroundImage: `url(${AdirePatternSvg})`, 
+            backgroundRepeat: 'repeat',
+            opacity: 0.1 
+          }}
+        ></div>
         <div className="container mx-auto px-4 relative">
           <motion.div 
             className="max-w-3xl mx-auto text-center"
@@ -187,10 +199,9 @@ const Landing = () => {
             >
               <div className="aspect-video rounded-lg overflow-hidden relative">
                 <img 
-                  src="/public/students-and-kogidi.jpeg" 
+                  src="/students-and-kogidi.jpeg" 
                   alt="Students using KoGidi" 
                   className="w-full h-full object-cover"
-                  style={{background: "#6D9F9A"}}
                 />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <motion.div 
@@ -229,6 +240,15 @@ const Landing = () => {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
       >
+        <div 
+          className="absolute inset-0"
+          style={{ 
+            backgroundImage: `url(${LeafPatternSvg})`, 
+            backgroundRepeat: 'repeat',
+            opacity: 0.2,
+            zIndex: -1 
+          }}
+        ></div>
         <div className="container mx-auto px-4">
           <motion.div 
             className="text-center mb-12"
@@ -315,16 +335,7 @@ const Landing = () => {
               <UserStory
                 name="Adebayo Oladele"
                 role={t('landing.stories.student')}
-                image={
-                  <svg className="w-24 h-24" viewBox="0 0 200 200">
-                    <circle cx="100" cy="100" r="100" fill="#CADAD1"/>
-                    <circle cx="100" cy="80" r="40" fill="#1E4B68"/>
-                    <path d="M160 180C160 147.909 133.137 122 100 122C66.8629 122 40 147.909 40 180" stroke="#1E4B68" strokeWidth="12"/>
-                    <rect x="70" y="70" width="10" height="15" rx="2" fill="white"/>
-                    <rect x="120" y="70" width="10" height="15" rx="2" fill="white"/>
-                    <path d="M85 95C85 95 92 105 100 105C108 105 115 95 115 95" stroke="white" strokeWidth="3" strokeLinecap="round"/>
-                  </svg>
-                }
+                image={<img src={Student1Svg} alt="Student" className="w-24 h-24" />}
                 quote={t('landing.stories.student1Quote')}
                 benefit={t('landing.stories.student1Benefit')}
               />
@@ -335,17 +346,7 @@ const Landing = () => {
               <UserStory
                 name="Ngozi Okafor"
                 role={t('landing.stories.student')}
-                image={
-                  <svg className="w-24 h-24" viewBox="0 0 200 200">
-                    <circle cx="100" cy="100" r="100" fill="#CADAD1"/>
-                    <circle cx="100" cy="80" r="40" fill="#6D9F9A"/>
-                    <path d="M160 180C160 147.909 133.137 122 100 122C66.8629 122 40 147.909 40 180" stroke="#6D9F9A" strokeWidth="12"/>
-                    <rect x="70" y="70" width="10" height="15" rx="2" fill="white"/>
-                    <rect x="120" y="70" width="10" height="15" rx="2" fill="white"/>
-                    <path d="M85 95C85 95 92 105 100 105C108 105 115 95 115 95" stroke="white" strokeWidth="3" strokeLinecap="round"/>
-                    <path d="M60 60C60 60 68 45 100 45C132 45 140 60 140 60" stroke="#6D9F9A" strokeWidth="5"/>
-                  </svg>
-                }
+                image={<img src={Student2Svg} alt="Student" className="w-24 h-24" />}
                 quote={t('landing.stories.student2Quote')}
                 benefit={t('landing.stories.student2Benefit')}
               />
@@ -356,19 +357,7 @@ const Landing = () => {
               <UserStory
                 name="Mr. Emeka Nwosu"
                 role={t('landing.stories.teacher')}
-                image={
-                  <svg className="w-24 h-24" viewBox="0 0 200 200">
-                    <circle cx="100" cy="100" r="100" fill="#CADAD1"/>
-                    <circle cx="100" cy="65" r="35" fill="#1B9655"/>
-                    <path d="M150 180C150 152.386 127.614 130 100 130C72.3858 130 50 152.386 50 180" stroke="#1B9655" strokeWidth="12"/>
-                    <rect x="75" y="55" width="8" height="14" rx="2" fill="white"/>
-                    <rect x="117" y="55" width="8" height="14" rx="2" fill="white"/>
-                    <path d="M82 85C82 85 88 95 100 95C112 95 118 85 118 85" stroke="white" strokeWidth="3" strokeLinecap="round"/>
-                    <rect x="75" y="25" width="50" height="15" rx="2" fill="#1B9655"/>
-                    <rect x="90" y="15" width="20" height="10" rx="2" fill="#1B9655"/>
-                    <rect x="72" y="100" width="56" height="30" rx="4" fill="#EBA237"/>
-                  </svg>
-                }
+                image={<img src={TeacherSvg} alt="Teacher" className="w-24 h-24" />}
                 quote={t('landing.stories.teacherQuote')}
                 benefit={t('landing.stories.teacherBenefit')}
               />
@@ -379,21 +368,7 @@ const Landing = () => {
               <UserStory
                 name="Mrs. Fatima Ibrahim"
                 role={t('landing.stories.parent')}
-                image={
-                  <svg className="w-24 h-24" viewBox="0 0 200 200">
-                    <circle cx="100" cy="100" r="100" fill="#CADAD1"/>
-                    <circle cx="70" cy="80" r="30" fill="#EBA237"/>
-                    <circle cx="130" cy="80" r="30" fill="#1E4B68"/>
-                    <path d="M40 180C40 147.909 53.8629 122 70 122C86.1371 122 100 147.909 100 180" stroke="#EBA237" strokeWidth="10"/>
-                    <path d="M100 180C100 147.909 113.863 122 130 122C146.137 122 160 147.909 160 180" stroke="#1E4B68" strokeWidth="10"/>
-                    <rect x="60" y="70" width="6" height="10" rx="2" fill="white"/>
-                    <rect x="74" y="70" width="6" height="10" rx="2" fill="white"/>
-                    <rect x="120" y="70" width="6" height="10" rx="2" fill="white"/>
-                    <rect x="134" y="70" width="6" height="10" rx="2" fill="white"/>
-                    <path d="M65 90C65 90 67 95 70 95C73 95 75 90 75 90" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-                    <path d="M125 90C125 90 127 95 130 95C133 95 135 90 135 90" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-                  </svg>
-                }
+                image={<img src={ParentSvg} alt="Parent" className="w-24 h-24" />}
                 quote={t('landing.stories.parentQuote')}
                 benefit={t('landing.stories.parentBenefit')}
               />
