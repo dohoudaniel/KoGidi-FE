@@ -57,7 +57,7 @@ const Footer = () => {
           </motion.div>
           
           <motion.div variants={itemAnimation}>
-            <h3 className="font-semibold text-lg mb-4 text-white">{t('landing.footer.links')}</h3>
+            <h3 className="font-semibold text-lg mb-4 text-white">{t('nav.links')}</h3>
             <ul className="space-y-2">
               <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
                 <Link to="/" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm">
@@ -71,19 +71,19 @@ const Footer = () => {
               </motion.li>
               <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
                 <Link to="/about" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm">
-                  {t('landing.footer.about')}
+                  {t('nav.about')}
                 </Link>
               </motion.li>
               <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
                 <Link to="/contact" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm">
-                  {t('landing.footer.contact')}
+                  {t('nav.contact')}
                 </Link>
               </motion.li>
             </ul>
           </motion.div>
           
           <motion.div variants={itemAnimation}>
-            <h3 className="font-semibold text-lg mb-4 text-white">{t('landing.footer.download')}</h3>
+            <h3 className="font-semibold text-lg mb-4 text-white">{t('nav.download')}</h3>
             <ul className="space-y-2">
               <motion.li whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 300 }}>
                 <a href="#" className="text-white/80 hover:text-kogidi-teal transition-colors text-sm flex items-center gap-2">
@@ -107,7 +107,7 @@ const Footer = () => {
           </motion.div>
           
           <motion.div variants={itemAnimation}>
-            <h3 className="font-semibold text-lg mb-4 text-white">{t('landing.footer.social')}</h3>
+            <h3 className="font-semibold text-lg mb-4 text-white">{t('nav.social')}</h3>
             <div className="flex flex-wrap gap-3">
               <motion.a 
                 href="#" 
@@ -157,15 +157,15 @@ const Footer = () => {
             </div>
             
             <div className="mt-6">
-              <h4 className="text-sm font-medium text-white mb-2">{t('landing.footer.newsletter')}</h4>
+              <h4 className="text-sm font-medium text-white mb-2">{t('nav.newsletter')}</h4>
               <div className="flex max-w-md">
                 <input 
                   type="email" 
-                  placeholder={t('landing.footer.emailPlaceholder')}
+                  placeholder={t('nav.emailPlaceholder')}
                   className="bg-white/10 text-white rounded-l px-3 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-kogidi-teal"
                 />
                 <button className="bg-kogidi-gold hover:bg-kogidi-gold/90 text-kogidi-dark px-4 py-2 rounded-r text-sm font-medium transition-colors">
-                  {t('landing.footer.subscribe')}
+                  {t('nav.subscribe')}
                 </button>
               </div>
             </div>

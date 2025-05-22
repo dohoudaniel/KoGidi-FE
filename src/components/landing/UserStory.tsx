@@ -14,7 +14,7 @@ const UserStory = ({ name, role, image, quote, benefit }: UserStoryProps) => {
   return (
     <motion.div 
       className="kogidi-card p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
-      whileHover={{ y: -5 }}
+      whileHover={{ y: -5, boxShadow: "0 10px 25px rgba(0, 0, 0, 0.1)" }}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -26,13 +26,17 @@ const UserStory = ({ name, role, image, quote, benefit }: UserStoryProps) => {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.2, duration: 0.5 }}
       >
-        <div className="mb-4 w-24 h-24">
+        <motion.div 
+          className="mb-4 w-24 h-24"
+          whileHover={{ scale: 1.05, rotate: [0, -3, 3, 0] }}
+          transition={{ duration: 0.3 }}
+        >
           {image}
-        </div>
-        <div>
+        </motion.div>
+        <motion.div>
           <h4 className="font-semibold text-lg text-kogidi-dark">{name}</h4>
           <p className="text-kogidi-dark/70 text-sm">{role}</p>
-        </div>
+        </motion.div>
       </motion.div>
       
       <motion.blockquote 
@@ -51,6 +55,7 @@ const UserStory = ({ name, role, image, quote, benefit }: UserStoryProps) => {
         initial={{ opacity: 0, x: -10 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.6, duration: 0.5 }}
+        whileHover={{ scale: 1.02 }}
       >
         <p className="text-kogidi-green font-medium">✓ {benefit}</p>
       </motion.div>

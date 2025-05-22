@@ -21,13 +21,27 @@ const FeatureCard = ({ icon, title, description, className = '' }: FeatureCardPr
     >
       <motion.div 
         className="mb-4 bg-white rounded-full w-16 h-16 flex items-center justify-center"
-        whileHover={{ rotate: [0, 10, -10, 0] }}
+        whileHover={{ rotate: [0, 10, -10, 0], scale: 1.05 }}
         transition={{ duration: 0.5 }}
       >
         {icon}
       </motion.div>
-      <h3 className="text-xl font-semibold mb-3">{title}</h3>
-      <p className="text-kogidi-dark/70">{description}</p>
+      <motion.h3 
+        className="text-xl font-semibold mb-3"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2 }}
+      >
+        {title}
+      </motion.h3>
+      <motion.p 
+        className="text-kogidi-dark/70"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+      >
+        {description}
+      </motion.p>
     </motion.div>
   );
 };

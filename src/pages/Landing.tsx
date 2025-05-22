@@ -20,6 +20,7 @@ import Student1Svg from '@/assets/student1.svg';
 import Student2Svg from '@/assets/student2.svg';
 import TeacherSvg from '@/assets/teacher.svg';
 import ParentSvg from '@/assets/parent.svg';
+import KoGidiAppInterface from '/public/logo.png';
 
 // Animation variants
 const containerVariants = {
@@ -130,11 +131,13 @@ const Landing = () => {
               whileHover={{ y: -5, boxShadow: "0 10px 25px rgba(0, 0, 0, 0.1)" }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              <img 
-                src="/public/logo.png" 
+              <motion.img 
+                src={KoGidiAppInterface}
                 alt="KoGidi App Interface" 
-                className="rounded-md w-full aspect-video object-cover"
-                style={{background: "#CADAD1"}}
+                className="rounded-md w-full aspect-video object-contain"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5 }}
               />
             </motion.div>
           </motion.div>

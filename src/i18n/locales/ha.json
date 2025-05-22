@@ -9,7 +9,15 @@
     "courses": "Darussan",
     "dashboard": "Dashbord",
     "progress": "Ci Gaba",
-    "settings": "Saituna"
+    "settings": "Saituna",
+    "links": "Hanyoyin Gaggawa",
+    "about": "Game da Mu",
+    "contact": "Tuntuɓe Mu",
+    "download": "Sauke App",
+    "social": "Biyo mu",
+    "newsletter": "Rajista don Labarai",
+    "emailPlaceholder": "Shigar da imel ɗinka",
+    "subscribe": "Biyo mu"
   },
   "auth": {
     "login": "Shiga",
@@ -90,6 +98,17 @@
       "title": "Shin Ka Shirya Don Fara Koyo?",
       "subtitle": "Haɗa kai tare da dubbai na ɗalibai Najeriya da suka riga suna amfani da KoGidi don koyo a kowane lokaci, a ko'ina, har ma babu haɗin intanet.",
       "buttonText": "Fara Yau"
+    },
+    "footer": {
+      "links": "Hanyoyin Gaggawa",
+      "about": "Game da Mu",
+      "contact": "Tuntuɓe Mu",
+      "download": "Sauke App",
+      "social": "Biyo mu",
+      "newsletter": "Rajista don Labarai",
+      "emailPlaceholder": "Shigar da imel ɗinka",
+      "subscribe": "Biyo mu",
+      "copyright": "© 2023 KoGidi. Duk hakkin mallaka."
     }
   },
   "dashboard": {

@@ -37,10 +37,10 @@ const Layout = ({ children, hideFooter = false }: LayoutProps) => {
   const { isVoiceAssistantActive, deactivateVoiceAssistant } = useAppContext();
   
   return (
-    <div className="flex flex-col min-h-screen overflow-x-hidden">
+    <div className="flex flex-col min-h-screen overflow-hidden bg-white">
       <Header />
       <motion.main 
-        className="flex-1 w-full max-w-[1920px] mx-auto"
+        className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6"
         initial="initial"
         animate="animate"
         exit="exit"
@@ -59,7 +59,7 @@ const Layout = ({ children, hideFooter = false }: LayoutProps) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: "spring", damping: 20, stiffness: 300 }}
-            className="fixed bottom-0 right-0 z-50"
+            className="fixed bottom-4 right-4 z-50"
           >
             <VoiceAssistant 
               isOpen={isVoiceAssistantActive} 

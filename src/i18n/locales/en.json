@@ -9,7 +9,15 @@
     "courses": "Courses",
     "dashboard": "Dashboard",
     "progress": "Progress",
-    "settings": "Settings"
+    "settings": "Settings",
+    "links": "Quick Links",
+    "about": "About Us",
+    "contact": "Contact Us",
+    "download": "Download App",
+    "social": "Follow Us",
+    "newsletter": "Subscribe to Newsletter",
+    "emailPlaceholder": "Enter your email",
+    "subscribe": "Subscribe"
   },
   "auth": {
     "login": "Log In",
@@ -112,9 +120,14 @@
       "buttonText": "Get Started Today"
     },
     "footer": {
-      "download": "Download App",
+      "links": "Quick Links",
+      "about": "About Us",
       "contact": "Contact Us",
+      "download": "Download App",
       "social": "Follow Us",
+      "newsletter": "Subscribe to Newsletter",
+      "emailPlaceholder": "Enter your email",
+      "subscribe": "Subscribe",
       "copyright": "© 2023 KoGidi. All rights reserved."
     }
   },
