@@ -1,5 +1,6 @@
+
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useAppContext } from '@/contexts/AppContext';
+import { useAuth } from '@/hooks/useAuth';
 import LanguageSelector from '../shared/LanguageSelector';
 import AuthModal from '../auth/AuthModal';
 import { Mic, Menu } from 'lucide-react';
@@ -24,23 +26,27 @@ import logoSvg from '@/assets/logo.svg';
 
 const Header = () => {
   const { t } = useTranslation();
-  const { isAuthenticated, user, logout, activateVoiceAssistant } = useAppContext();
+  const { activateVoiceAssistant } = useAppContext();
+  const { isAuthenticated, user, logout } = useAuth();
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalTab, setAuthModalTab] = useState<'login' | 'signup'>('login');
   const isMobile = useIsMobile();
+  const navigate = useNavigate();
   
   const handleLoginClick = () => {
-    setAuthModalTab('login');
-    setIsAuthModalOpen(true);
+    navigate('/login');
   };
   
   const handleSignupClick = () => {
-    setAuthModalTab('signup');
-    setIsAuthModalOpen(true);
+    navigate('/signup');
   };
   
   const handleVoiceClick = () => {
     activateVoiceAssistant();
+  };
+  
+  const handleLogoutClick = async () => {
+    await logout();
   };
   
   const navAnimation = {
@@ -165,7 +171,7 @@ const Header = () => {
                   <Link to="/settings">Settings</Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={logout}>
+                <DropdownMenuItem onClick={handleLogoutClick}>
                   Sign Out
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -237,6 +243,15 @@ const Header = () => {
                           {t('nav.settings')}
                         </Link>
                       </motion.div>
+                      <motion.div variants={navItemAnimation}>
+                        <Button 
+                          variant="outline" 
+                          className="w-full justify-start" 
+                          onClick={handleLogoutClick}
+                        >
+                          {t('auth.logout')}
+                        </Button>
+                      </motion.div>
                     </>
                   )}
                 </motion.div>
@@ -256,12 +271,6 @@ const Header = () => {
           </Sheet>
         </div>
       </div>
-      
-      <AuthModal 
-        isOpen={isAuthModalOpen} 
-        onClose={() => setIsAuthModalOpen(false)} 
-        defaultTab={authModalTab}
-      />
     </motion.header>
   );
 };

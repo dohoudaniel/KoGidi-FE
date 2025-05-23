@@ -1,5 +1,6 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { UserType, useAuth } from '@/hooks/useAuth';
 
 interface Course {
   id: string;
@@ -13,25 +14,13 @@ interface Course {
   progress: number;
 }
 
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  isTeacher: boolean;
-  preferredLanguage: string;
-}
-
 interface AppContextType {
-  user: User | null;
-  isAuthenticated: boolean;
   courses: Course[];
   downloadedCourses: Course[];
   currentCourse: Course | null;
   isVoiceAssistantActive: boolean;
   activateVoiceAssistant: () => void;
   deactivateVoiceAssistant: () => void;
-  login: (email: string, password: string) => Promise<void>;
-  logout: () => void;
   downloadCourse: (courseId: string) => void;
   openCourse: (courseId: string) => void;
   changeLanguage: (language: string) => void;
@@ -110,49 +99,11 @@ const mockCourses: Course[] = [
 ];
 
 export const AppProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [courses, setCourses] = useState<Course[]>(mockCourses);
   const [currentCourse, setCurrentCourse] = useState<Course | null>(null);
   const [isVoiceAssistantActive, setIsVoiceAssistantActive] = useState(false);
 
   const downloadedCourses = courses.filter(course => course.isDownloaded);
-
-  // Check if user is already logged in (from localStorage)
-  useEffect(() => {
-    const storedUser = localStorage.getItem('kogidi-user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-      setIsAuthenticated(true);
-    }
-  }, []);
-
-  const login = async (email: string, password: string) => {
-    // Simulate API call
-    return new Promise<void>((resolve, reject) => {
-      setTimeout(() => {
-        // Mock user data
-        const mockUser: User = {
-          id: '123',
-          name: 'Adeola Johnson',
-          email: email,
-          isTeacher: false,
-          preferredLanguage: 'en'
-        };
-
-        setUser(mockUser);
-        setIsAuthenticated(true);
-        localStorage.setItem('kogidi-user', JSON.stringify(mockUser));
-        resolve();
-      }, 1000);
-    });
-  };
-
-  const logout = () => {
-    setUser(null);
-    setIsAuthenticated(false);
-    localStorage.removeItem('kogidi-user');
-  };
 
   const downloadCourse = (courseId: string) => {
     setCourses(prevCourses => 
@@ -181,33 +132,18 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const changeLanguage = (language: string) => {
-    if (user) {
-      setUser({
-        ...user,
-        preferredLanguage: language
-      });
-      
-      // Update localStorage
-      localStorage.setItem('kogidi-user', JSON.stringify({
-        ...user,
-        preferredLanguage: language
-      }));
-    }
+    // Language is now handled directly in i18n
   };
 
   return (
     <AppContext.Provider
       value={{
-        user,
-        isAuthenticated,
         courses,
         downloadedCourses,
         currentCourse,
         isVoiceAssistantActive,
         activateVoiceAssistant,
         deactivateVoiceAssistant,
-        login,
-        logout,
         downloadCourse,
         openCourse,
         changeLanguage,
