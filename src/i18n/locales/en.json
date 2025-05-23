@@ -155,14 +155,21 @@
     "quiz": "Quiz"
   },
   "voice": {
+    "assistant": "Voice Assistant",
     "listening": "Listening...",
     "speak": "Speak now",
+    "youSaid": "You said",
+    "processing": "Processing your question...",
     "examples": "Try asking:",
     "exampleQuestions": [
       "What is photosynthesis?",
       "How do I solve this equation?",
       "Translate 'Hello' to Yoruba"
-    ]
+    ],
+    "error": "Voice Recognition Error",
+    "processingError": "Processing Error",
+    "tryAgain": "Please try again",
+    "tapToSpeak": "Tap the microphone button to start speaking or click on a suggestion"
   },
   "progress": {
     "bySubject": "By Subject",

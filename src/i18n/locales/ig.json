@@ -90,6 +90,17 @@
       "title": "Ị Kwadola Imaara Ịmụta?",
       "subtitle": "Soro ọtụtụ puku ndị mmụta Naịjirịa na-eji KoGidi emụta n'oge ọbụla, ebe ọbụla, ọbụlagodi n'enweghị ịntanetị.",
       "buttonText": "Malite Taa"
+    },
+    "footer": {
+      "links": "Njikọ Ngwa Ngwa",
+      "about": "Banyere Anyị",
+      "contact": "Kpọtụrụ Anyị",
+      "download": "Budata App",
+      "social": "Soro Anyị",
+      "newsletter": "Debanye maka Akwụkwọ Akụkọ",
+      "emailPlaceholder": "Tinye email gị",
+      "subscribe": "Debanye",
+      "copyright": "© 2023 KoGidi. Ikike nile echekwabara."
     }
   },
   "dashboard": {
@@ -116,14 +127,21 @@
     "quiz": "Ajụjụ"
   },
   "voice": {
+    "assistant": "Enyemaka Olu",
     "listening": "Na-ege ntị...",
     "speak": "Kwuo ugbu a",
+    "youSaid": "Ị kwuru",
+    "processing": "Na-arụ ọrụ na ajụjụ gị...",
     "examples": "Gbalịa ịjụ:",
     "exampleQuestions": [
       "Gịnị bụ photosynthesis?",
       "Kedu ka m ga-esi dozie nhe mgbakọ a?",
       "Tụgharịa 'Hello' n'asụsụ Igbo"
-    ]
+    ],
+    "error": "Nsogbu Nghọta Olu",
+    "processingError": "Nsogbu Ịrụ Ọrụ",
+    "tryAgain": "Biko gbalịa ọzọ",
+    "tapToSpeak": "Kụọ bọtịnụ maịkrofonu ịmalite ikwu okwu ma ọ bụ pịa ndụmọdụ"
   },
   "progress": {
     "bySubject": "Site na Ihe Ọmụmụ",

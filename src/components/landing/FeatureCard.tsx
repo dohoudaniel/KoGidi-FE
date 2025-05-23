@@ -20,7 +20,7 @@ const FeatureCard = ({ icon, title, description, className = '' }: FeatureCardPr
       transition={{ duration: 0.5 }}
     >
       <motion.div 
-        className="mb-4 bg-white rounded-full w-16 h-16 flex items-center justify-center"
+        className="mb-4 bg-white rounded-full w-16 h-16 flex items-center justify-center overflow-hidden"
         whileHover={{ rotate: [0, 10, -10, 0], scale: 1.05 }}
         transition={{ duration: 0.5 }}
       >

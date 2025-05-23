@@ -112,9 +112,14 @@
       "buttonText": "Bẹ̀rẹ̀ Lónìí"
     },
     "footer": {
-      "download": "Gba App",
+      "links": "Àwọn Ọ̀nà Kíákíá",
+      "about": "Nípa Wa",
       "contact": "Kan Si Wa",
+      "download": "Gba App",
       "social": "Tẹ̀lé Wa",
+      "newsletter": "Forúkọsílẹ̀ fún Ìròyìn",
+      "emailPlaceholder": "Tẹ ímeèlì rẹ sí ibí",
+      "subscribe": "Forúkọsílẹ̀",
       "copyright": "© 2023 KoGidi. Gbogbo ẹ̀tọ́ wà ní àbọ̀."
     }
   },
@@ -142,14 +147,21 @@
     "quiz": "Ìdánwò"
   },
   "voice": {
+    "assistant": "Aṣàrànwọ́ Ohùn",
     "listening": "Ń Gbọ́rọ̀...",
     "speak": "Sọ̀rọ̀ báyìí",
+    "youSaid": "O sọ pé",
+    "processing": "Ń ṣe ìgbéṣẹ̀ ìbéèrè rẹ...",
     "examples": "Gbìyànjú béèrè:",
     "exampleQuestions": [
       "Kí ni photosynthesis?",
       "Báwo ni mo ṣe le ṣe àlàyé èyí?",
       "Túmọ̀ 'Báwo ni' sí Gẹ̀ẹ́sì"
-    ]
+    ],
+    "error": "Àṣìṣe Ìdámọ̀ Ohùn",
+    "processingError": "Àṣìṣe Ìgbéṣẹ̀",
+    "tryAgain": "Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan si",
+    "tapToSpeak": "Tẹ́ bọ́tìnì maikírofóònù láti bẹ̀rẹ̀ sísọ̀rọ̀ tàbí tẹ́ lórí ìdámọ̀ràn kan"
   },
   "progress": {
     "bySubject": "Nípa Ẹ̀kọ́",

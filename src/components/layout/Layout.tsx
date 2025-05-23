@@ -1,6 +1,7 @@
 
 import { ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import Header from './Header';
 import Footer from './Footer';
 import VoiceAssistant from '../shared/VoiceAssistant';
@@ -34,6 +35,7 @@ const pageVariants = {
 };
 
 const Layout = ({ children, hideFooter = false }: LayoutProps) => {
+  const { t } = useTranslation();
   const { isVoiceAssistantActive, deactivateVoiceAssistant } = useAppContext();
   
   return (

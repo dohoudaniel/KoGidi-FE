@@ -135,14 +135,21 @@
     "quiz": "Tambayoyi"
   },
   "voice": {
+    "assistant": "Mataimaki Na Murya",
     "listening": "Ina Sauraro...",
     "speak": "Yi Magana Yanzu",
+    "youSaid": "Ka ce",
+    "processing": "Ana aiwatar da tambayarka...",
     "examples": "Gwada tambaya:",
     "exampleQuestions": [
       "Menene photosynthesis?",
       "Ta yaya zan warware wannan lissafi?",
       "Fassara 'Hello' zuwa Hausa"
-    ]
+    ],
+    "error": "Kuskuren Gane Murya",
+    "processingError": "Kuskuren Aiwatarwa",
+    "tryAgain": "Da fatan za a sake gwadawa",
+    "tapToSpeak": "Danna maɗushin maikirfo don fara magana ko danna shawara"
   },
   "progress": {
     "bySubject": "Ta Hanyar Batun",
