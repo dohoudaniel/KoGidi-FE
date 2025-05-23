@@ -1,6 +1,5 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { UserType, useAuth } from '@/hooks/useAuth';
 
 interface Course {
   id: string;

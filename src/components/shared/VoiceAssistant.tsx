@@ -84,8 +84,8 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
         console.error('Speech recognition error', event.error);
         setIsListening(false);
         toast({
-          title: t('voice.error'),
-          description: t('voice.errorDescription'),
+          title: t('voice.error', 'Speech Recognition Error'),
+          description: t('voice.errorDescription', 'There was a problem with speech recognition. Please try again.'),
           variant: "destructive",
         });
       };
@@ -100,8 +100,8 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
       setTimeout(() => {
         setIsListening(false);
         toast({
-          title: t('voice.notSupported'),
-          description: t('voice.notSupportedDescription'),
+          title: t('voice.notSupported', 'Feature Not Supported'),
+          description: t('voice.notSupportedDescription', 'Your browser does not support speech recognition.'),
           variant: "destructive",
         });
       }, 1000);
@@ -120,16 +120,16 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
   
   const processQuery = (query: string) => {
     // Simulate AI processing
-    setResponse(t('voice.thinking'));
+    setResponse(t('voice.thinking', 'Thinking...'));
     
     // In a real implementation, this would call an API
     setTimeout(() => {
       // Sample responses (would be replaced with actual AI responses)
       const responses: Record<string, string> = {
-        photosynthesis: t('voice.responses.photosynthesis'),
-        equation: t('voice.responses.equation'),
-        translate: t('voice.responses.translate'),
-        default: t('voice.responses.default')
+        photosynthesis: t('voice.responses.photosynthesis', 'Photosynthesis is the process by which green plants and some other organisms use sunlight to synthesize nutrients from carbon dioxide and water.'),
+        equation: t('voice.responses.equation', 'To solve an equation, you need to isolate the variable. For example, in x + 5 = 10, subtract 5 from both sides to get x = 5.'),
+        translate: t('voice.responses.translate', 'Hello in Yoruba is "Pẹlẹ". In Igbo it is "Nnọọ". In Hausa it is "Sannu".'),
+        default: t('voice.responses.default', 'I\'m sorry, I don\'t have an answer for that question. Could you try asking something else?')
       };
       
       const queryLower = query.toLowerCase();
@@ -160,17 +160,18 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
   };
   
   return (
-    <div className="bg-white rounded-lg shadow-lg p-4 w-80 max-w-full">
+    <div className="bg-white rounded-lg shadow-lg p-4 w-full sm:w-80 max-w-full">
       <div className="flex justify-between items-center mb-4">
         <h3 className="font-semibold text-lg flex items-center">
           <Mic className="mr-2 h-5 w-5 text-kogidi-green" />
-          {t('voice.assistant')}
+          {t('voice.assistant', 'Voice Assistant')}
         </h3>
         <Button 
           variant="ghost" 
           size="sm" 
           className="rounded-full h-8 w-8 p-0" 
           onClick={onClose}
+          aria-label="Close"
         >
           <X className="h-4 w-4" />
           <span className="sr-only">Close</span>
@@ -178,9 +179,9 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
       </div>
       
       <div className="mb-4">
-        <h4 className="font-medium mb-2">{i18n.language}</h4>
+        <h4 className="font-medium mb-2">{currentLanguage}</h4>
         <p className="text-sm text-muted-foreground mb-2">
-          {t('voice.tryAsking')}
+          {t('voice.tryAsking', 'Try asking:')}
         </p>
         
         <div className="space-y-2">
@@ -205,7 +206,7 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
       
       {transcript && (
         <div className="mb-4 p-3 bg-muted rounded-md">
-          <p className="text-sm font-medium">{t('voice.query')}</p>
+          <p className="text-sm font-medium">{t('voice.query', 'Your question:')}</p>
           <p className="text-sm">{transcript}</p>
         </div>
       )}
@@ -227,11 +228,10 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
         className="w-full"
         onClick={handleListenClick}
       >
-        {isListening ? t('voice.listening') : t('voice.tapToSpeak')}
+        {isListening ? t('voice.listening', 'Listening...') : t('voice.tapToSpeak', 'Tap to speak')}
       </Button>
     </div>
   );
 };
 
 export default VoiceAssistant;
-

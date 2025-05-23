@@ -12,13 +12,11 @@ const languages = [
 
 const LanguageSelector = () => {
   const { i18n } = useTranslation();
-  const { user, changeLanguage } = useAppContext();
+  const { changeLanguage } = useAppContext();
   
   const handleLanguageChange = (value: string) => {
     i18n.changeLanguage(value);
-    if (user) {
-      changeLanguage(value);
-    }
+    changeLanguage(value);
   };
   
   return (

@@ -2,8 +2,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { useAuth, UserType } from '@/hooks/useAuth';
-import { useForm, SubmitHandler } from 'react-hook-form';
+import { useAuth } from '@/hooks/useAuth';
+import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from "@/components/ui/button";
@@ -51,7 +51,7 @@ const Login = () => {
     },
   });
 
-  const onSubmit: SubmitHandler<LoginFormData> = async (data) => {
+  const onSubmit = async (data: LoginFormData) => {
     setIsLoading(true);
     
     try {
@@ -76,8 +76,8 @@ const Login = () => {
           transition={{ duration: 0.5 }}
         >
           <div className="space-y-2 text-center">
-            <h1 className="text-3xl font-bold">{t('auth.login')}</h1>
-            <p className="text-muted-foreground">{t('auth.loginDescription')}</p>
+            <h1 className="text-3xl font-bold">{t('auth.login', 'Login')}</h1>
+            <p className="text-muted-foreground">{t('auth.loginDescription', 'Enter your credentials to access your account')}</p>
           </div>
 
           <Form {...form}>
@@ -87,7 +87,7 @@ const Login = () => {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('auth.email')}</FormLabel>
+                    <FormLabel>{t('auth.email', 'Email')}</FormLabel>
                     <FormControl>
                       <Input 
                         placeholder="name@example.com" 
@@ -106,12 +106,12 @@ const Login = () => {
                 render={({ field }) => (
                   <FormItem>
                     <div className="flex justify-between items-center">
-                      <FormLabel>{t('auth.password')}</FormLabel>
+                      <FormLabel>{t('auth.password', 'Password')}</FormLabel>
                       <Link 
                         to="/forgot-password" 
                         className="text-sm text-primary hover:underline"
                       >
-                        {t('auth.forgot')}
+                        {t('auth.forgot', 'Forgot Password?')}
                       </Link>
                     </div>
                     <FormControl>
@@ -131,7 +131,7 @@ const Login = () => {
                 name="userType"
                 render={({ field }) => (
                   <FormItem className="space-y-3">
-                    <FormLabel>{t('auth.userType')}</FormLabel>
+                    <FormLabel>{t('auth.userType', 'I am a')}</FormLabel>
                     <FormControl>
                       <RadioGroup
                         onValueChange={field.onChange}
@@ -148,7 +148,7 @@ const Login = () => {
                           <FormControl>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="student" id="student" />
-                              <FormLabel htmlFor="student" className="cursor-pointer">{t('auth.student')}</FormLabel>
+                              <FormLabel htmlFor="student" className="cursor-pointer">{t('auth.student', 'Student')}</FormLabel>
                             </div>
                           </FormControl>
                         </FormItem>
@@ -164,7 +164,7 @@ const Login = () => {
                           <FormControl>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="teacher" id="teacher" />
-                              <FormLabel htmlFor="teacher" className="cursor-pointer">{t('auth.teacher')}</FormLabel>
+                              <FormLabel htmlFor="teacher" className="cursor-pointer">{t('auth.teacher', 'Teacher')}</FormLabel>
                             </div>
                           </FormControl>
                         </FormItem>
@@ -181,7 +181,7 @@ const Login = () => {
                           <FormControl>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="parent" id="parent" />
-                              <FormLabel htmlFor="parent" className="cursor-pointer">{t('auth.parent')}</FormLabel>
+                              <FormLabel htmlFor="parent" className="cursor-pointer">{t('auth.parent', 'Parent')}</FormLabel>
                             </div>
                           </FormControl>
                         </FormItem>
@@ -204,7 +204,7 @@ const Login = () => {
                       />
                     </FormControl>
                     <div className="space-y-1 leading-none">
-                      <FormLabel>{t('auth.rememberMe')}</FormLabel>
+                      <FormLabel>{t('auth.rememberMe', 'Remember me')}</FormLabel>
                     </div>
                   </FormItem>
                 )}
@@ -216,7 +216,7 @@ const Login = () => {
                 className="w-full" 
                 disabled={isLoading}
               >
-                {isLoading ? t('auth.signingIn') : t('auth.login')}
+                {isLoading ? t('auth.signingIn', 'Signing in...') : t('auth.login', 'Login')}
               </Button>
             </form>
           </Form>
@@ -227,7 +227,7 @@ const Login = () => {
             </div>
             <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-background px-2 text-muted-foreground">
-                {t('auth.or')}
+                {t('auth.or', 'or')}
               </span>
             </div>
           </div>
@@ -255,17 +255,17 @@ const Login = () => {
                 d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"
               />
             </svg>
-            {t('auth.withGoogle')}
+            {t('auth.withGoogle', 'Sign in with Google')}
           </Button>
           
           <div className="text-center">
             <p className="text-sm text-muted-foreground">
-              {t('auth.noAccount')}{' '}
+              {t('auth.noAccount', "Don't have an account?")}{' '}
               <Link 
                 to="/signup" 
                 className="text-primary font-medium hover:underline"
               >
-                {t('auth.createAccount')}
+                {t('auth.createAccount', 'Create an account')}
               </Link>
             </p>
           </div>

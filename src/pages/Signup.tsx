@@ -2,8 +2,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth, UserType } from '@/hooks/useAuth';
-import { useForm, SubmitHandler } from 'react-hook-form';
+import { useAuth } from '@/hooks/useAuth';
+import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from "@/components/ui/button";
@@ -66,7 +66,7 @@ const Signup = () => {
     },
   });
 
-  const onSubmit: SubmitHandler<SignupFormData> = async (data) => {
+  const onSubmit = async (data: SignupFormData) => {
     setIsLoading(true);
     
     try {
@@ -91,8 +91,8 @@ const Signup = () => {
           transition={{ duration: 0.5 }}
         >
           <div className="space-y-2 text-center">
-            <h1 className="text-3xl font-bold">{t('auth.signup')}</h1>
-            <p className="text-muted-foreground">{t('auth.signupDescription')}</p>
+            <h1 className="text-3xl font-bold">{t('auth.signup', 'Sign Up')}</h1>
+            <p className="text-muted-foreground">{t('auth.signupDescription', 'Create an account to start using KoGidi')}</p>
           </div>
 
           <Form {...form}>
@@ -103,9 +103,9 @@ const Signup = () => {
                   name="first_name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('auth.firstName')}</FormLabel>
+                      <FormLabel>{t('auth.firstName', 'First Name')}</FormLabel>
                       <FormControl>
-                        <Input placeholder={t('auth.firstNamePlaceholder')} {...field} />
+                        <Input placeholder={t('auth.firstNamePlaceholder', 'John')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -117,9 +117,9 @@ const Signup = () => {
                   name="last_name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('auth.lastName')}</FormLabel>
+                      <FormLabel>{t('auth.lastName', 'Last Name')}</FormLabel>
                       <FormControl>
-                        <Input placeholder={t('auth.lastNamePlaceholder')} {...field} />
+                        <Input placeholder={t('auth.lastNamePlaceholder', 'Doe')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -132,7 +132,7 @@ const Signup = () => {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('auth.email')}</FormLabel>
+                    <FormLabel>{t('auth.email', 'Email')}</FormLabel>
                     <FormControl>
                       <Input placeholder="name@example.com" type="email" {...field} />
                     </FormControl>
@@ -146,7 +146,7 @@ const Signup = () => {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('auth.password')}</FormLabel>
+                    <FormLabel>{t('auth.password', 'Password')}</FormLabel>
                     <FormControl>
                       <Input placeholder="••••••••" type="password" {...field} />
                     </FormControl>
@@ -160,11 +160,11 @@ const Signup = () => {
                 name="resident_state"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('auth.residentState')}</FormLabel>
+                    <FormLabel>{t('auth.residentState', 'State of Residence')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder={t('auth.selectState')} />
+                          <SelectValue placeholder={t('auth.selectState', 'Select a state')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -185,7 +185,7 @@ const Signup = () => {
                 name="userType"
                 render={({ field }) => (
                   <FormItem className="space-y-3">
-                    <FormLabel>{t('auth.userType')}</FormLabel>
+                    <FormLabel>{t('auth.userType', 'I am a')}</FormLabel>
                     <FormControl>
                       <RadioGroup
                         onValueChange={field.onChange}
@@ -202,7 +202,7 @@ const Signup = () => {
                           <FormControl>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="student" id="signup-student" />
-                              <FormLabel htmlFor="signup-student" className="cursor-pointer">{t('auth.student')}</FormLabel>
+                              <FormLabel htmlFor="signup-student" className="cursor-pointer">{t('auth.student', 'Student')}</FormLabel>
                             </div>
                           </FormControl>
                         </FormItem>
@@ -218,7 +218,7 @@ const Signup = () => {
                           <FormControl>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="teacher" id="signup-teacher" />
-                              <FormLabel htmlFor="signup-teacher" className="cursor-pointer">{t('auth.teacher')}</FormLabel>
+                              <FormLabel htmlFor="signup-teacher" className="cursor-pointer">{t('auth.teacher', 'Teacher')}</FormLabel>
                             </div>
                           </FormControl>
                         </FormItem>
@@ -235,7 +235,7 @@ const Signup = () => {
                           <FormControl>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="parent" id="signup-parent" />
-                              <FormLabel htmlFor="signup-parent" className="cursor-pointer">{t('auth.parent')}</FormLabel>
+                              <FormLabel htmlFor="signup-parent" className="cursor-pointer">{t('auth.parent', 'Parent')}</FormLabel>
                             </div>
                           </FormControl>
                         </FormItem>
@@ -252,7 +252,7 @@ const Signup = () => {
                 className="w-full" 
                 disabled={isLoading}
               >
-                {isLoading ? t('auth.creatingAccount') : t('auth.signup')}
+                {isLoading ? t('auth.creatingAccount', 'Creating account...') : t('auth.signup', 'Sign Up')}
               </Button>
             </form>
           </Form>
@@ -263,7 +263,7 @@ const Signup = () => {
             </div>
             <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-background px-2 text-muted-foreground">
-                {t('auth.or')}
+                {t('auth.or', 'or')}
               </span>
             </div>
           </div>
@@ -291,17 +291,17 @@ const Signup = () => {
                 d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"
               />
             </svg>
-            {t('auth.withGoogle')}
+            {t('auth.withGoogle', 'Sign up with Google')}
           </Button>
           
           <div className="text-center">
             <p className="text-sm text-muted-foreground">
-              {t('auth.alreadyHaveAccount')}{' '}
+              {t('auth.alreadyHaveAccount', 'Already have an account?')}{' '}
               <Link 
                 to="/login" 
                 className="text-primary font-medium hover:underline"
               >
-                {t('auth.loginHere')}
+                {t('auth.loginHere', 'Login here')}
               </Link>
             </p>
           </div>

@@ -8,11 +8,13 @@ import Layout from '@/components/layout/Layout';
 import CourseCard from '@/components/shared/CourseCard';
 import ProgressChart from '@/components/shared/ProgressChart';
 import { useAppContext } from '@/contexts/AppContext';
+import { useAuth } from '@/hooks/useAuth';
 import { Mic } from 'lucide-react';
 
 const Dashboard = () => {
   const { t } = useTranslation();
-  const { user, downloadedCourses, courses, activateVoiceAssistant } = useAppContext();
+  const { user } = useAuth();
+  const { downloadedCourses, courses, activateVoiceAssistant } = useAppContext();
   const [activeTab, setActiveTab] = useState('all');
   
   // Recent activity data (mock)
@@ -60,13 +62,13 @@ const Dashboard = () => {
               {t('dashboard.welcome')}{user ? `, ${user.name}` : ''}
             </h1>
             <p className="text-gray-600">
-              Here's your learning summary and recent activities
+              {t('dashboard.summary', "Here's your learning summary and recent activities")}
             </p>
           </div>
           
           <Button size="lg" onClick={handleActivateVoiceAssistant}>
             <Mic className="mr-2 h-4 w-4" />
-            {t('dashboard.ask')}
+            {t('dashboard.ask', "Ask KoGidi")}
           </Button>
         </div>
         
@@ -74,17 +76,17 @@ const Dashboard = () => {
           <div className="lg:col-span-2">
             <Card className="mb-8">
               <CardHeader>
-                <CardTitle>{t('dashboard.continue')}</CardTitle>
+                <CardTitle>{t('dashboard.continue', "Continue Learning")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab}>
-                  <TabsList>
-                    <TabsTrigger value="all">All</TabsTrigger>
-                    <TabsTrigger value="downloaded">Downloaded</TabsTrigger>
-                    <TabsTrigger value="inProgress">In Progress</TabsTrigger>
+                  <TabsList className="grid grid-cols-3 mb-4">
+                    <TabsTrigger value="all">{t('courses.all', "All")}</TabsTrigger>
+                    <TabsTrigger value="downloaded">{t('courses.downloaded', "Downloaded")}</TabsTrigger>
+                    <TabsTrigger value="inProgress">{t('courses.inProgress', "In Progress")}</TabsTrigger>
                   </TabsList>
                   
-                  <TabsContent value="all" className="mt-4">
+                  <TabsContent value="all">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {courses.slice(0, 4).map((course) => (
                         <CourseCard key={course.id} {...course} />
@@ -92,7 +94,7 @@ const Dashboard = () => {
                     </div>
                   </TabsContent>
                   
-                  <TabsContent value="downloaded" className="mt-4">
+                  <TabsContent value="downloaded">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {downloadedCourses.length > 0 ? (
                         downloadedCourses.map((course) => (
@@ -100,13 +102,13 @@ const Dashboard = () => {
                         ))
                       ) : (
                         <p className="col-span-2 text-center py-8 text-muted-foreground">
-                          No downloaded courses yet. Browse the course catalog to download some.
+                          {t('dashboard.noDownloaded', "No downloaded courses yet. Browse the course catalog to download some.")}
                         </p>
                       )}
                     </div>
                   </TabsContent>
                   
-                  <TabsContent value="inProgress" className="mt-4">
+                  <TabsContent value="inProgress">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {courses.filter(course => course.progress > 0).length > 0 ? (
                         courses
@@ -116,7 +118,7 @@ const Dashboard = () => {
                           ))
                       ) : (
                         <p className="col-span-2 text-center py-8 text-muted-foreground">
-                          You haven't started any courses yet.
+                          {t('dashboard.noStarted', "You haven't started any courses yet.")}
                         </p>
                       )}
                     </div>
@@ -131,7 +133,7 @@ const Dashboard = () => {
           <div>
             <Card>
               <CardHeader>
-                <CardTitle>{t('dashboard.activity')}</CardTitle>
+                <CardTitle>{t('dashboard.activity', "Recent Activity")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-5">
@@ -150,7 +152,7 @@ const Dashboard = () => {
                 
                 {recentActivities.length === 0 && (
                   <p className="text-center py-8 text-muted-foreground">
-                    No recent activities to display.
+                    {t('dashboard.noActivities', "No recent activities to display.")}
                   </p>
                 )}
               </CardContent>

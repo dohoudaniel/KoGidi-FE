@@ -25,7 +25,10 @@
     "email": "Imel",
     "password": "Kalmar Sirri",
     "name": "Suna Cikakke",
-    "namePlaceholder": "Aminu Ibrahim",
+    "firstName": "Suna na Farko",
+    "lastName": "Suna na Karshe",
+    "firstNamePlaceholder": "Aminu",
+    "lastNamePlaceholder": "Ibrahim",
     "isTeacher": "Ni Malami Ne",
     "forgot": "An Manta Kalmar Sirri?",
     "or": "ko",
@@ -43,7 +46,13 @@
     "loginSuccess": "An Yi Nasarar Shiga",
     "welcomeBack": "Barka da dawowa zuwa KoGidi!",
     "signupSuccess": "An Ƙirƙiri Asusu",
-    "accountCreated": "An yi nasarar ƙirƙirar asusun KoGidi na ka!"
+    "accountCreated": "An yi nasarar ƙirƙirar asusun KoGidi na ka!",
+    "noAccount": "Ba ka da asusu?",
+    "createAccount": "Ƙirƙiri asusu",
+    "alreadyHaveAccount": "Kana riga da asusu?",
+    "loginHere": "Shiga nan",
+    "residentState": "Jihar da Kake Zaune",
+    "selectState": "Zaɓi jiha"
   },
   "landing": {
     "hero": {
@@ -117,7 +126,11 @@
     "download": "Sauke Modules",
     "ask": "Tambayi KoGidi",
     "activity": "Ayyuka Na Kwanan Nan",
-    "progress": "Ci Gaba"
+    "progress": "Ci Gaba",
+    "summary": "Ga takaitaccen bayanin koyon da ayyukan kwanan nan",
+    "noDownloaded": "Babu darussa da aka sauke har yanzu. Duba katalog na darussa don sauke wasu.",
+    "noStarted": "Ba ka fara wani darasi ba har yanzu.",
+    "noActivities": "Babu ayyuka na kwanan nan da za a nuna."
   },
   "courses": {
     "search": "Bincika darussan...",
@@ -126,7 +139,10 @@
     "grade": "Daraja",
     "subject": "Batun",
     "download": "Sauke",
-    "open": "Bude"
+    "open": "Bude",
+    "all": "Duka",
+    "downloaded": "An Sauke",
+    "inProgress": "Ana Cigaba"
   },
   "lesson": {
     "contents": "Abun Ciki",
@@ -138,15 +154,21 @@
     "assistant": "Mataimaki Na Murya",
     "listening": "Ina Sauraro...",
     "speak": "Yi Magana Yanzu",
+    "query": "Tambayarka:",
     "youSaid": "Ka ce",
     "processing": "Ana aiwatar da tambayarka...",
-    "examples": "Gwada tambaya:",
-    "exampleQuestions": [
-      "Menene photosynthesis?",
-      "Ta yaya zan warware wannan lissafi?",
-      "Fassara 'Hello' zuwa Hausa"
-    ],
+    "tryAsking": "Gwada tambaya:",
+    "thinking": "Ina tunani...",
+    "responses": {
+      "photosynthesis": "Photosynthesis ita ce aikin da tsirrai masu koren ganye ke yi da hasken rana don samar da abinci daga carbon dioxide da ruwa.",
+      "equation": "Don warware lissafi, kana buƙatar neman abu daya. Misali, a cikin x + 5 = 10, cire 5 daga kowane gefen don samun x = 5.",
+      "translate": "Hello a Turanci ke nan. A Hausa, ana ce da shi 'Sannu'. A Yoruba, ana ce da shi 'Bawo ni'. A Igbo, ana ce da shi 'Kedu'.",
+      "default": "Yi hakuri, ban da amsar wannan tambaya ba. Kana iya gwada wata tambaya?"
+    },
     "error": "Kuskuren Gane Murya",
+    "errorDescription": "An sami matsala wajen gane muryarka. Da fatan za a sake gwadawa.",
+    "notSupported": "Ba'a Goyan Bayan Wannan Aiki Ba",
+    "notSupportedDescription": "Manhajarka ba ta goyan bayan gane murya ba.",
     "processingError": "Kuskuren Aiwatarwa",
     "tryAgain": "Da fatan za a sake gwadawa",
     "tapToSpeak": "Danna maɗushin maikirfo don fara magana ko danna shawara"
