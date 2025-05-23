@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select";
 import Layout from '@/components/layout/Layout';
 import { motion } from 'framer-motion';
+import { Eye, EyeOff } from 'lucide-react';
 
 // Define Nigerian states
 const nigerianStates = [
@@ -42,8 +43,12 @@ const signupSchema = z.object({
   last_name: z.string().min(2, { message: "Last name must be at least 2 characters" }),
   email: z.string().email({ message: "Invalid email address" }),
   password: z.string().min(8, { message: "Password must be at least 8 characters" }),
+  password2: z.string().min(8, { message: "Confirm password must be at least 8 characters" }),
   resident_state: z.string().min(1, { message: "Please select your state of residence" }),
   userType: z.enum(['student', 'teacher', 'parent'] as const),
+}).refine((data) => data.password === data.password2, {
+  message: "Passwords don't match",
+  path: ["password2"],
 });
 
 type SignupFormData = z.infer<typeof signupSchema>;
@@ -53,6 +58,8 @@ const Signup = () => {
   const navigate = useNavigate();
   const { signup } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const form = useForm<SignupFormData>({
     resolver: zodResolver(signupSchema),
@@ -61,6 +68,7 @@ const Signup = () => {
       last_name: '',
       email: '',
       password: '',
+      password2: '',
       resident_state: '',
       userType: 'student',
     },
@@ -70,7 +78,20 @@ const Signup = () => {
     setIsLoading(true);
     
     try {
-      await signup(data);
+      // Convert userType to boolean flags
+      const signupData = {
+        first_name: data.first_name,
+        last_name: data.last_name,
+        email: data.email,
+        password: data.password,
+        password2: data.password2,
+        resident_state: data.resident_state,
+        is_student: data.userType === 'student',
+        is_teacher: data.userType === 'teacher',
+        is_parent: data.userType === 'parent',
+      };
+      
+      await signup(signupData, data.userType);
       // Redirect to dashboard after successful signup
       navigate('/dashboard');
     } catch (error) {
@@ -148,7 +169,47 @@ const Signup = () => {
                   <FormItem>
                     <FormLabel>{t('auth.password', 'Password')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="••••••••" type="password" {...field} />
+                      <div className="relative">
+                        <Input 
+                          placeholder="••••••••" 
+                          type={showPassword ? "text" : "password"} 
+                          {...field} 
+                        />
+                        <div 
+                          className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700"
+                          onClick={() => setShowPassword(!showPassword)}
+                          aria-label={showPassword ? "Hide password" : "Show password"}
+                        >
+                          {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                        </div>
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="password2"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('auth.confirmPassword', 'Confirm Password')}</FormLabel>
+                    <FormControl>
+                      <div className="relative">
+                        <Input 
+                          placeholder="••••••••" 
+                          type={showConfirmPassword ? "text" : "password"} 
+                          {...field} 
+                        />
+                        <div 
+                          className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700"
+                          onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                          aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                        >
+                          {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                        </div>
+                      </div>
                     </FormControl>
                     <FormMessage />
                   </FormItem>

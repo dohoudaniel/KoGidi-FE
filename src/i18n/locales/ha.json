@@ -1,4 +1,3 @@
-
 {
   "app": {
     "name": "KoGidi",
@@ -24,6 +23,7 @@
     "signup": "Yi Rajista",
     "email": "Imel",
     "password": "Kalmar Sirri",
+    "confirmPassword": "Tabbatar da Kalmar Sirri",
     "name": "Suna Cikakke",
     "firstName": "Suna na Farko",
     "lastName": "Suna na Karshe",
@@ -52,7 +52,13 @@
     "alreadyHaveAccount": "Kana riga da asusu?",
     "loginHere": "Shiga nan",
     "residentState": "Jihar da Kake Zaune",
-    "selectState": "Zaɓi jiha"
+    "selectState": "Zaɓi jiha",
+    "signupError": "Kuskuren Rajista",
+    "registrationFailed": "An sami matsala wajen ƙirƙirar asusu",
+    "loginError": "Kuskuren Shiga",
+    "invalidCredentials": "Imel ko kalmar sirri ba daidai ba",
+    "logoutSuccess": "An Yi Nasarar Fita",
+    "loggedOut": "An fita daga asusunka"
   },
   "landing": {
     "hero": {

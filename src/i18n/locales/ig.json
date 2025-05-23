@@ -1,4 +1,3 @@
-
 {
   "app": {
     "name": "KoGidi",
@@ -16,8 +15,13 @@
     "signup": "Debanye Aha",
     "email": "Email",
     "password": "Paswọọdụ",
+    "confirmPassword": "Kwenye Paswọọdụ",
     "name": "Aha Zuru Ezu",
     "namePlaceholder": "Chukwu Nneka",
+    "firstName": "Aha Mbụ",
+    "lastName": "Aha Ikpeazụ",
+    "firstNamePlaceholder": "Chukwu",
+    "lastNamePlaceholder": "Nneka",
     "isTeacher": "Abụ m Onye Nkuzi",
     "forgot": "Chefuru Paswọọdụ?",
     "or": "ma ọ bụ",
@@ -35,7 +39,19 @@
     "loginSuccess": "Mbanye Gara Nke Ọma",
     "welcomeBack": "Nnọọ ọzọ na KoGidi!",
     "signupSuccess": "Emepụtara Akaụntụ",
-    "accountCreated": "Emepụtara akaụntụ KoGidi gị nke ọma!"
+    "accountCreated": "Emepụtara akaụntụ KoGidi gị nke ọma!",
+    "noAccount": "Ịnweghị akaụntụ?",
+    "createAccount": "Mepụta akaụntụ",
+    "alreadyHaveAccount": "Ị nwerelarị akaụntụ?",
+    "loginHere": "Banye ebe a",
+    "residentState": "Steeti I Bi",
+    "selectState": "Họrọ steeti",
+    "signupError": "Mperi Ndebanye Aha",
+    "registrationFailed": "Ndebanye akaụntụ agaghị nke ọma",
+    "loginError": "Mperi Mbanye",
+    "invalidCredentials": "Email ma ọ bụ paswọọdụ adịghị mma",
+    "logoutSuccess": "Ịpụ Gaara Nke Ọma",
+    "loggedOut": "Ị apụọla na akaụntụ gị"
   },
   "landing": {
     "hero": {
@@ -63,7 +79,7 @@
     },
     "stories": {
       "title": "Akụkọ Ndị Ọrụ",
-      "subtitle": "Gee ntị ebe ndị nwa akwụkwọ, ndị nkuzi na ndị nne na nna na-eji KoGidi na Naịjirịa",
+      "subtitle": "Gee ntị ebe ndị nwa akwụkwọ, ndị nkuzi na ndị nne na-eji KoGidi na Naịjirịa",
       "student": "Nwa Akwụkwọ",
       "teacher": "Onye Nkuzi",
       "parent": "Nne/Nna",

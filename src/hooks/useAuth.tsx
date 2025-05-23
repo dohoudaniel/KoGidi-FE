@@ -37,14 +37,17 @@ interface SignupData {
   last_name: string;
   email: string;
   password: string;
+  password2: string;
   resident_state: string;
-  userType: UserType;
+  is_student: boolean;
+  is_teacher: boolean;
+  is_parent: boolean;
 }
 
 // Auth context interface
 interface AuthContextType extends AuthState {
   login: (data: LoginData) => Promise<void>;
-  signup: (data: SignupData) => Promise<void>;
+  signup: (data: SignupData, userType: UserType) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
@@ -145,19 +148,23 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   };
 
   // Signup function
-  const signup = async (data: SignupData) => {
+  const signup = async (data: SignupData, userType: UserType) => {
     try {
-      // Format the name as the API expects
+      // Format the request as the API expects
       const payload = {
         first_name: data.first_name,
         last_name: data.last_name,
         email: data.email,
         password: data.password,
+        password2: data.password2,
         resident_state: data.resident_state,
+        is_student: data.is_student,
+        is_teacher: data.is_teacher,
+        is_parent: data.is_parent
       };
 
       // Add user type as query parameter
-      const response = await api.post(`/api/v1/auth/signup/?type=${data.userType}`, payload);
+      const response = await api.post(`/api/v1/auth/signup/?type=${userType}`, payload);
 
       setAuthState({
         user: response.data,
