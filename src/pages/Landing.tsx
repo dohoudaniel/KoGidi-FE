@@ -274,20 +274,20 @@ const Landing = () => {
                 </p>
               </motion.div>
               
-              <Tabs defaultValue="students" className="w-full">
+              <Tabs defaultValue="student" className="w-full">
                 <TabsList className="grid w-full grid-cols-3 mb-12">
-                  <TabsTrigger value="students" className="text-lg">
+                  <TabsTrigger value="student" className="text-lg">
                     {t('landing.stories.student')}
                   </TabsTrigger>
-                  <TabsTrigger value="teachers" className="text-lg">
+                  <TabsTrigger value="teacher" className="text-lg">
                     {t('landing.stories.teacher')}
                   </TabsTrigger>
-                  <TabsTrigger value="parents" className="text-lg">
+                  <TabsTrigger value="parent" className="text-lg">
                     {t('landing.stories.parent')}
                   </TabsTrigger>
                 </TabsList>
                 
-                <TabsContent value="students" className="mt-8">
+                <TabsContent value="student" className="mt-8">
                   <motion.div 
                     className="grid md:grid-cols-2 gap-8"
                     variants={staggerChildren}
@@ -315,7 +315,7 @@ const Landing = () => {
                   </motion.div>
                 </TabsContent>
                 
-                <TabsContent value="teachers" className="mt-8">
+                <TabsContent value="teacher" className="mt-8">
                   <motion.div 
                     className="max-w-2xl mx-auto"
                     variants={fadeInUp}
@@ -331,7 +331,7 @@ const Landing = () => {
                   </motion.div>
                 </TabsContent>
                 
-                <TabsContent value="parents" className="mt-8">
+                <TabsContent value="parent" className="mt-8">
                   <motion.div 
                     className="max-w-2xl mx-auto"
                     variants={fadeInUp}
