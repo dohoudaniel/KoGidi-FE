@@ -3,9 +3,9 @@
 
 // Base URLs for different environments
 const API_URLS = {
-  development: 'http://localhost:8080/api',
-  production: 'https://api.kogidi.com',
-  test: 'http://localhost:8080/api'
+  development: 'http://localhost:8000/api/v1',
+  production: 'https://kogidi-be.onrender.com/api/v1',
+  test: 'http://localhost:8000/api'
 };
 
 // Get current environment
@@ -53,14 +53,14 @@ export const authService = {
   login: async (email: string, password: string) => {
     // For now, this uses mock data in AppContext.tsx
     // In a real app, this would call the actual API
-    return fetchAPI('/auth/login', {
+    return fetchAPI('/auth/login/', {
       method: 'POST',
       body: JSON.stringify({ email, password }),
     });
   },
   
   register: async (name: string, email: string, password: string, isTeacher: boolean) => {
-    return fetchAPI('/auth/register', {
+    return fetchAPI('/auth/signup/', {
       method: 'POST',
       body: JSON.stringify({ name, email, password, isTeacher }),
     });
