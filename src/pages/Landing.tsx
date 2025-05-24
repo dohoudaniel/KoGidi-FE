@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
@@ -275,19 +276,28 @@ const Landing = () => {
               </motion.div>
               
               <Tabs defaultValue="student" className="w-full">
-                <TabsList className="grid w-full grid-cols-3 mb-12">
-                  <TabsTrigger value="student" className="text-lg">
+                <TabsList className="grid w-full grid-cols-3 mb-12 bg-kogidi-light/50">
+                  <TabsTrigger 
+                    value="student" 
+                    className="text-lg data-[state=active]:bg-white data-[state=active]:text-kogidi-dark"
+                  >
                     {t('landing.stories.student')}
                   </TabsTrigger>
-                  <TabsTrigger value="teacher" className="text-lg">
+                  <TabsTrigger 
+                    value="teacher" 
+                    className="text-lg data-[state=active]:bg-white data-[state=active]:text-kogidi-dark"
+                  >
                     {t('landing.stories.teacher')}
                   </TabsTrigger>
-                  <TabsTrigger value="parent" className="text-lg">
+                  <TabsTrigger 
+                    value="parent" 
+                    className="text-lg data-[state=active]:bg-white data-[state=active]:text-kogidi-dark"
+                  >
                     {t('landing.stories.parent')}
                   </TabsTrigger>
                 </TabsList>
                 
-                <TabsContent value="student" className="mt-8">
+                <TabsContent value="student" className="mt-8 block">
                   <motion.div 
                     className="grid md:grid-cols-2 gap-8"
                     variants={staggerChildren}
@@ -315,7 +325,7 @@ const Landing = () => {
                   </motion.div>
                 </TabsContent>
                 
-                <TabsContent value="teacher" className="mt-8">
+                <TabsContent value="teacher" className="mt-8 block">
                   <motion.div 
                     className="max-w-2xl mx-auto"
                     variants={fadeInUp}
@@ -331,7 +341,7 @@ const Landing = () => {
                   </motion.div>
                 </TabsContent>
                 
-                <TabsContent value="parent" className="mt-8">
+                <TabsContent value="parent" className="mt-8 block">
                   <motion.div 
                     className="max-w-2xl mx-auto"
                     variants={fadeInUp}
