@@ -8,9 +8,11 @@ interface UserStoryProps {
   image: ReactNode;
   quote: string;
   benefit: string;
+  avatar?: string;
+  location?: string;
 }
 
-const UserStory = ({ name, role, image, quote, benefit }: UserStoryProps) => {
+const UserStory = ({ name, role, image, quote, benefit, avatar, location }: UserStoryProps) => {
   return (
     <motion.div 
       className="kogidi-card p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
@@ -31,11 +33,16 @@ const UserStory = ({ name, role, image, quote, benefit }: UserStoryProps) => {
           whileHover={{ scale: 1.05, rotate: [0, -3, 3, 0] }}
           transition={{ duration: 0.3 }}
         >
-          {image}
+          {avatar ? (
+            <img src={avatar} alt={name} className="w-full h-full rounded-full object-cover" />
+          ) : (
+            image
+          )}
         </motion.div>
         <motion.div>
           <h4 className="font-semibold text-lg text-kogidi-dark">{name}</h4>
           <p className="text-kogidi-dark/70 text-sm">{role}</p>
+          {location && <p className="text-kogidi-dark/50 text-xs">{location}</p>}
         </motion.div>
       </motion.div>
       

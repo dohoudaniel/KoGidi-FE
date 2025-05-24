@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ import Layout from '@/components/layout/Layout';
 import FeatureCard from '@/components/landing/FeatureCard';
 import UserStory from '@/components/landing/UserStory';
 import BenefitsList from '@/components/landing/BenefitsList';
+import { useAuth } from '@/hooks/useAuth';
 
 // Import SVG assets
 import voiceAssistantSvg from '@/assets/voice-assistant.svg';
@@ -24,10 +25,39 @@ import parent from '@/assets/parent.svg';
 const Landing = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { isAuthenticated, isLoading } = useAuth();
   const [email, setEmail] = useState('');
+
+  // Redirect logged-in users to dashboard
+  useEffect(() => {
+    if (!isLoading && isAuthenticated) {
+      navigate('/dashboard');
+    }
+  }, [isAuthenticated, isLoading, navigate]);
+
+  // Show loading while checking authentication
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-kogidi-green"></div>
+      </div>
+    );
+  }
+
+  // Don't render if authenticated (will redirect)
+  if (isAuthenticated) {
+    return null;
+  }
 
   const handleGetStarted = () => {
     navigate('/signup');
+  };
+
+  const handleLearnMore = () => {
+    const howItWorksSection = document.getElementById('how-it-works');
+    if (howItWorksSection) {
+      howItWorksSection.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
@@ -101,6 +131,7 @@ const Landing = () => {
                   size="lg" 
                   variant="outline"
                   className="px-8 py-3 text-lg font-medium border-kogidi-green text-kogidi-green hover:bg-kogidi-green hover:text-white"
+                  onClick={handleLearnMore}
                 >
                   {t('landing.hero.secondaryCta')}
                 </Button>
@@ -263,7 +294,7 @@ const Landing = () => {
                   >
                     <motion.div variants={fadeInUp}>
                       <UserStory
-                        avatar={student1}
+                        image={<img src={student1} alt="Student 1" className="w-full h-full rounded-full object-cover" />}
                         name="Adunni Okafor"
                         role={t('landing.stories.student')}
                         location="Lagos, Nigeria"
@@ -273,7 +304,7 @@ const Landing = () => {
                     </motion.div>
                     <motion.div variants={fadeInUp}>
                       <UserStory
-                        avatar={student2}
+                        image={<img src={student2} alt="Student 2" className="w-full h-full rounded-full object-cover" />}
                         name="Kemi Adebayo"
                         role={t('landing.stories.student')}
                         location="Kano, Nigeria"
@@ -290,7 +321,7 @@ const Landing = () => {
                     variants={fadeInUp}
                   >
                     <UserStory
-                      avatar={teacher}
+                      image={<img src={teacher} alt="Teacher" className="w-full h-full rounded-full object-cover" />}
                       name="Mr. Chukwu Okonkwo"
                       role={t('landing.stories.teacher')}
                       location="Abuja, Nigeria"
@@ -306,7 +337,7 @@ const Landing = () => {
                     variants={fadeInUp}
                   >
                     <UserStory
-                      avatar={parent}
+                      image={<img src={parent} alt="Parent" className="w-full h-full rounded-full object-cover" />}
                       name="Mrs. Fatima Ibrahim"
                       role={t('landing.stories.parent')}
                       location="Katsina, Nigeria"
@@ -336,7 +367,7 @@ const Landing = () => {
         </section>
 
         {/* How It Works Section */}
-        <section className="py-20 bg-white">
+        <section id="how-it-works" className="py-20 bg-white">
           <div className="container mx-auto px-4">
             <motion.div 
               className="max-w-6xl mx-auto"

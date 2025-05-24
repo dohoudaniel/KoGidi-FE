@@ -1,4 +1,3 @@
-
 import { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import api from '../services/apiClient';
 import { useNavigate } from 'react-router-dom';
@@ -27,6 +26,7 @@ interface User {
   is_student?: boolean;
   is_teacher?: boolean;
   is_parent?: boolean;
+  profile_image?: string;
 }
 
 // Login form data

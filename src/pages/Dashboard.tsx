@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -16,6 +15,9 @@ const Dashboard = () => {
   const { user } = useAuth();
   const { downloadedCourses, courses, activateVoiceAssistant } = useAppContext();
   const [activeTab, setActiveTab] = useState('all');
+  
+  // Get user's first name
+  const userName = user?.first_name || user?.name?.split(' ')[0] || 'User';
   
   // Recent activity data (mock)
   const recentActivities = [
@@ -59,7 +61,7 @@ const Dashboard = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
           <div>
             <h1 className="text-3xl font-bold text-primary-900">
-              {t('dashboard.welcome')}{user ? `, ${user.name}` : ''}
+              Welcome back, {userName}!
             </h1>
             <p className="text-gray-600">
               {t('dashboard.summary', "Here's your learning summary and recent activities")}
