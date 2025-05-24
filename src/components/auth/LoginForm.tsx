@@ -5,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useAppContext } from '@/contexts/AppContext';
+import { useAuth } from '@/hooks/useAuth';
 import { toast } from "@/components/ui/use-toast";
+import { Eye, EyeOff } from 'lucide-react';
 
 interface LoginFormProps {
   onSuccess: () => void;
@@ -14,12 +15,13 @@ interface LoginFormProps {
 
 const LoginForm = ({ onSuccess }: LoginFormProps) => {
   const { t } = useTranslation();
-  const { login } = useAppContext();
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,7 +35,11 @@ const LoginForm = ({ onSuccess }: LoginFormProps) => {
     setError('');
     
     try {
-      await login(email, password);
+      await login({
+        email,
+        password,
+        userType: 'student' // Default user type
+      });
       toast({
         title: t('auth.loginSuccess'),
         description: t('auth.welcomeBack'),
@@ -68,14 +74,27 @@ const LoginForm = ({ onSuccess }: LoginFormProps) => {
             {t('auth.forgot')}
           </Button>
         </div>
-        <Input
-          id="password"
-          type="password"
-          placeholder="••••••••"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+        <div className="relative">
+          <Input
+            id="password"
+            type={showPassword ? "text" : "password"}
+            placeholder="••••••••"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button
+            type="button"
+            className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? (
+              <EyeOff className="h-5 w-5" />
+            ) : (
+              <Eye className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </div>
       
       <div className="flex items-center space-x-2">

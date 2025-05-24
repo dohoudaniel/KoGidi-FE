@@ -1,80 +1,54 @@
 
-import axios, { AxiosError, AxiosRequestConfig } from 'axios';
+import axios from 'axios';
 
-// Base URL from environment variable
-// The base URL is "https://kogidi-be.onrender.com"
-const API_BASE_URL = "https://kogidi-be.onrender.com";
+// API base URLs for different environments
+const API_URLS = {
+  development: 'https://kogidi-be.onrender.com',
+  production: 'https://kogidi-be.onrender.com',
+  test: 'http://localhost:8000'
+};
 
-/**
- * Axios instance configured for API requests
- * - withCredentials: true ensures cookies are sent with every request
- * - baseURL: API endpoint from environment variable
- */
+// Get current environment
+const ENV = process.env.NODE_ENV || 'development';
+const BASE_URL = API_URLS[ENV as keyof typeof API_URLS];
+
+// Create axios instance
 const api = axios.create({
-  baseURL: API_BASE_URL,
-  withCredentials: true, // Important: Sends cookies with cross-origin requests
+  baseURL: BASE_URL,
+  headers: {
+    'Content-Type': 'application/json',
+  },
 });
 
-// Response interceptor to handle token refresh
+// Add request interceptor for auth token
+api.interceptors.request.use(
+  (config) => {
+    // Get token from local storage if available
+    const token = localStorage.getItem('kogidi-token');
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+// Add response interceptor for error handling
 api.interceptors.response.use(
-  (response) => response, // Return successful responses as-is
-  async (error: AxiosError) => {
-    const originalRequest = error.config as AxiosRequestConfig & { _retry?: boolean };
-    
-    // If the error is unauthorized and we haven't retried yet
-    if (error.response?.status === 401 && !originalRequest._retry) {
-      console.log('Token expired, attempting refresh...');
+  (response) => response,
+  (error) => {
+    // Handle unauthorized errors (401)
+    if (error.response && error.response.status === 401) {
+      // Dispatch unauthorized event
+      window.dispatchEvent(new Event('auth:unauthorized'));
       
-      try {
-        // Mark that we've tried refresh for this request
-        originalRequest._retry = true;
-        
-        // Send refresh token request
-        await api.post('/api/v1/auth/refresh/');
-        
-        // After refresh, retry the original request
-        return api(originalRequest);
-      } catch (refreshError) {
-        // If refresh failed, we have a permanent authentication issue
-        console.error('Token refresh failed', refreshError);
-        
-        // Clear any application state
-        window.dispatchEvent(new CustomEvent('auth:unauthorized'));
-        
-        // Redirect to login page
-        window.location.href = '/login';
-        
-        return Promise.reject(refreshError);
-      }
+      // Clear local storage
+      localStorage.removeItem('kogidi-token');
+      localStorage.removeItem('kogidi-user');
     }
     
-    // Handle 403 Forbidden - user authenticated but unauthorized for this resource
-    if (error.response?.status === 403) {
-      console.error('Permission denied', error);
-      // Let components handle 403 errors, but could also redirect
-    }
-    
-    // Pass through all other errors
     return Promise.reject(error);
   }
 );
 
 export default api;
-
-/**
- * Security Notes:
- * 
- * HttpOnly Cookie: Prevents client-side JavaScript from accessing the cookie,
- * protecting against XSS attacks. Only the browser can send it with HTTP requests.
- * 
- * Secure Flag: Ensures cookies are only sent over HTTPS, preventing
- * man-in-the-middle attacks on unencrypted connections.
- * 
- * SameSite=Lax: Restricts when cookies are sent in cross-site requests,
- * mitigating CSRF attacks while still allowing normal navigation.
- * 
- * TTL (Time to Live): Enforced server-side. The server sets expiration
- * timestamps in the JWT payload and verifies them on each request.
- * - access_token: Short-lived (30 min) for active sessions
- * - refresh_token: Longer-lived (7 days) for session persistence
- */

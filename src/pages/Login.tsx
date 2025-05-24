@@ -20,6 +20,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import Layout from '@/components/layout/Layout';
 import { motion } from 'framer-motion';
+import { Eye, EyeOff } from 'lucide-react';
 
 // Define form schema with Zod
 const loginSchema = z.object({
@@ -37,6 +38,7 @@ const Login = () => {
   const location = useLocation();
   const { login } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   // Get the path they were trying to access
   const from = (location.state as any)?.from || '/dashboard';
@@ -55,7 +57,11 @@ const Login = () => {
     setIsLoading(true);
     
     try {
-      await login(data);
+      await login({
+        email: data.email,
+        password: data.password,
+        userType: data.userType
+      });
       // Redirect to the page they were trying to access or dashboard
       navigate(from, { replace: true });
     } catch (error) {
@@ -115,11 +121,24 @@ const Login = () => {
                       </Link>
                     </div>
                     <FormControl>
-                      <Input 
-                        placeholder="••••••••" 
-                        type="password" 
-                        {...field} 
-                      />
+                      <div className="relative">
+                        <Input 
+                          placeholder="••••••••" 
+                          type={showPassword ? "text" : "password"}
+                          {...field} 
+                        />
+                        <button
+                          type="button"
+                          className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600"
+                          onClick={() => setShowPassword(!showPassword)}
+                        >
+                          {showPassword ? (
+                            <EyeOff className="h-5 w-5" />
+                          ) : (
+                            <Eye className="h-5 w-5" />
+                          )}
+                        </button>
+                      </div>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
