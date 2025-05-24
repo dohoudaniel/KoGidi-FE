@@ -33,9 +33,16 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Add response interceptor for error handling
+// Add response interceptor for error handling and token management
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    // Store token if received in response
+    const token = response.data?.token || response.data?.access_token || response.data?.access;
+    if (token) {
+      localStorage.setItem('kogidi-token', token);
+    }
+    return response;
+  },
   (error) => {
     // Handle unauthorized errors (401)
     if (error.response && error.response.status === 401) {

@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,18 +11,76 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Layout from '@/components/layout/Layout';
 import CourseCard from '@/components/shared/CourseCard';
 import { useAppContext } from '@/contexts/AppContext';
+import { useAuth } from '@/hooks/useAuth';
 
 const Courses = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { isAuthenticated, isLoading } = useAuth();
   const { courses } = useAppContext();
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredCourses, setFilteredCourses] = useState(courses);
   const [filterLanguage, setFilterLanguage] = useState('all');
   const [filterGrade, setFilterGrade] = useState('all');
   const [filterSubject, setFilterSubject] = useState('all');
+  
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      navigate('/login');
+    }
+  }, [isAuthenticated, isLoading, navigate]);
+
+  // Show loading while checking authentication
+  if (isLoading) {
+    return (
+      <Layout>
+        <div className="container mx-auto py-8 flex justify-center items-center min-h-[50vh]">
+          <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-kogidi-green"></div>
+        </div>
+      </Layout>
+    );
+  }
+
+  // Show login prompt if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <Layout>
+        <div className="container mx-auto py-8">
+          <Card className="max-w-md mx-auto">
+            <CardHeader>
+              <CardTitle className="text-center">Access Required</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center space-y-4">
+              <p className="text-gray-600">
+                Please log in to access our courses and start your learning journey.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <Button 
+                  variant="brand" 
+                  onClick={() => navigate('/login')}
+                  className="flex-1"
+                >
+                  Log In
+                </Button>
+                <Button 
+                  variant="outline" 
+                  onClick={() => navigate('/signup')}
+                  className="flex-1"
+                >
+                  Sign Up
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </Layout>
+    );
+  }
   
   // Extract unique values for filters
   const languages = Array.from(new Set(courses.map(course => course.language)));

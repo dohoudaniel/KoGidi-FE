@@ -18,10 +18,15 @@ interface AuthState {
 // User interface
 interface User {
   id: string;
-  name: string;
+  first_name: string;
+  last_name: string;
+  name?: string;
   email: string;
-  userType: UserType;
-  resident_state?: string; // State in Nigeria where user lives
+  userType?: UserType;
+  resident_state?: string;
+  is_student?: boolean;
+  is_teacher?: boolean;
+  is_parent?: boolean;
 }
 
 // Login form data
@@ -76,14 +81,38 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
+        const token = localStorage.getItem('kogidi-token');
+        if (!token) {
+          setAuthState({
+            user: null,
+            isAuthenticated: false,
+            isLoading: false,
+          });
+          return;
+        }
+
         const response = await api.get('/api/v1/auth/me/');
+        const userData = response.data;
+        
+        // Ensure user has a display name
+        const user = {
+          ...userData,
+          name: userData.name || `${userData.first_name} ${userData.last_name}`.trim() || userData.email
+        };
+
+        // Store user data for persistence
+        localStorage.setItem('kogidi-user', JSON.stringify(user));
+        
         setAuthState({
-          user: response.data,
+          user,
           isAuthenticated: true,
           isLoading: false,
         });
       } catch (error) {
         console.log('Not authenticated or failed to fetch user');
+        // Clear invalid token
+        localStorage.removeItem('kogidi-token');
+        localStorage.removeItem('kogidi-user');
         setAuthState({
           user: null,
           isAuthenticated: false,
@@ -115,14 +144,30 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   // Login function
   const login = async (data: LoginData) => {
     try {
-      // Add user type as query parameter
       const response = await api.post(`/api/v1/auth/login/?type=${data.userType}`, {
         email: data.email,
         password: data.password,
       });
 
+      const userData = response.data;
+      const token = response.data.token || response.data.access_token || response.data.access;
+
+      // Store token and user data
+      if (token) {
+        localStorage.setItem('kogidi-token', token);
+      }
+
+      // Ensure user has a display name
+      const user = {
+        ...userData,
+        name: userData.name || `${userData.first_name} ${userData.last_name}`.trim() || userData.email,
+        userType: data.userType
+      };
+
+      localStorage.setItem('kogidi-user', JSON.stringify(user));
+
       setAuthState({
-        user: response.data,
+        user,
         isAuthenticated: true,
         isLoading: false,
       });
@@ -137,9 +182,25 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     } catch (error: any) {
       console.error('Login error:', error);
       
+      let errorMessage = 'Invalid email or password. Please check your credentials and try again.';
+      
+      if (error.response?.data?.message) {
+        errorMessage = error.response.data.message;
+      } else if (error.response?.data?.detail) {
+        errorMessage = error.response.data.detail;
+      } else if (error.response?.data?.error) {
+        errorMessage = error.response.data.error;
+      } else if (error.response?.status === 401) {
+        errorMessage = 'Invalid email or password. Please check your credentials and try again.';
+      } else if (error.response?.status === 400) {
+        errorMessage = 'Please check your email and password format.';
+      } else if (error.response?.status >= 500) {
+        errorMessage = 'Server error. Please try again later.';
+      }
+      
       toast({
-        title: t('auth.loginError'),
-        description: error.response?.data?.message || t('auth.invalidCredentials'),
+        title: 'Login Failed',
+        description: errorMessage,
         variant: 'destructive',
       });
       
@@ -150,7 +211,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   // Signup function
   const signup = async (data: SignupData, userType: UserType) => {
     try {
-      // Format the request as the API expects
       const payload = {
         first_name: data.first_name,
         last_name: data.last_name,
@@ -163,11 +223,26 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         is_parent: data.is_parent
       };
 
-      // Add user type as query parameter
       const response = await api.post(`/api/v1/auth/signup/?type=${userType}`, payload);
+      const userData = response.data;
+      const token = response.data.token || response.data.access_token || response.data.access;
+
+      // Store token and user data
+      if (token) {
+        localStorage.setItem('kogidi-token', token);
+      }
+
+      // Ensure user has a display name
+      const user = {
+        ...userData,
+        name: userData.name || `${userData.first_name} ${userData.last_name}`.trim() || userData.email,
+        userType
+      };
+
+      localStorage.setItem('kogidi-user', JSON.stringify(user));
 
       setAuthState({
-        user: response.data,
+        user,
         isAuthenticated: true,
         isLoading: false,
       });
@@ -182,9 +257,27 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     } catch (error: any) {
       console.error('Signup error:', error);
       
+      let errorMessage = 'Registration failed. Please check your information and try again.';
+      
+      if (error.response?.data?.message) {
+        errorMessage = error.response.data.message;
+      } else if (error.response?.data?.detail) {
+        errorMessage = error.response.data.detail;
+      } else if (error.response?.data?.error) {
+        errorMessage = error.response.data.error;
+      } else if (error.response?.data?.email) {
+        errorMessage = 'This email is already registered. Please use a different email or try logging in.';
+      } else if (error.response?.data?.password) {
+        errorMessage = 'Password requirements not met. Please ensure your password is strong enough.';
+      } else if (error.response?.status === 400) {
+        errorMessage = 'Please check all fields are filled correctly.';
+      } else if (error.response?.status >= 500) {
+        errorMessage = 'Server error. Please try again later.';
+      }
+      
       toast({
-        title: t('auth.signupError'),
-        description: error.response?.data?.message || t('auth.registrationFailed'),
+        title: 'Registration Failed',
+        description: errorMessage,
         variant: 'destructive',
       });
       
@@ -196,8 +289,13 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const logout = async () => {
     try {
       await api.post('/api/v1/auth/logout/');
+    } catch (error) {
+      console.error('Logout error:', error);
+    } finally {
+      // Always clear local state and storage
+      localStorage.removeItem('kogidi-token');
+      localStorage.removeItem('kogidi-user');
       
-      // Clear auth state
       setAuthState({
         user: null,
         isAuthenticated: false,
@@ -211,17 +309,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       
       // Redirect to home
       navigate('/');
-    } catch (error) {
-      console.error('Logout error:', error);
-      
-      // Even if logout API fails, clear the local state
-      setAuthState({
-        user: null,
-        isAuthenticated: false,
-        isLoading: false,
-      });
-      
-      navigate('/');
     }
   };
 
@@ -229,9 +316,18 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const refreshUser = async () => {
     try {
       const response = await api.get('/api/v1/auth/me/');
+      const userData = response.data;
+      
+      // Ensure user has a display name
+      const user = {
+        ...userData,
+        name: userData.name || `${userData.first_name} ${userData.last_name}`.trim() || userData.email
+      };
+
+      localStorage.setItem('kogidi-user', JSON.stringify(user));
       
       setAuthState({
-        user: response.data,
+        user,
         isAuthenticated: true,
         isLoading: false,
       });
@@ -266,50 +362,3 @@ export const useAuth = () => {
   
   return context;
 };
-
-// Example usage:
-/*
-import { useAuth } from '@/hooks/useAuth';
-
-const MyComponent = () => {
-  const { isAuthenticated, user, login, logout } = useAuth();
-
-  const handleLogin = async () => {
-    try {
-      await login({ 
-        email: 'user@example.com', 
-        password: 'password123',
-        userType: 'student' 
-      });
-    } catch (error) {
-      console.error('Login failed', error);
-    }
-  };
-
-  // Protected API call example
-  const fetchProtectedData = async () => {
-    try {
-      // The interceptor will handle token refresh if needed
-      const response = await api.get('/api/v1/protected/resource');
-      return response.data;
-    } catch (error) {
-      // Handle specific errors here
-      console.error('Error fetching protected data', error);
-    }
-  };
-
-  return (
-    <div>
-      {isAuthenticated ? (
-        <>
-          <p>Welcome, {user?.name}</p>
-          <button onClick={logout}>Logout</button>
-          <button onClick={fetchProtectedData}>Fetch Protected Data</button>
-        </>
-      ) : (
-        <button onClick={handleLogin}>Login</button>
-      )}
-    </div>
-  );
-};
-*/

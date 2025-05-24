@@ -21,6 +21,7 @@
   },
   "auth": {
     "login": "Log In",
+    "logout": "Log Out",
     "signup": "Sign Up",
     "email": "Email",
     "password": "Password",
@@ -43,7 +44,13 @@
     "loginSuccess": "Login Successful",
     "welcomeBack": "Welcome back to KoGidi!",
     "signupSuccess": "Account Created",
-    "accountCreated": "Your KoGidi account has been successfully created!"
+    "accountCreated": "Your KoGidi account has been successfully created!",
+    "loginError": "Login Failed",
+    "signupError": "Registration Failed",
+    "invalidCredentials": "Invalid email or password",
+    "registrationFailed": "Registration failed",
+    "logoutSuccess": "Logged Out",
+    "loggedOut": "You have been successfully logged out"
   },
   "landing": {
     "hero": {
@@ -137,7 +144,11 @@
     "download": "Download Modules",
     "ask": "Ask KoGidi",
     "activity": "Recent Activity",
-    "progress": "Progress"
+    "progress": "Progress",
+    "summary": "Here's your learning summary and recent activities",
+    "noDownloaded": "No downloaded courses yet. Browse the course catalog to download some.",
+    "noStarted": "You haven't started any courses yet.",
+    "noActivities": "No recent activities to display."
   },
   "courses": {
     "search": "Search courses...",
@@ -146,7 +157,10 @@
     "grade": "Grade",
     "subject": "Subject",
     "download": "Download",
-    "open": "Open"
+    "open": "Open",
+    "all": "All",
+    "downloaded": "Downloaded",
+    "inProgress": "In Progress"
   },
   "lesson": {
     "contents": "Contents",
