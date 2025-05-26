@@ -157,11 +157,15 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         localStorage.setItem('kogidi-token', token);
       }
 
-      // Ensure user has a display name
+      // Ensure user has a display name and role information
       const user = {
         ...userData,
         name: userData.name || `${userData.first_name} ${userData.last_name}`.trim() || userData.email,
-        userType: data.userType
+        userType: data.userType,
+        // Ensure role flags are set based on userType
+        is_student: data.userType === 'student' || userData.is_student,
+        is_teacher: data.userType === 'teacher' || userData.is_teacher,
+        is_parent: data.userType === 'parent' || userData.is_parent
       };
 
       localStorage.setItem('kogidi-user', JSON.stringify(user));
@@ -177,7 +181,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         description: t('auth.welcomeBack'),
       });
       
-      // Redirect to dashboard based on user type
+      // Redirect to dashboard (will be role-specific)
       navigate('/dashboard');
     } catch (error: any) {
       console.error('Login error:', error);
@@ -232,11 +236,15 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         localStorage.setItem('kogidi-token', token);
       }
 
-      // Ensure user has a display name
+      // Ensure user has a display name and role information
       const user = {
         ...userData,
         name: userData.name || `${userData.first_name} ${userData.last_name}`.trim() || userData.email,
-        userType
+        userType,
+        // Ensure role flags match the selected userType
+        is_student: userType === 'student' || userData.is_student,
+        is_teacher: userType === 'teacher' || userData.is_teacher,
+        is_parent: userType === 'parent' || userData.is_parent
       };
 
       localStorage.setItem('kogidi-user', JSON.stringify(user));
@@ -252,7 +260,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         description: t('auth.accountCreated'),
       });
       
-      // Redirect to dashboard
+      // Redirect to dashboard (will be role-specific)
       navigate('/dashboard');
     } catch (error: any) {
       console.error('Signup error:', error);
