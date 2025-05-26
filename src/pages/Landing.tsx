@@ -1,8 +1,7 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -11,6 +10,7 @@ import Layout from "@/components/layout/Layout";
 import FeatureCard from "@/components/landing/FeatureCard";
 import UserStory from "@/components/landing/UserStory";
 import BenefitsList from "@/components/landing/BenefitsList";
+
 import { useAuth } from "@/hooks/useAuth";
 
 // Import SVG assets
@@ -26,7 +26,6 @@ const Landing = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { isAuthenticated, isLoading } = useAuth();
-  const [email, setEmail] = useState("");
 
   // Redirect logged-in users to dashboard
   useEffect(() => {
@@ -60,12 +59,6 @@ const Landing = () => {
     }
   };
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log("Newsletter signup:", email);
-    setEmail("");
-  };
-
   const fadeInUp = {
     initial: { opacity: 0, y: 30 },
     animate: { opacity: 1, y: 0 },
@@ -84,7 +77,7 @@ const Landing = () => {
     <Layout hideFooter={false}>
       <div className="relative">
         {/* Hero Section */}
-        <section className="relative py-20 overflow-hidden bg-gradient-to-br from-kogidi-green/5 via-white to-kogidi-teal/5">
+        <section className="relative py-20 overflow-hidden bg-gradient-to-br from-kogidi-green/5 via-background to-kogidi-teal/5">
           <div className="container mx-auto px-4">
             <motion.div
               className="max-w-4xl mx-auto text-center"
@@ -102,7 +95,7 @@ const Landing = () => {
               </motion.div>
 
               <motion.h1
-                className="text-4xl md:text-6xl font-bold text-kogidi-dark mb-6 leading-tight"
+                className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight"
                 variants={fadeInUp}
               >
                 {t("landing.hero.title")}
@@ -141,7 +134,7 @@ const Landing = () => {
         </section>
 
         {/* About Section */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-background">
           <div className="container mx-auto px-4">
             <motion.div
               className="max-w-6xl mx-auto"
@@ -151,7 +144,7 @@ const Landing = () => {
               variants={staggerChildren}
             >
               <motion.div className="text-center mb-16" variants={fadeInUp}>
-                <h2 className="text-3xl md:text-4xl font-bold text-kogidi-dark mb-4">
+                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
                   {t("landing.about.title")}
                 </h2>
                 <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -161,16 +154,16 @@ const Landing = () => {
 
               <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
                 <motion.div variants={fadeInUp}>
-                  <h3 className="text-2xl font-bold text-kogidi-dark mb-4">
+                  <h3 className="text-2xl font-bold text-foreground mb-4">
                     {t("landing.about.nigerianEducation")}
                   </h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
                     {t("landing.about.nigerianEducationText")}
                   </p>
-                  <h3 className="text-2xl font-bold text-kogidi-dark mb-4">
+                  <h3 className="text-2xl font-bold text-foreground mb-4">
                     {t("landing.about.simplifiedEnglish")}
                   </h3>
-                  <p className="text-gray-600 leading-relaxed">
+                  <p className="text-muted-foreground leading-relaxed">
                     {t("landing.about.simplifiedEnglishText")}
                   </p>
                 </motion.div>
@@ -183,7 +176,7 @@ const Landing = () => {
                           <div className="text-3xl font-bold text-kogidi-green mb-2">
                             10K+
                           </div>
-                          <div className="text-sm text-gray-600">
+                          <div className="text-sm text-muted-foreground">
                             {t("landing.about.students")}
                           </div>
                         </div>
@@ -191,7 +184,7 @@ const Landing = () => {
                           <div className="text-3xl font-bold text-kogidi-green mb-2">
                             500+
                           </div>
-                          <div className="text-sm text-gray-600">
+                          <div className="text-sm text-muted-foreground">
                             {t("landing.about.teachers")}
                           </div>
                         </div>
@@ -199,7 +192,7 @@ const Landing = () => {
                           <div className="text-3xl font-bold text-kogidi-green mb-2">
                             200+
                           </div>
-                          <div className="text-sm text-gray-600">
+                          <div className="text-sm text-muted-foreground">
                             {t("landing.about.schools")}
                           </div>
                         </div>
@@ -233,10 +226,10 @@ const Landing = () => {
               variants={staggerChildren}
             >
               <motion.div className="text-center mb-16" variants={fadeInUp}>
-                <h2 className="text-3xl md:text-4xl font-bold text-kogidi-dark mb-4">
+                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
                   {t("landing.features.title")}
                 </h2>
-                <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
                   {t("landing.features.subtitle")}
                 </p>
               </motion.div>
@@ -272,7 +265,7 @@ const Landing = () => {
         </section>
 
         {/* User Stories Section */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-background">
           <div className="container mx-auto px-4">
             <motion.div
               className="max-w-6xl mx-auto"
@@ -282,10 +275,10 @@ const Landing = () => {
               variants={staggerChildren}
             >
               <motion.div className="text-center mb-16" variants={fadeInUp}>
-                <h2 className="text-3xl md:text-4xl font-bold text-kogidi-dark mb-4">
+                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
                   {t("landing.stories.title")}
                 </h2>
-                <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
                   {t("landing.stories.subtitle")}
                 </p>
               </motion.div>
@@ -295,22 +288,22 @@ const Landing = () => {
                 className="w-full"
                 orientation="horizontal"
               >
-                <TabsList className="grid w-full grid-cols-3 mb-12 bg-kogidi-light/50 h-12">
+                <TabsList className="grid w-full grid-cols-3 mb-12 bg-muted h-12">
                   <TabsTrigger
                     value="student"
-                    className="text-lg font-medium data-[state=active]:bg-white data-[state=active]:text-kogidi-dark data-[state=active]:shadow-sm transition-all duration-200"
+                    className="text-lg font-medium data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm transition-all duration-200"
                   >
                     {t("landing.stories.student")}
                   </TabsTrigger>
                   <TabsTrigger
                     value="teacher"
-                    className="text-lg font-medium data-[state=active]:bg-white data-[state=active]:text-kogidi-dark data-[state=active]:shadow-sm transition-all duration-200"
+                    className="text-lg font-medium data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm transition-all duration-200"
                   >
                     {t("landing.stories.teacher")}
                   </TabsTrigger>
                   <TabsTrigger
                     value="parent"
-                    className="text-lg font-medium data-[state=active]:bg-white data-[state=active]:text-kogidi-dark data-[state=active]:shadow-sm transition-all duration-200"
+                    className="text-lg font-medium data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm transition-all duration-200"
                   >
                     {t("landing.stories.parent")}
                   </TabsTrigger>
@@ -423,7 +416,7 @@ const Landing = () => {
         </section>
 
         {/* Benefits Section */}
-        <section className="py-20 bg-gradient-to-br from-kogidi-green/5 to-white">
+        <section className="py-20 bg-gradient-to-br from-kogidi-green/5 to-background">
           <div className="container mx-auto px-4">
             <motion.div
               className="max-w-4xl mx-auto"
@@ -438,7 +431,7 @@ const Landing = () => {
         </section>
 
         {/* How It Works Section */}
-        <section id="how-it-works" className="py-20 bg-white">
+        <section id="how-it-works" className="py-20 bg-background">
           <div className="container mx-auto px-4">
             <motion.div
               className="max-w-6xl mx-auto"
@@ -448,10 +441,10 @@ const Landing = () => {
               variants={staggerChildren}
             >
               <motion.div className="text-center mb-16" variants={fadeInUp}>
-                <h2 className="text-3xl md:text-4xl font-bold text-kogidi-dark mb-4">
+                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
                   {t("landing.howItWorks.title")}
                 </h2>
-                <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
                   {t("landing.howItWorks.subtitle")}
                 </p>
               </motion.div>
@@ -464,10 +457,10 @@ const Landing = () => {
                   <div className="w-16 h-16 bg-kogidi-green text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
                     1
                   </div>
-                  <h3 className="text-xl font-bold text-kogidi-dark mb-3">
+                  <h3 className="text-xl font-bold text-foreground mb-3">
                     {t("landing.howItWorks.step1Title")}
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-muted-foreground">
                     {t("landing.howItWorks.step1Text")}
                   </p>
                 </motion.div>
@@ -476,10 +469,10 @@ const Landing = () => {
                   <div className="w-16 h-16 bg-kogidi-teal text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
                     2
                   </div>
-                  <h3 className="text-xl font-bold text-kogidi-dark mb-3">
+                  <h3 className="text-xl font-bold text-foreground mb-3">
                     {t("landing.howItWorks.step2Title")}
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-muted-foreground">
                     {t("landing.howItWorks.step2Text")}
                   </p>
                 </motion.div>
@@ -488,10 +481,10 @@ const Landing = () => {
                   <div className="w-16 h-16 bg-kogidi-green text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
                     3
                   </div>
-                  <h3 className="text-xl font-bold text-kogidi-dark mb-3">
+                  <h3 className="text-xl font-bold text-foreground mb-3">
                     {t("landing.howItWorks.step3Title")}
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-muted-foreground">
                     {t("landing.howItWorks.step3Text")}
                   </p>
                 </motion.div>

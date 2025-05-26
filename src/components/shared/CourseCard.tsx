@@ -1,7 +1,11 @@
-
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useAppContext } from "@/contexts/AppContext";
@@ -28,7 +32,7 @@ const CourseCard = ({
   grade,
   subject,
   isDownloaded,
-  progress
+  progress,
 }: CourseCardProps) => {
   const { downloadCourse } = useAppContext();
   const [isDownloading, setIsDownloading] = useState(false);
@@ -37,7 +41,7 @@ const CourseCard = ({
     e.preventDefault();
     e.stopPropagation();
     setIsDownloading(true);
-    
+
     // Simulate download
     setTimeout(() => {
       downloadCourse(id);
@@ -49,12 +53,12 @@ const CourseCard = ({
     <Card className="h-full hover:shadow-md transition-shadow overflow-hidden">
       <CardHeader className="p-0">
         <div className="relative h-40 w-full overflow-hidden">
-          <img 
-            src={thumbnail} 
-            alt={title} 
-            className="w-full h-full object-cover transition-transform hover:scale-105 duration-300" 
+          <img
+            src={thumbnail}
+            alt={title}
+            className="w-full h-full object-cover transition-transform hover:scale-105 duration-300"
           />
-          <div className="absolute top-2 right-2 bg-white px-2 py-1 rounded text-xs font-medium">
+          <div className="absolute top-2 right-2 bg-background px-2 py-1 rounded text-xs font-medium">
             {subject}
           </div>
           <div className="absolute top-2 left-2 bg-primary text-white px-2 py-1 rounded text-xs font-medium">
@@ -71,7 +75,9 @@ const CourseCard = ({
             </span>
           )}
         </div>
-        <p className="text-muted-foreground text-sm line-clamp-2 mb-2">{description}</p>
+        <p className="text-muted-foreground text-sm line-clamp-2 mb-2">
+          {description}
+        </p>
         {progress > 0 && (
           <div className="mt-2">
             <div className="flex justify-between text-xs mb-1">
@@ -83,21 +89,28 @@ const CourseCard = ({
         )}
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between">
-        <Link 
-          to={isDownloaded ? `/courses/${id}` : '#'} 
-          className={`text-sm ${!isDownloaded ? 'pointer-events-none text-muted-foreground' : 'text-primary hover:underline'}`}
+        <Link
+          to={isDownloaded ? `/courses/${id}` : "#"}
+          className={`text-sm ${
+            !isDownloaded
+              ? "pointer-events-none text-muted-foreground"
+              : "text-primary hover:underline"
+          }`}
         >
-          {isDownloaded ? 'Open Course' : 'Available for Download'}
+          {isDownloaded ? "Open Course" : "Available for Download"}
         </Link>
         {!isDownloaded && (
-          <Button 
-            variant="ghost" 
-            size="sm" 
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={handleDownload}
             disabled={isDownloading}
           >
-            <Download size={16} className={`mr-1 ${isDownloading ? 'animate-pulse-light' : ''}`} />
-            {isDownloading ? 'Downloading...' : 'Download'}
+            <Download
+              size={16}
+              className={`mr-1 ${isDownloading ? "animate-pulse-light" : ""}`}
+            />
+            {isDownloading ? "Downloading..." : "Download"}
           </Button>
         )}
       </CardFooter>

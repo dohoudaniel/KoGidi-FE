@@ -1,5 +1,4 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -75,11 +74,16 @@
   }
 
   body {
-    @apply bg-kogidi-light text-kogidi-dark font-inter;
+    @apply bg-background text-foreground font-inter transition-colors;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-inter font-semibold text-kogidi-dark;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-inter font-semibold text-foreground;
   }
 
   h1 {
@@ -109,14 +113,19 @@
 
 @layer utilities {
   .kogidi-card {
-    @apply bg-white shadow-md rounded-lg border border-kogidi-light/60 hover:shadow-lg transition-shadow duration-300;
+    @apply bg-card shadow-md rounded-lg border border-border hover:shadow-lg transition-all duration-300;
   }
-  
+
   .kogidi-gradient-text {
     @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
   }
-  
+
   .kogidi-gradient-bg {
     @apply bg-gradient-to-r from-primary/80 to-secondary/80;
+  }
+
+  /* Dark mode specific utilities */
+  .dark .kogidi-card {
+    @apply bg-card border-border shadow-lg;
   }
 }

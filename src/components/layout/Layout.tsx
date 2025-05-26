@@ -1,11 +1,10 @@
-
-import { ReactNode } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
-import Header from './Header';
-import Footer from './Footer';
-import VoiceAssistant from '../shared/VoiceAssistant';
-import { useAppContext } from '@/contexts/AppContext';
+import { ReactNode } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import Header from "./Header";
+import Footer from "./Footer";
+import VoiceAssistant from "../shared/VoiceAssistant";
+import { useAppContext } from "@/contexts/AppContext";
 
 interface LayoutProps {
   children: ReactNode;
@@ -37,11 +36,11 @@ const pageVariants = {
 const Layout = ({ children, hideFooter = false }: LayoutProps) => {
   const { t } = useTranslation();
   const { isVoiceAssistantActive, deactivateVoiceAssistant } = useAppContext();
-  
+
   return (
-    <div className="flex flex-col min-h-screen overflow-hidden bg-white">
+    <div className="flex flex-col min-h-screen overflow-hidden bg-background transition-colors">
       <Header />
-      <motion.main 
+      <motion.main
         className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6"
         initial="initial"
         animate="animate"
@@ -52,7 +51,7 @@ const Layout = ({ children, hideFooter = false }: LayoutProps) => {
         {children}
       </motion.main>
       {!hideFooter && <Footer />}
-      
+
       <AnimatePresence mode="wait">
         {isVoiceAssistantActive && (
           <motion.div
@@ -63,9 +62,9 @@ const Layout = ({ children, hideFooter = false }: LayoutProps) => {
             transition={{ type: "spring", damping: 20, stiffness: 300 }}
             className="fixed bottom-4 right-4 z-50"
           >
-            <VoiceAssistant 
-              isOpen={isVoiceAssistantActive} 
-              onClose={deactivateVoiceAssistant} 
+            <VoiceAssistant
+              isOpen={isVoiceAssistantActive}
+              onClose={deactivateVoiceAssistant}
             />
           </motion.div>
         )}
