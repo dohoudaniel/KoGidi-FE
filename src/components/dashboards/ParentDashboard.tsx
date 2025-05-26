@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -7,7 +6,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
 import { useAuth } from '@/hooks/useAuth';
 import { useAppContext } from '@/contexts/AppContext';
-import { Mic, Users, BookOpen, TrendingUp, Calendar, MessageSquare, Eye, Download } from 'lucide-react';
+import { Mic, Users, BookOpen, TrendingUp, Calendar, MessageSquare, Eye, Download, Plus } from 'lucide-react';
+import AddChildForm from '@/components/parent/AddChildForm';
 
 const ParentDashboard = () => {
   const { t } = useTranslation();
@@ -123,9 +123,10 @@ const ParentDashboard = () => {
       </div>
 
       <Tabs defaultValue="overview" value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid grid-cols-4 mb-6">
+        <TabsList className="grid grid-cols-5 mb-6">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="children">My Children</TabsTrigger>
+          <TabsTrigger value="manage">Manage Children</TabsTrigger>
           <TabsTrigger value="activity">Activity</TabsTrigger>
           <TabsTrigger value="communication">Messages</TabsTrigger>
         </TabsList>
@@ -257,6 +258,10 @@ const ParentDashboard = () => {
               </Card>
             ))}
           </div>
+        </TabsContent>
+
+        <TabsContent value="manage">
+          <AddChildForm />
         </TabsContent>
 
         <TabsContent value="activity">

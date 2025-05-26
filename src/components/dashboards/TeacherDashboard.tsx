@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,6 +7,8 @@ import { Progress } from '@/components/ui/progress';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuth } from '@/hooks/useAuth';
 import { Mic, Users, BookOpen, ClipboardList, TrendingUp, Plus, Eye } from 'lucide-react';
+import CourseManagement from '@/components/teacher/CourseManagement';
+import StudentProgressTracking from '@/components/teacher/StudentProgressTracking';
 
 const TeacherDashboard = () => {
   const { t } = useTranslation();
@@ -99,9 +100,10 @@ const TeacherDashboard = () => {
       </div>
 
       <Tabs defaultValue="overview" value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid grid-cols-4 mb-6">
+        <TabsList className="grid grid-cols-5 mb-6">
           <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="classes">My Classes</TabsTrigger>
+          <TabsTrigger value="courses">Course Management</TabsTrigger>
+          <TabsTrigger value="progress">Student Progress</TabsTrigger>
           <TabsTrigger value="grading">Grading</TabsTrigger>
           <TabsTrigger value="schedule">Schedule</TabsTrigger>
         </TabsList>
@@ -182,28 +184,12 @@ const TeacherDashboard = () => {
           </div>
         </TabsContent>
 
-        <TabsContent value="classes">
-          <Card>
-            <CardHeader>
-              <CardTitle>My Classes</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {recentClasses.map((classItem) => (
-                  <div key={classItem.id} className="p-4 border rounded-lg">
-                    <h4 className="font-medium mb-2">{classItem.name}</h4>
-                    <p className="text-sm text-gray-600 mb-2">{classItem.students} students</p>
-                    <div className="flex items-center justify-between text-sm mb-2">
-                      <span>Progress</span>
-                      <span>{classItem.progress}%</span>
-                    </div>
-                    <Progress value={classItem.progress} className="h-2 mb-3" />
-                    <Button size="sm" className="w-full">Manage Class</Button>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+        <TabsContent value="courses">
+          <CourseManagement />
+        </TabsContent>
+
+        <TabsContent value="progress">
+          <StudentProgressTracking />
         </TabsContent>
 
         <TabsContent value="grading">
