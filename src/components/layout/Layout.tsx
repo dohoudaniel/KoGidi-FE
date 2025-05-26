@@ -1,10 +1,11 @@
-import { ReactNode } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useTranslation } from "react-i18next";
-import Header from "./Header";
-import Footer from "./Footer";
-import VoiceAssistant from "../shared/VoiceAssistant";
-import { useAppContext } from "@/contexts/AppContext";
+
+import { ReactNode } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import Header from './Header';
+import Footer from './Footer';
+import VoiceAssistant from '../shared/VoiceAssistant';
+import { useAppContext } from '@/contexts/AppContext';
 
 interface LayoutProps {
   children: ReactNode;
@@ -38,7 +39,7 @@ const Layout = ({ children, hideFooter = false }: LayoutProps) => {
   const { isVoiceAssistantActive, deactivateVoiceAssistant } = useAppContext();
 
   return (
-    <div className="flex flex-col min-h-screen overflow-hidden bg-background transition-colors">
+    <div className="flex flex-col min-h-screen overflow-hidden bg-white">
       <Header />
       <motion.main
         className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6"

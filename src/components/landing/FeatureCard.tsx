@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { ReactNode } from 'react';
+import { motion } from 'framer-motion';
 
 interface FeatureCardProps {
   icon: string | ReactNode;
@@ -8,15 +8,10 @@ interface FeatureCardProps {
   className?: string;
 }
 
-const FeatureCard = ({
-  icon,
-  title,
-  description,
-  className = "",
-}: FeatureCardProps) => {
+const FeatureCard = ({ icon, title, description, className = '' }: FeatureCardProps) => {
   return (
     <motion.div
-      className={`p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 bg-card ${className}`}
+      className={`p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 bg-white ${className}`}
       whileHover={{ y: -10, boxShadow: "0 10px 25px rgba(0, 0, 0, 0.1)" }}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -28,14 +23,14 @@ const FeatureCard = ({
         whileHover={{ rotate: [0, 10, -10, 0], scale: 1.05 }}
         transition={{ duration: 0.5 }}
       >
-        {typeof icon === "string" ? (
+        {typeof icon === 'string' ? (
           <img src={icon} alt={title} className="w-10 h-10 object-contain" />
         ) : (
           icon
         )}
       </motion.div>
       <motion.h3
-        className="text-xl font-semibold mb-3 text-foreground"
+        className="text-xl font-semibold mb-3 text-kogidi-dark"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
@@ -43,7 +38,7 @@ const FeatureCard = ({
         {title}
       </motion.h3>
       <motion.p
-        className="text-muted-foreground"
+        className="text-kogidi-dark/70"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
