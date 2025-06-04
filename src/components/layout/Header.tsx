@@ -127,20 +127,23 @@ const Header = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button
-              variant="ghost"
-              size="icon"
-              className="rounded-full bg-kogidi-green text-white hover:bg-kogidi-green/90"
-              onClick={handleVoiceClick}
+          {/* Only show microphone button when user is authenticated */}
+          {isAuthenticated && (
+            <motion.div
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
             >
-              <Mic className="h-4 w-4" />
-              <span className="sr-only">Voice Assistant</span>
-            </Button>
-          </motion.div>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full bg-kogidi-green text-white hover:bg-kogidi-green/90"
+                onClick={handleVoiceClick}
+              >
+                <Mic className="h-4 w-4" />
+                <span className="sr-only">Voice Assistant</span>
+              </Button>
+            </motion.div>
+          )}
 
           <LanguageSelector />
 
