@@ -12,8 +12,8 @@ interface Course {
   lessons: number;
   category: string;
   thumbnail: string;
-  grade?: string;
-  subject?: string;
+  grade: string; // Made required to fix build errors
+  subject: string; // Made required to fix build errors
   isDownloaded?: boolean;
   progress?: number;
 }
@@ -48,7 +48,7 @@ interface AppContextType extends AppState, AuthState, ChatState {
 // Create context
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-// Mock courses data
+// Mock courses data with required properties
 const mockCourses: Course[] = [
   {
     id: '1',
