@@ -1,3 +1,4 @@
+
 import { createContext, useState, useContext, ReactNode } from 'react';
 
 // Course interface
@@ -10,7 +11,7 @@ interface Course {
   duration: string;
   lessons: number;
   category: string;
-  thumbnail?: string;
+  thumbnail: string;
   grade?: string;
   subject?: string;
   isDownloaded?: boolean;

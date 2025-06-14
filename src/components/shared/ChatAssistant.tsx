@@ -21,24 +21,15 @@ interface ChatAssistantProps {
   onClose: () => void;
 }
 
+// TODO: Replace with your actual Gemini API key
+const GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY_HERE';
+
 const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [apiKey, setApiKey] = useState('');
-  const [showApiKeyInput, setShowApiKeyInput] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
-
-  useEffect(() => {
-    // Check if API key exists in localStorage
-    const storedApiKey = localStorage.getItem('gemini-api-key');
-    if (storedApiKey) {
-      setApiKey(storedApiKey);
-    } else {
-      setShowApiKeyInput(true);
-    }
-  }, []);
 
   useEffect(() => {
     if (messagesEndRef.current) {
@@ -46,27 +37,15 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
     }
   }, [messages]);
 
-  const saveApiKey = () => {
-    if (!apiKey.trim()) {
-      toast({
-        title: 'Error',
-        description: 'Please enter a valid Gemini API key',
-        variant: 'destructive',
-      });
-      return;
-    }
-    localStorage.setItem('gemini-api-key', apiKey);
-    setShowApiKeyInput(false);
-    toast({
-      title: 'Success',
-      description: 'API key saved successfully',
-    });
-  };
-
   const sendMessage = async () => {
     if (!input.trim() || isLoading) return;
-    if (!apiKey) {
-      setShowApiKeyInput(true);
+    
+    if (GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY_HERE') {
+      toast({
+        title: 'Configuration Required',
+        description: 'Gemini API key needs to be configured by the developer.',
+        variant: 'destructive',
+      });
       return;
     }
 
@@ -82,7 +61,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`, {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -125,7 +104,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
       console.error('Chat error:', error);
       toast({
         title: 'Error',
-        description: 'Failed to get response. Please check your API key and try again.',
+        description: 'Failed to get response. Please try again.',
         variant: 'destructive',
       });
     } finally {
@@ -181,125 +160,92 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
           </div>
         </div>
 
-        {showApiKeyInput ? (
-          <div className="flex-1 p-4 flex flex-col items-center justify-center gap-4">
-            <div className="text-center">
-              <h3 className="font-semibold mb-2">Setup Required</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Please enter your Google Gemini API key to use the chat feature.
-              </p>
-              <a
-                href="https://makersuite.google.com/app/apikey"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-kogidi-green hover:underline text-sm"
+        <ScrollArea className="flex-1 p-4">
+          <div className="space-y-4">
+            {messages.length === 0 && (
+              <div className="text-center text-gray-500 py-8">
+                <Bot className="h-12 w-12 mx-auto mb-4 text-kogidi-green" />
+                <p>Hi! I'm your KoGidi AI Assistant.</p>
+                <p className="text-sm">Ask me anything about learning!</p>
+              </div>
+            )}
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`flex gap-3 ${
+                  message.role === 'user' ? 'justify-end' : 'justify-start'
+                }`}
               >
-                Get your API key here →
-              </a>
-            </div>
-            <div className="w-full space-y-2">
-              <Input
-                type="password"
-                placeholder="Enter your Gemini API key"
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && saveApiKey()}
-              />
-              <Button onClick={saveApiKey} className="w-full">
-                Save API Key
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <>
-            <ScrollArea className="flex-1 p-4">
-              <div className="space-y-4">
-                {messages.length === 0 && (
-                  <div className="text-center text-gray-500 py-8">
-                    <Bot className="h-12 w-12 mx-auto mb-4 text-kogidi-green" />
-                    <p>Hi! I'm your KoGidi AI Assistant.</p>
-                    <p className="text-sm">Ask me anything about learning!</p>
-                  </div>
-                )}
-                {messages.map((message) => (
+                <div
+                  className={`flex gap-2 max-w-[80%] ${
+                    message.role === 'user' ? 'flex-row-reverse' : 'flex-row'
+                  }`}
+                >
                   <div
-                    key={message.id}
-                    className={`flex gap-3 ${
-                      message.role === 'user' ? 'justify-end' : 'justify-start'
+                    className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
+                      message.role === 'user'
+                        ? 'bg-kogidi-green text-white'
+                        : 'bg-gray-100 text-gray-600'
                     }`}
                   >
-                    <div
-                      className={`flex gap-2 max-w-[80%] ${
-                        message.role === 'user' ? 'flex-row-reverse' : 'flex-row'
-                      }`}
-                    >
-                      <div
-                        className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-                          message.role === 'user'
-                            ? 'bg-kogidi-green text-white'
-                            : 'bg-gray-100 text-gray-600'
-                        }`}
-                      >
-                        {message.role === 'user' ? (
-                          <User className="h-4 w-4" />
-                        ) : (
-                          <Bot className="h-4 w-4" />
-                        )}
-                      </div>
-                      <div
-                        className={`rounded-2xl px-4 py-2 ${
-                          message.role === 'user'
-                            ? 'bg-kogidi-green text-white'
-                            : 'bg-gray-100 text-gray-900'
-                        }`}
-                      >
-                        <p className="text-sm whitespace-pre-wrap">{message.content}</p>
-                      </div>
-                    </div>
+                    {message.role === 'user' ? (
+                      <User className="h-4 w-4" />
+                    ) : (
+                      <Bot className="h-4 w-4" />
+                    )}
                   </div>
-                ))}
-                {isLoading && (
-                  <div className="flex gap-3 justify-start">
-                    <div className="flex gap-2">
-                      <div className="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center flex-shrink-0">
-                        <Bot className="h-4 w-4" />
-                      </div>
-                      <div className="bg-gray-100 rounded-2xl px-4 py-2">
-                        <div className="flex space-x-1">
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
-                        </div>
-                      </div>
-                    </div>
+                  <div
+                    className={`rounded-2xl px-4 py-2 ${
+                      message.role === 'user'
+                        ? 'bg-kogidi-green text-white'
+                        : 'bg-gray-100 text-gray-900'
+                    }`}
+                  >
+                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                   </div>
-                )}
-                <div ref={messagesEndRef} />
+                </div>
               </div>
-            </ScrollArea>
+            ))}
+            {isLoading && (
+              <div className="flex gap-3 justify-start">
+                <div className="flex gap-2">
+                  <div className="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center flex-shrink-0">
+                    <Bot className="h-4 w-4" />
+                  </div>
+                  <div className="bg-gray-100 rounded-2xl px-4 py-2">
+                    <div className="flex space-x-1">
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+        </ScrollArea>
 
-            <div className="p-4 border-t">
-              <div className="flex gap-2">
-                <Input
-                  placeholder="Type your message..."
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyPress={handleKeyPress}
-                  disabled={isLoading}
-                  className="flex-1"
-                />
-                <Button
-                  onClick={sendMessage}
-                  disabled={isLoading || !input.trim()}
-                  size="icon"
-                  className="bg-kogidi-green hover:bg-kogidi-green/90"
-                >
-                  <Send className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </>
-        )}
+        <div className="p-4 border-t">
+          <div className="flex gap-2">
+            <Input
+              placeholder="Type your message..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyPress={handleKeyPress}
+              disabled={isLoading}
+              className="flex-1"
+            />
+            <Button
+              onClick={sendMessage}
+              disabled={isLoading || !input.trim()}
+              size="icon"
+              className="bg-kogidi-green hover:bg-kogidi-green/90"
+            >
+              <Send className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
       </Card>
     </motion.div>
   );
