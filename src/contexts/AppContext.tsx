@@ -1,4 +1,3 @@
-
 import { createContext, useState, useContext, ReactNode } from 'react';
 
 // Course interface
@@ -11,6 +10,11 @@ interface Course {
   duration: string;
   lessons: number;
   category: string;
+  thumbnail?: string;
+  grade?: string;
+  subject?: string;
+  isDownloaded?: boolean;
+  progress?: number;
 }
 
 // App states
@@ -53,7 +57,12 @@ const mockCourses: Course[] = [
     language: 'English',
     duration: '4 weeks',
     lessons: 12,
-    category: 'Mathematics'
+    category: 'Mathematics',
+    grade: 'Primary',
+    subject: 'Mathematics',
+    thumbnail: '/placeholder.svg',
+    isDownloaded: false,
+    progress: 0
   },
   {
     id: '2',
@@ -63,7 +72,12 @@ const mockCourses: Course[] = [
     language: 'English',
     duration: '6 weeks',
     lessons: 18,
-    category: 'Science'
+    category: 'Science',
+    grade: 'Primary',
+    subject: 'Science',
+    thumbnail: '/placeholder.svg',
+    isDownloaded: false,
+    progress: 0
   },
   {
     id: '3',
@@ -73,7 +87,12 @@ const mockCourses: Course[] = [
     language: 'Yoruba',
     duration: '8 weeks',
     lessons: 24,
-    category: 'Language'
+    category: 'Language',
+    grade: 'Primary',
+    subject: 'Language',
+    thumbnail: '/placeholder.svg',
+    isDownloaded: false,
+    progress: 0
   }
 ];
 
