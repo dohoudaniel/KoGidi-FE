@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +16,7 @@ import { useAppContext } from '@/contexts/AppContext';
 import { useAuth } from '@/hooks/useAuth';
 import LanguageSelector from '../shared/LanguageSelector';
 import AuthModal from '../auth/AuthModal';
-import { Mic, Menu } from 'lucide-react';
+import { Mic, Menu, MessageCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -26,7 +25,7 @@ import logoSvg from '@/assets/logo.svg';
 
 const Header = () => {
   const { t } = useTranslation();
-  const { activateVoiceAssistant } = useAppContext();
+  const { activateVoiceAssistant, activateChatAssistant } = useAppContext();
   const { isAuthenticated, user, logout } = useAuth();
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalTab, setAuthModalTab] = useState<'login' | 'signup'>('login');
@@ -43,6 +42,10 @@ const Header = () => {
 
   const handleVoiceClick = () => {
     activateVoiceAssistant();
+  };
+
+  const handleChatClick = () => {
+    activateChatAssistant();
   };
 
   const handleLogoutClick = async () => {
@@ -127,22 +130,39 @@ const Header = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          {/* Only show microphone button when user is authenticated */}
+          {/* Only show microphone and chat buttons when user is authenticated */}
           {isAuthenticated && (
-            <motion.div
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-full bg-kogidi-green text-white hover:bg-kogidi-green/90"
-                onClick={handleVoiceClick}
+            <>
+              <motion.div
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <Mic className="h-4 w-4" />
-                <span className="sr-only">Voice Assistant</span>
-              </Button>
-            </motion.div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="rounded-full bg-kogidi-green text-white hover:bg-kogidi-green/90"
+                  onClick={handleVoiceClick}
+                >
+                  <Mic className="h-4 w-4" />
+                  <span className="sr-only">Voice Assistant</span>
+                </Button>
+              </motion.div>
+              
+              <motion.div
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="rounded-full bg-kogidi-teal text-white hover:bg-kogidi-teal/90"
+                  onClick={handleChatClick}
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span className="sr-only">Chat Assistant</span>
+                </Button>
+              </motion.div>
+            </>
           )}
 
           <LanguageSelector />

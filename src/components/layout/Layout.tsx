@@ -1,10 +1,10 @@
-
 import { ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import Header from './Header';
 import Footer from './Footer';
 import VoiceAssistant from '../shared/VoiceAssistant';
+import ChatAssistant from '../shared/ChatAssistant';
 import { useAppContext } from '@/contexts/AppContext';
 
 interface LayoutProps {
@@ -36,7 +36,7 @@ const pageVariants = {
 
 const Layout = ({ children, hideFooter = false }: LayoutProps) => {
   const { t } = useTranslation();
-  const { isVoiceAssistantActive, deactivateVoiceAssistant } = useAppContext();
+  const { isVoiceAssistantActive, deactivateVoiceAssistant, isChatAssistantActive, deactivateChatAssistant } = useAppContext();
 
   return (
     <div className="flex flex-col min-h-screen overflow-hidden bg-white">
@@ -66,6 +66,23 @@ const Layout = ({ children, hideFooter = false }: LayoutProps) => {
             <VoiceAssistant
               isOpen={isVoiceAssistantActive}
               onClose={deactivateVoiceAssistant}
+            />
+          </motion.div>
+        )}
+        
+        {isChatAssistantActive && (
+          <motion.div
+            key="chat-assistant"
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            transition={{ type: "spring", damping: 20, stiffness: 300 }}
+            className="fixed bottom-4 right-4 z-50"
+            style={{ marginRight: isVoiceAssistantActive ? '420px' : '0' }}
+          >
+            <ChatAssistant
+              isOpen={isChatAssistantActive}
+              onClose={deactivateChatAssistant}
             />
           </motion.div>
         )}
