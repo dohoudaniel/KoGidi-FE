@@ -15,8 +15,8 @@ interface CourseCardProps {
   language: string;
   grade: string;
   subject: string;
-  isDownloaded: boolean;
-  progress: number;
+  isDownloaded?: boolean;
+  progress?: number;
 }
 
 const CourseCard = ({
@@ -27,8 +27,8 @@ const CourseCard = ({
   language,
   grade,
   subject,
-  isDownloaded,
-  progress
+  isDownloaded = false,
+  progress = 0
 }: CourseCardProps) => {
   const { downloadCourse } = useAppContext();
   const [isDownloading, setIsDownloading] = useState(false);
