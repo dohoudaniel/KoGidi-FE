@@ -1,8 +1,23 @@
+
 import { createContext, useState, useContext, ReactNode } from 'react';
+
+// Course interface
+interface Course {
+  id: string;
+  title: string;
+  description: string;
+  level: string;
+  language: string;
+  duration: string;
+  lessons: number;
+  category: string;
+}
 
 // App states
 interface AppState {
   isVoiceAssistantActive: boolean;
+  courses: Course[];
+  downloadedCourses: Course[];
 }
 
 // Authentication states
@@ -21,10 +36,46 @@ interface AppContextType extends AppState, AuthState, ChatState {
   deactivateVoiceAssistant: () => void;
   activateChatAssistant: () => void;
   deactivateChatAssistant: () => void;
+  downloadCourse: (courseId: string) => void;
+  changeLanguage: (language: string) => void;
 }
 
 // Create context
 const AppContext = createContext<AppContextType | undefined>(undefined);
+
+// Mock courses data
+const mockCourses: Course[] = [
+  {
+    id: '1',
+    title: 'Introduction to Mathematics',
+    description: 'Learn basic mathematical concepts',
+    level: 'Beginner',
+    language: 'English',
+    duration: '4 weeks',
+    lessons: 12,
+    category: 'Mathematics'
+  },
+  {
+    id: '2',
+    title: 'Basic Science',
+    description: 'Explore fundamental science principles',
+    level: 'Beginner',
+    language: 'English',
+    duration: '6 weeks',
+    lessons: 18,
+    category: 'Science'
+  },
+  {
+    id: '3',
+    title: 'Yoruba Language',
+    description: 'Learn Yoruba language basics',
+    level: 'Beginner',
+    language: 'Yoruba',
+    duration: '8 weeks',
+    lessons: 24,
+    category: 'Language'
+  }
+];
 
 // App provider props
 interface AppProviderProps {
@@ -35,6 +86,8 @@ interface AppProviderProps {
 export const AppProvider = ({ children }: AppProviderProps) => {
   // App state
   const [isVoiceAssistantActive, setIsVoiceAssistantActive] = useState(false);
+  const [courses] = useState<Course[]>(mockCourses);
+  const [downloadedCourses, setDownloadedCourses] = useState<Course[]>([]);
   
   // Authentication state (mocked)
   const [isAuthenticated] = useState(true);
@@ -60,16 +113,34 @@ export const AppProvider = ({ children }: AppProviderProps) => {
     setIsChatAssistantActive(false);
   };
 
+  // Course methods
+  const downloadCourse = (courseId: string) => {
+    const course = courses.find(c => c.id === courseId);
+    if (course && !downloadedCourses.find(dc => dc.id === courseId)) {
+      setDownloadedCourses(prev => [...prev, course]);
+    }
+  };
+
+  // Language method
+  const changeLanguage = (language: string) => {
+    // This would typically interact with i18n
+    console.log('Language changed to:', language);
+  };
+
   return (
     <AppContext.Provider
       value={{
         isVoiceAssistantActive,
         isAuthenticated,
+        courses,
+        downloadedCourses,
         activateVoiceAssistant,
         deactivateVoiceAssistant,
         isChatAssistantActive,
         activateChatAssistant,
         deactivateChatAssistant,
+        downloadCourse,
+        changeLanguage,
       }}
     >
       {children}
