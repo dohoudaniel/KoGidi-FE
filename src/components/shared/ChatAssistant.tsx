@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
 import { useTranslation } from 'react-i18next';
-import { toast } from '@/components/ui/use-toast';
+import { toast } from '@/hooks/use-toast';
 
 interface Message {
   id: string;
@@ -52,6 +52,8 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
     setIsLoading(true);
 
     try {
+      console.log('Sending message to Gemini API:', userMessage.content);
+      
       const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`, {
         method: 'POST',
         headers: {
@@ -72,15 +74,22 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
             topK: 40,
             topP: 0.95,
             maxOutputTokens: 1024,
-          },
+          }
         }),
       });
 
+      console.log('Response status:', response.status);
+      console.log('Response ok:', response.ok);
+
       if (!response.ok) {
-        throw new Error('Failed to get response from Gemini API');
+        const errorText = await response.text();
+        console.error('API Error:', errorText);
+        throw new Error(`API Error: ${response.status} - ${errorText}`);
       }
 
       const data = await response.json();
+      console.log('API Response:', data);
+      
       const assistantResponse = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, I could not generate a response.';
 
       const assistantMessage: Message = {
@@ -95,9 +104,18 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
       console.error('Chat error:', error);
       toast({
         title: 'Error',
-        description: 'Failed to get response. Please try again.',
+        description: `Failed to get response: ${error instanceof Error ? error.message : 'Unknown error'}`,
         variant: 'destructive',
       });
+      
+      // Add error message to chat
+      const errorMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        content: 'Sorry, I encountered an error. Please try again.',
+        role: 'assistant',
+        timestamp: new Date(),
+      };
+      setMessages(prev => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
     }
