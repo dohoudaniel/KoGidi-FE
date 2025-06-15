@@ -21,6 +21,56 @@ interface ChatAssistantProps {
   onClose: () => void;
 }
 
+const formatMarkdown = (text: string) => {
+  // Split text into lines for processing
+  const lines = text.split('\n');
+  const formattedLines = lines.map((line, index) => {
+    // Handle headers
+    if (line.startsWith('### ')) {
+      return <h3 key={index} className="text-lg font-semibold mt-4 mb-2 text-kogidi-green">{line.replace('### ', '')}</h3>;
+    }
+    if (line.startsWith('## ')) {
+      return <h2 key={index} className="text-xl font-semibold mt-4 mb-2 text-kogidi-green">{line.replace('## ', '')}</h2>;
+    }
+    if (line.startsWith('# ')) {
+      return <h1 key={index} className="text-2xl font-bold mt-4 mb-2 text-kogidi-green">{line.replace('# ', '')}</h1>;
+    }
+    
+    // Handle bullet points
+    if (line.trim().startsWith('- ')) {
+      return <li key={index} className="ml-4 mb-1">{formatInlineText(line.replace(/^- /, ''))}</li>;
+    }
+    
+    // Handle numbered lists
+    if (/^\d+\.\s/.test(line.trim())) {
+      return <li key={index} className="ml-4 mb-1 list-decimal">{formatInlineText(line.replace(/^\d+\.\s/, ''))}</li>;
+    }
+    
+    // Handle empty lines
+    if (line.trim() === '') {
+      return <br key={index} />;
+    }
+    
+    // Handle regular paragraphs
+    return <p key={index} className="mb-2">{formatInlineText(line)}</p>;
+  });
+  
+  return <div className="space-y-1">{formattedLines}</div>;
+};
+
+const formatInlineText = (text: string) => {
+  // Handle bold text **text**
+  text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  
+  // Handle italic text _text_
+  text = text.replace(/_(.*?)_/g, '<em>$1</em>');
+  
+  // Handle code `text`
+  text = text.replace(/`(.*?)`/g, '<code class="bg-gray-100 px-1 py-0.5 rounded text-sm">$1</code>');
+  
+  return <span dangerouslySetInnerHTML={{ __html: text }} />;
+};
+
 const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -62,7 +112,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
         body: JSON.stringify({
           contents: [{
             parts: [{
-              text: `You are KoGidi AI Assistant, a helpful educational assistant for the KoGidi learning platform. Be concise and helpful in your responses. User message: ${userMessage.content}`
+              text: `You are KoGidi AI Assistant, a helpful educational assistant for the KoGidi learning platform. Format your responses using markdown syntax with **bold text**, _italic text_, bullet points with -, numbered lists, and headers with #. Be concise and helpful. User message: ${userMessage.content}`
             }]
           }],
           generationConfig: {
@@ -204,7 +254,11 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
                         : 'bg-gray-100 text-gray-900'
                     }`}
                   >
-                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                    {message.role === 'assistant' ? (
+                      <div className="text-sm">{formatMarkdown(message.content)}</div>
+                    ) : (
+                      <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                    )}
                   </div>
                 </div>
               </div>

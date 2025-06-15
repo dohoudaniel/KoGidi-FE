@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,12 +8,12 @@ import CourseCard from '@/components/shared/CourseCard';
 import ProgressChart from '@/components/shared/ProgressChart';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuth } from '@/hooks/useAuth';
-import { Mic, BookOpen, Award, Calendar, Target } from 'lucide-react';
+import { Mic, BookOpen, Award, Calendar, Target, MessageCircle } from 'lucide-react';
 
 const StudentDashboard = () => {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const { downloadedCourses, courses, activateVoiceAssistant } = useAppContext();
+  const { downloadedCourses, courses, activateVoiceAssistant, activateChatAssistant } = useAppContext();
   const [activeTab, setActiveTab] = useState('overview');
 
   const userName = user?.first_name || user?.name?.split(' ')[0] || 'Student';
@@ -41,66 +40,72 @@ const StudentDashboard = () => {
   ];
 
   return (
-    <div className="container mx-auto py-8">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+    <div className="container mx-auto py-4 sm:py-8 px-4">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 sm:mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-primary-900">
+          <h1 className="text-2xl sm:text-3xl font-bold text-primary-900">
             Welcome back, {userName}!
           </h1>
-          <p className="text-gray-600">
+          <p className="text-gray-600 text-sm sm:text-base">
             Ready to continue your learning journey?
           </p>
         </div>
-        <Button size="lg" onClick={activateVoiceAssistant}>
-          <Mic className="mr-2 h-4 w-4" />
-          Ask KoGidi
-        </Button>
+        <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+          <Button size="lg" onClick={activateVoiceAssistant} className="w-full sm:w-auto">
+            <Mic className="mr-2 h-4 w-4" />
+            Ask KoGidi
+          </Button>
+          <Button size="lg" onClick={activateChatAssistant} variant="outline" className="w-full sm:w-auto">
+            <MessageCircle className="mr-2 h-4 w-4" />
+            Chat With KoGidi
+          </Button>
+        </div>
       </div>
 
       {/* Quick Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6 sm:mb-8">
         <Card>
-          <CardContent className="p-4 text-center">
-            <BookOpen className="h-8 w-8 mx-auto mb-2 text-blue-500" />
-            <div className="text-2xl font-bold">{studentStats.totalCourses}</div>
-            <div className="text-sm text-gray-600">Total Courses</div>
+          <CardContent className="p-3 sm:p-4 text-center">
+            <BookOpen className="h-6 sm:h-8 w-6 sm:w-8 mx-auto mb-2 text-blue-500" />
+            <div className="text-lg sm:text-2xl font-bold">{studentStats.totalCourses}</div>
+            <div className="text-xs sm:text-sm text-gray-600">Total Courses</div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4 text-center">
-            <Award className="h-8 w-8 mx-auto mb-2 text-green-500" />
-            <div className="text-2xl font-bold">{studentStats.completedCourses}</div>
-            <div className="text-sm text-gray-600">Completed</div>
+          <CardContent className="p-3 sm:p-4 text-center">
+            <Award className="h-6 sm:h-8 w-6 sm:w-8 mx-auto mb-2 text-green-500" />
+            <div className="text-lg sm:text-2xl font-bold">{studentStats.completedCourses}</div>
+            <div className="text-xs sm:text-sm text-gray-600">Completed</div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4 text-center">
-            <Target className="h-8 w-8 mx-auto mb-2 text-orange-500" />
-            <div className="text-2xl font-bold">{studentStats.currentStreak}</div>
-            <div className="text-sm text-gray-600">Day Streak</div>
+          <CardContent className="p-3 sm:p-4 text-center">
+            <Target className="h-6 sm:h-8 w-6 sm:w-8 mx-auto mb-2 text-orange-500" />
+            <div className="text-lg sm:text-2xl font-bold">{studentStats.currentStreak}</div>
+            <div className="text-xs sm:text-sm text-gray-600">Day Streak</div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4 text-center">
-            <Calendar className="h-8 w-8 mx-auto mb-2 text-purple-500" />
-            <div className="text-2xl font-bold">{studentStats.totalHours}</div>
-            <div className="text-sm text-gray-600">Hours Learned</div>
+          <CardContent className="p-3 sm:p-4 text-center">
+            <Calendar className="h-6 sm:h-8 w-6 sm:w-8 mx-auto mb-2 text-purple-500" />
+            <div className="text-lg sm:text-2xl font-bold">{studentStats.totalHours}</div>
+            <div className="text-xs sm:text-sm text-gray-600">Hours Learned</div>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="p-4 text-center">
-            <div className="text-2xl font-bold text-kogidi-green">{studentStats.averageScore}%</div>
-            <div className="text-sm text-gray-600">Average Score</div>
+        <Card className="col-span-2 lg:col-span-1">
+          <CardContent className="p-3 sm:p-4 text-center">
+            <div className="text-lg sm:text-2xl font-bold text-kogidi-green">{studentStats.averageScore}%</div>
+            <div className="text-xs sm:text-sm text-gray-600">Average Score</div>
           </CardContent>
         </Card>
       </div>
 
       <Tabs defaultValue="overview" value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid grid-cols-4 mb-6">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="courses">My Courses</TabsTrigger>
-          <TabsTrigger value="assignments">Assignments</TabsTrigger>
-          <TabsTrigger value="achievements">Achievements</TabsTrigger>
+        <TabsList className="grid grid-cols-2 sm:grid-cols-4 mb-6 w-full">
+          <TabsTrigger value="overview" className="text-xs sm:text-sm">Overview</TabsTrigger>
+          <TabsTrigger value="courses" className="text-xs sm:text-sm">My Courses</TabsTrigger>
+          <TabsTrigger value="assignments" className="text-xs sm:text-sm">Assignments</TabsTrigger>
+          <TabsTrigger value="achievements" className="text-xs sm:text-sm">Achievements</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
@@ -108,10 +113,10 @@ const StudentDashboard = () => {
             <div className="lg:col-span-2">
               <Card>
                 <CardHeader>
-                  <CardTitle>Continue Learning</CardTitle>
+                  <CardTitle className="text-lg sm:text-xl">Continue Learning</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {courses.slice(0, 4).map((course) => (
                       <CourseCard key={course.id} {...course} />
                     ))}
@@ -126,14 +131,14 @@ const StudentDashboard = () => {
             <div className="space-y-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Upcoming Assignments</CardTitle>
+                  <CardTitle className="text-lg sm:text-xl">Upcoming Assignments</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     {upcomingAssignments.map((assignment) => (
                       <div key={assignment.id} className="border-l-4 border-kogidi-green pl-4">
-                        <h4 className="font-medium">{assignment.title}</h4>
-                        <p className="text-sm text-gray-600">{assignment.course}</p>
+                        <h4 className="font-medium text-sm sm:text-base">{assignment.title}</h4>
+                        <p className="text-xs sm:text-sm text-gray-600">{assignment.course}</p>
                         <p className="text-xs text-gray-500">Due: {assignment.dueDate}</p>
                       </div>
                     ))}
@@ -143,15 +148,15 @@ const StudentDashboard = () => {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Recent Achievements</CardTitle>
+                  <CardTitle className="text-lg sm:text-xl">Recent Achievements</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
                     {achievements.slice(0, 3).map((achievement) => (
                       <div key={achievement.id} className="flex items-center space-x-3">
-                        <span className="text-2xl">{achievement.icon}</span>
+                        <span className="text-xl sm:text-2xl">{achievement.icon}</span>
                         <div>
-                          <p className="font-medium text-sm">{achievement.title}</p>
+                          <p className="font-medium text-xs sm:text-sm">{achievement.title}</p>
                           <p className="text-xs text-gray-500">{achievement.date}</p>
                         </div>
                       </div>
@@ -166,10 +171,10 @@ const StudentDashboard = () => {
         <TabsContent value="courses">
           <Card>
             <CardHeader>
-              <CardTitle>My Courses</CardTitle>
+              <CardTitle className="text-lg sm:text-xl">My Courses</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {courses.map((course) => (
                   <CourseCard key={course.id} {...course} />
                 ))}
@@ -181,18 +186,18 @@ const StudentDashboard = () => {
         <TabsContent value="assignments">
           <Card>
             <CardHeader>
-              <CardTitle>All Assignments</CardTitle>
+              <CardTitle className="text-lg sm:text-xl">All Assignments</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 {upcomingAssignments.map((assignment) => (
-                  <div key={assignment.id} className="flex items-center justify-between p-4 border rounded-lg">
-                    <div>
-                      <h4 className="font-medium">{assignment.title}</h4>
-                      <p className="text-sm text-gray-600">{assignment.course}</p>
+                  <div key={assignment.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 border rounded-lg gap-4">
+                    <div className="flex-1">
+                      <h4 className="font-medium text-sm sm:text-base">{assignment.title}</h4>
+                      <p className="text-xs sm:text-sm text-gray-600">{assignment.course}</p>
                       <p className="text-xs text-gray-500">Due: {assignment.dueDate}</p>
                     </div>
-                    <Button variant="outline" size="sm">View</Button>
+                    <Button variant="outline" size="sm" className="w-full sm:w-auto">View</Button>
                   </div>
                 ))}
               </div>
@@ -203,15 +208,15 @@ const StudentDashboard = () => {
         <TabsContent value="achievements">
           <Card>
             <CardHeader>
-              <CardTitle>Your Achievements</CardTitle>
+              <CardTitle className="text-lg sm:text-xl">Your Achievements</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {achievements.map((achievement) => (
                   <div key={achievement.id} className="p-4 border rounded-lg text-center">
-                    <div className="text-4xl mb-2">{achievement.icon}</div>
-                    <h4 className="font-medium">{achievement.title}</h4>
-                    <p className="text-sm text-gray-500">{achievement.date}</p>
+                    <div className="text-3xl sm:text-4xl mb-2">{achievement.icon}</div>
+                    <h4 className="font-medium text-sm sm:text-base">{achievement.title}</h4>
+                    <p className="text-xs sm:text-sm text-gray-500">{achievement.date}</p>
                   </div>
                 ))}
               </div>
