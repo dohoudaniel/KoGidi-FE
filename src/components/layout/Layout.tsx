@@ -1,3 +1,4 @@
+
 import { ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -39,7 +40,7 @@ const Layout = ({ children, hideFooter = false }: LayoutProps) => {
   const { isVoiceAssistantActive, deactivateVoiceAssistant, isChatAssistantActive, deactivateChatAssistant } = useAppContext();
 
   return (
-    <div className="flex flex-col min-h-screen overflow-hidden bg-white">
+    <div className="flex flex-col min-h-screen overflow-hidden bg-background text-foreground">
       <Header />
       <motion.main
         className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6"
