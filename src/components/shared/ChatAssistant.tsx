@@ -25,10 +25,11 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [apiKey, setApiKey] = useState('');
-  const [showApiKeyInput, setShowApiKeyInput] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
+
+  // Hardcoded API key
+  const apiKey = 'AIzaSyCe1pqmhmX-WyubjoPUp0ySA6rQUOz74_8';
 
   useEffect(() => {
     if (messagesEndRef.current) {
@@ -36,23 +37,8 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
     }
   }, [messages]);
 
-  useEffect(() => {
-    const storedApiKey = localStorage.getItem('gemini_api_key');
-    if (storedApiKey) {
-      setApiKey(storedApiKey);
-      setShowApiKeyInput(false);
-    }
-  }, []);
-
-  const saveApiKey = () => {
-    if (apiKey.trim()) {
-      localStorage.setItem('gemini_api_key', apiKey.trim());
-      setShowApiKeyInput(false);
-    }
-  };
-
   const sendMessage = async () => {
-    if (!input.trim() || isLoading || !apiKey) return;
+    if (!input.trim() || isLoading) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -118,7 +104,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
       
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: 'Sorry, I encountered an error. Please check your API key and try again.',
+        content: 'Sorry, I encountered an error. Please try again.',
         role: 'assistant',
         timestamp: new Date(),
       };
@@ -137,12 +123,6 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
 
   const clearChat = () => {
     setMessages([]);
-  };
-
-  const resetApiKey = () => {
-    localStorage.removeItem('gemini_api_key');
-    setApiKey('');
-    setShowApiKeyInput(true);
   };
 
   if (!isOpen) return null;
@@ -173,14 +153,6 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
             )}
             <Button
               variant="ghost"
-              size="sm"
-              onClick={resetApiKey}
-              className="text-white hover:bg-white/20"
-            >
-              Settings
-            </Button>
-            <Button
-              variant="ghost"
               size="icon"
               onClick={onClose}
               className="text-white hover:bg-white/20"
@@ -192,25 +164,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
 
         <ScrollArea className="flex-1 p-4">
           <div className="space-y-4">
-            {showApiKeyInput && (
-              <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-                <p className="text-sm text-yellow-800 mb-2">Please enter your Google Gemini API key to use the chat assistant:</p>
-                <div className="flex gap-2">
-                  <Input
-                    type="password"
-                    placeholder="Enter Gemini API key..."
-                    value={apiKey}
-                    onChange={(e) => setApiKey(e.target.value)}
-                    className="flex-1"
-                  />
-                  <Button onClick={saveApiKey} size="sm">
-                    Save
-                  </Button>
-                </div>
-              </div>
-            )}
-            
-            {!showApiKeyInput && messages.length === 0 && (
+            {messages.length === 0 && (
               <div className="text-center text-gray-500 py-8">
                 <Bot className="h-12 w-12 mx-auto mb-4 text-kogidi-green" />
                 <p>Hi! I'm your KoGidi AI Assistant.</p>
@@ -283,12 +237,12 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={handleKeyPress}
-              disabled={isLoading || showApiKeyInput}
+              disabled={isLoading}
               className="flex-1"
             />
             <Button
               onClick={sendMessage}
-              disabled={isLoading || !input.trim() || showApiKeyInput}
+              disabled={isLoading || !input.trim()}
               size="icon"
               className="bg-kogidi-green hover:bg-kogidi-green/90"
             >
