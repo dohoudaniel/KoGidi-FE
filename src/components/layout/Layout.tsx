@@ -6,6 +6,7 @@ import Header from './Header';
 import Footer from './Footer';
 import VoiceAssistant from '../shared/VoiceAssistant';
 import ChatAssistant from '../shared/ChatAssistant';
+import { ThemeToggle } from '../shared/ThemeToggle';
 import { useAppContext } from '@/contexts/AppContext';
 
 interface LayoutProps {
@@ -41,6 +42,11 @@ const Layout = ({ children, hideFooter = false }: LayoutProps) => {
 
   return (
     <div className="flex flex-col min-h-screen overflow-hidden bg-background text-foreground">
+      {/* Theme Toggle - Fixed position */}
+      <div className="fixed top-4 right-4 z-50">
+        <ThemeToggle />
+      </div>
+
       <Header />
       <motion.main
         className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6"

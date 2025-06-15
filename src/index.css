@@ -7,7 +7,7 @@
 
 @layer base {
   :root {
-    --background: 151 21% 91%;
+    --background: 0 0% 100%;
     --foreground: 203 55% 26%;
 
     --card: 0 0% 100%;
@@ -75,7 +75,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-inter transition-colors;
+    @apply bg-background text-foreground font-inter transition-colors duration-300;
   }
 
   h1, h2, h3, h4, h5, h6 {
