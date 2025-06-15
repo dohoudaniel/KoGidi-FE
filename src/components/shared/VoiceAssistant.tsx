@@ -193,7 +193,7 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
   };
   
   return (
-    <div className="bg-white rounded-lg shadow-lg w-full max-w-sm sm:max-w-md md:max-w-lg max-h-[90vh] flex flex-col">
+    <div className="bg-white rounded-lg shadow-lg w-full max-w-sm sm:max-w-md md:max-w-lg h-[600px] max-h-[90vh] flex flex-col">
       <div className="flex justify-between items-center p-4 border-b flex-shrink-0">
         <h3 className="font-semibold text-lg flex items-center">
           <Mic className="mr-2 h-5 w-5 text-kogidi-green" />
@@ -211,8 +211,8 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
         </Button>
       </div>
       
-      <ScrollArea className="flex-1 p-4">
-        <div className="space-y-4">
+      <ScrollArea className="flex-1 min-h-0">
+        <div className="p-4 space-y-4">
           <div>
             <h4 className="font-medium mb-2">{currentLanguage}</h4>
             <p className="text-sm text-muted-foreground mb-2">
