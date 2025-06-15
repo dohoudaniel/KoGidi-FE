@@ -21,13 +21,12 @@ interface ChatAssistantProps {
   onClose: () => void;
 }
 
-// Your provided Gemini API key
-const GEMINI_API_KEY = 'AIzaSyCe1pqmhmX-WyubjoPUp0ySA6rQUOz74_8';
-
 const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [apiKey, setApiKey] = useState('');
+  const [showApiKeyInput, setShowApiKeyInput] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
 
@@ -37,8 +36,23 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
     }
   }, [messages]);
 
+  useEffect(() => {
+    const storedApiKey = localStorage.getItem('openai_api_key');
+    if (storedApiKey) {
+      setApiKey(storedApiKey);
+      setShowApiKeyInput(false);
+    }
+  }, []);
+
+  const saveApiKey = () => {
+    if (apiKey.trim()) {
+      localStorage.setItem('openai_api_key', apiKey.trim());
+      setShowApiKeyInput(false);
+    }
+  };
+
   const sendMessage = async () => {
-    if (!input.trim() || isLoading) return;
+    if (!input.trim() || isLoading || !apiKey) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -52,29 +66,28 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
     setIsLoading(true);
 
     try {
-      console.log('Sending message to Gemini API:', userMessage.content);
+      console.log('Sending message to OpenAI API:', userMessage.content);
       
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`, {
+      const response = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          contents: [
+          model: 'gpt-4o-mini',
+          messages: [
             {
-              parts: [
-                {
-                  text: `You are KoGidi AI Assistant, a helpful educational assistant for the KoGidi learning platform. Please respond to this question: ${userMessage.content}`
-                }
-              ]
+              role: 'system',
+              content: 'You are KoGidi AI Assistant, a helpful educational assistant for the KoGidi learning platform. Be concise and helpful in your responses.'
+            },
+            {
+              role: 'user',
+              content: userMessage.content
             }
           ],
-          generationConfig: {
-            temperature: 0.7,
-            topK: 40,
-            topP: 0.95,
-            maxOutputTokens: 1024,
-          }
+          max_tokens: 1000,
+          temperature: 0.7,
         }),
       });
 
@@ -90,7 +103,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
       const data = await response.json();
       console.log('API Response:', data);
       
-      const assistantResponse = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, I could not generate a response.';
+      const assistantResponse = data.choices?.[0]?.message?.content || 'Sorry, I could not generate a response.';
 
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -108,10 +121,9 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
         variant: 'destructive',
       });
       
-      // Add error message to chat
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: 'Sorry, I encountered an error. Please try again.',
+        content: 'Sorry, I encountered an error. Please check your API key and try again.',
         role: 'assistant',
         timestamp: new Date(),
       };
@@ -130,6 +142,12 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
 
   const clearChat = () => {
     setMessages([]);
+  };
+
+  const resetApiKey = () => {
+    localStorage.removeItem('openai_api_key');
+    setApiKey('');
+    setShowApiKeyInput(true);
   };
 
   if (!isOpen) return null;
@@ -160,6 +178,14 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
             )}
             <Button
               variant="ghost"
+              size="sm"
+              onClick={resetApiKey}
+              className="text-white hover:bg-white/20"
+            >
+              Settings
+            </Button>
+            <Button
+              variant="ghost"
               size="icon"
               onClick={onClose}
               className="text-white hover:bg-white/20"
@@ -171,13 +197,32 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
 
         <ScrollArea className="flex-1 p-4">
           <div className="space-y-4">
-            {messages.length === 0 && (
+            {showApiKeyInput && (
+              <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                <p className="text-sm text-yellow-800 mb-2">Please enter your OpenAI API key to use the chat assistant:</p>
+                <div className="flex gap-2">
+                  <Input
+                    type="password"
+                    placeholder="Enter OpenAI API key..."
+                    value={apiKey}
+                    onChange={(e) => setApiKey(e.target.value)}
+                    className="flex-1"
+                  />
+                  <Button onClick={saveApiKey} size="sm">
+                    Save
+                  </Button>
+                </div>
+              </div>
+            )}
+            
+            {!showApiKeyInput && messages.length === 0 && (
               <div className="text-center text-gray-500 py-8">
                 <Bot className="h-12 w-12 mx-auto mb-4 text-kogidi-green" />
                 <p>Hi! I'm your KoGidi AI Assistant.</p>
                 <p className="text-sm">Ask me anything about learning!</p>
               </div>
             )}
+            
             {messages.map((message) => (
               <div
                 key={message.id}
@@ -215,6 +260,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
                 </div>
               </div>
             ))}
+            
             {isLoading && (
               <div className="flex gap-3 justify-start">
                 <div className="flex gap-2">
@@ -242,12 +288,12 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={handleKeyPress}
-              disabled={isLoading}
+              disabled={isLoading || showApiKeyInput}
               className="flex-1"
             />
             <Button
               onClick={sendMessage}
-              disabled={isLoading || !input.trim()}
+              disabled={isLoading || !input.trim() || showApiKeyInput}
               size="icon"
               className="bg-kogidi-green hover:bg-kogidi-green/90"
             >
