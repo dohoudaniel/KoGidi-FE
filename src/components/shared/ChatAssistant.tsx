@@ -37,7 +37,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
   }, [messages]);
 
   useEffect(() => {
-    const storedApiKey = localStorage.getItem('openai_api_key');
+    const storedApiKey = localStorage.getItem('gemini_api_key');
     if (storedApiKey) {
       setApiKey(storedApiKey);
       setShowApiKeyInput(false);
@@ -46,7 +46,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
 
   const saveApiKey = () => {
     if (apiKey.trim()) {
-      localStorage.setItem('openai_api_key', apiKey.trim());
+      localStorage.setItem('gemini_api_key', apiKey.trim());
       setShowApiKeyInput(false);
     }
   };
@@ -66,28 +66,23 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
     setIsLoading(true);
 
     try {
-      console.log('Sending message to OpenAI API:', userMessage.content);
+      console.log('Sending message to Google Gemini API:', userMessage.content);
       
-      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: 'gpt-4o-mini',
-          messages: [
-            {
-              role: 'system',
-              content: 'You are KoGidi AI Assistant, a helpful educational assistant for the KoGidi learning platform. Be concise and helpful in your responses.'
-            },
-            {
-              role: 'user',
-              content: userMessage.content
-            }
-          ],
-          max_tokens: 1000,
-          temperature: 0.7,
+          contents: [{
+            parts: [{
+              text: `You are KoGidi AI Assistant, a helpful educational assistant for the KoGidi learning platform. Be concise and helpful in your responses. User message: ${userMessage.content}`
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 1000,
+          }
         }),
       });
 
@@ -103,7 +98,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
       const data = await response.json();
       console.log('API Response:', data);
       
-      const assistantResponse = data.choices?.[0]?.message?.content || 'Sorry, I could not generate a response.';
+      const assistantResponse = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, I could not generate a response.';
 
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -145,7 +140,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
   };
 
   const resetApiKey = () => {
-    localStorage.removeItem('openai_api_key');
+    localStorage.removeItem('gemini_api_key');
     setApiKey('');
     setShowApiKeyInput(true);
   };
@@ -199,11 +194,11 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
           <div className="space-y-4">
             {showApiKeyInput && (
               <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-                <p className="text-sm text-yellow-800 mb-2">Please enter your OpenAI API key to use the chat assistant:</p>
+                <p className="text-sm text-yellow-800 mb-2">Please enter your Google Gemini API key to use the chat assistant:</p>
                 <div className="flex gap-2">
                   <Input
                     type="password"
-                    placeholder="Enter OpenAI API key..."
+                    placeholder="Enter Gemini API key..."
                     value={apiKey}
                     onChange={(e) => setApiKey(e.target.value)}
                     className="flex-1"
