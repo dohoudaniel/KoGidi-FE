@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Mic, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from '@/components/ui/use-toast';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface VoiceAssistantProps {
   isOpen: boolean;
@@ -192,8 +193,8 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
   };
   
   return (
-    <div className="bg-white rounded-lg shadow-lg p-4 w-full sm:w-80 max-w-full">
-      <div className="flex justify-between items-center mb-4">
+    <div className="bg-white rounded-lg shadow-lg w-full max-w-sm sm:max-w-md md:max-w-lg max-h-[90vh] flex flex-col">
+      <div className="flex justify-between items-center p-4 border-b flex-shrink-0">
         <h3 className="font-semibold text-lg flex items-center">
           <Mic className="mr-2 h-5 w-5 text-kogidi-green" />
           {t('voice.assistant', 'Voice Assistant')}
@@ -210,65 +211,71 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
         </Button>
       </div>
       
-      <div className="mb-4">
-        <h4 className="font-medium mb-2">{currentLanguage}</h4>
-        <p className="text-sm text-muted-foreground mb-2">
-          {t('voice.tryAsking', 'Try asking:')}
-        </p>
-        
-        <div className="space-y-2">
-          {questions.map((question, index) => (
+      <ScrollArea className="flex-1 p-4">
+        <div className="space-y-4">
+          <div>
+            <h4 className="font-medium mb-2">{currentLanguage}</h4>
+            <p className="text-sm text-muted-foreground mb-2">
+              {t('voice.tryAsking', 'Try asking:')}
+            </p>
+            
+            <div className="space-y-2">
+              {questions.map((question, index) => (
+                <motion.div
+                  key={index}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full justify-start text-left text-sm"
+                    onClick={() => handleQuestionClick(question)}
+                    disabled={isListening || isProcessing}
+                  >
+                    "{question}"
+                  </Button>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+          
+          {transcript && (
+            <div className="p-3 bg-muted rounded-md">
+              <p className="text-sm font-medium">{t('voice.query', 'Your question:')}</p>
+              <p className="text-sm">{transcript}</p>
+            </div>
+          )}
+          
+          {response && (
             <motion.div
-              key={index}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              className="p-3 bg-kogidi-green/10 text-kogidi-dark rounded-md"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
             >
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full justify-start text-left text-sm"
-                onClick={() => handleQuestionClick(question)}
-                disabled={isListening || isProcessing}
-              >
-                "{question}"
-              </Button>
+              <p className="text-sm font-medium">KoGidi:</p>
+              <p className="text-sm whitespace-pre-wrap">{response}</p>
             </motion.div>
-          ))}
+          )}
         </div>
-      </div>
+      </ScrollArea>
       
-      {transcript && (
-        <div className="mb-4 p-3 bg-muted rounded-md">
-          <p className="text-sm font-medium">{t('voice.query', 'Your question:')}</p>
-          <p className="text-sm">{transcript}</p>
-        </div>
-      )}
-      
-      {response && (
-        <motion.div
-          className="mb-4 p-3 bg-kogidi-green/10 text-kogidi-dark rounded-md"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
+      <div className="p-4 border-t flex-shrink-0">
+        <Button
+          variant={isListening ? "destructive" : "brand"}
+          className="w-full"
+          onClick={handleListenClick}
+          disabled={isProcessing}
         >
-          <p className="text-sm font-medium">KoGidi:</p>
-          <p className="text-sm whitespace-pre-wrap">{response}</p>
-        </motion.div>
-      )}
-      
-      <Button
-        variant={isListening ? "destructive" : "brand"}
-        className="w-full"
-        onClick={handleListenClick}
-        disabled={isProcessing}
-      >
-        {isListening 
-          ? t('voice.listening', 'Listening...') 
-          : isProcessing 
-          ? 'Processing...'
-          : t('voice.tapToSpeak', 'Tap to speak')
-        }
-      </Button>
+          {isListening 
+            ? t('voice.listening', 'Listening...') 
+            : isProcessing 
+            ? 'Processing...'
+            : t('voice.tapToSpeak', 'Tap to speak')
+          }
+        </Button>
+      </div>
     </div>
   );
 };
