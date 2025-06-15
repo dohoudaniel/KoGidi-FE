@@ -1,7 +1,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, Send, X, User, Bot, Settings } from 'lucide-react';
+import { MessageCircle, Send, X, User, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -21,21 +21,15 @@ interface ChatAssistantProps {
   onClose: () => void;
 }
 
+// Your provided Gemini API key
+const GEMINI_API_KEY = 'AIzaSyCe1pqmhmX-WyubjoPUp0ySA6rQUOz74_8';
+
 const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [showApiKeyInput, setShowApiKeyInput] = useState(false);
-  const [apiKeyInput, setApiKeyInput] = useState('');
-  const [hasApiKey, setHasApiKey] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
-
-  // Check for existing API key on component mount
-  useEffect(() => {
-    const savedApiKey = localStorage.getItem('gemini_api_key');
-    setHasApiKey(!!savedApiKey);
-  }, []);
 
   useEffect(() => {
     if (messagesEndRef.current) {
@@ -43,49 +37,8 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
     }
   }, [messages]);
 
-  const saveApiKey = () => {
-    if (!apiKeyInput.trim()) {
-      toast({
-        title: 'Error',
-        description: 'Please enter a valid API key.',
-        variant: 'destructive',
-      });
-      return;
-    }
-
-    localStorage.setItem('gemini_api_key', apiKeyInput.trim());
-    setHasApiKey(true);
-    setShowApiKeyInput(false);
-    setApiKeyInput('');
-    toast({
-      title: 'Success',
-      description: 'API key saved successfully!',
-    });
-  };
-
-  const removeApiKey = () => {
-    localStorage.removeItem('gemini_api_key');
-    setHasApiKey(false);
-    setMessages([]);
-    toast({
-      title: 'API Key Removed',
-      description: 'You can add a new API key anytime.',
-    });
-  };
-
   const sendMessage = async () => {
     if (!input.trim() || isLoading) return;
-    
-    const savedApiKey = localStorage.getItem('gemini_api_key');
-    if (!savedApiKey) {
-      toast({
-        title: 'API Key Required',
-        description: 'Please configure your Gemini API key first.',
-        variant: 'destructive',
-      });
-      setShowApiKeyInput(true);
-      return;
-    }
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -99,7 +52,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${savedApiKey}`, {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -142,7 +95,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
       console.error('Chat error:', error);
       toast({
         title: 'Error',
-        description: 'Failed to get response. Please check your API key and try again.',
+        description: 'Failed to get response. Please try again.',
         variant: 'destructive',
       });
     } finally {
@@ -153,11 +106,7 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      if (showApiKeyInput) {
-        saveApiKey();
-      } else {
-        sendMessage();
-      }
+      sendMessage();
     }
   };
 
@@ -181,15 +130,6 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
             <span className="font-semibold">KoGidi AI Assistant</span>
           </div>
           <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setShowApiKeyInput(!showApiKeyInput)}
-              className="text-white hover:bg-white/20"
-              title={hasApiKey ? "Manage API Key" : "Set API Key"}
-            >
-              <Settings className="h-4 w-4" />
-            </Button>
             {messages.length > 0 && (
               <Button
                 variant="ghost"
@@ -211,51 +151,13 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
           </div>
         </div>
 
-        {showApiKeyInput && (
-          <div className="p-4 border-b bg-gray-50">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Gemini API Key</span>
-                {hasApiKey && (
-                  <Button
-                    variant="destructive"
-                    size="sm"
-                    onClick={removeApiKey}
-                    className="text-xs"
-                  >
-                    Remove
-                  </Button>
-                )}
-              </div>
-              <div className="flex gap-2">
-                <Input
-                  type="password"
-                  placeholder="Enter your Gemini API key..."
-                  value={apiKeyInput}
-                  onChange={(e) => setApiKeyInput(e.target.value)}
-                  onKeyPress={handleKeyPress}
-                  className="flex-1"
-                />
-                <Button onClick={saveApiKey} size="sm">
-                  Save
-                </Button>
-              </div>
-              <p className="text-xs text-gray-600">
-                Your API key is stored locally and never sent to our servers.
-              </p>
-            </div>
-          </div>
-        )}
-
         <ScrollArea className="flex-1 p-4">
           <div className="space-y-4">
-            {messages.length === 0 && !showApiKeyInput && (
+            {messages.length === 0 && (
               <div className="text-center text-gray-500 py-8">
                 <Bot className="h-12 w-12 mx-auto mb-4 text-kogidi-green" />
                 <p>Hi! I'm your KoGidi AI Assistant.</p>
-                <p className="text-sm">
-                  {hasApiKey ? "Ask me anything about learning!" : "Please configure your API key to get started."}
-                </p>
+                <p className="text-sm">Ask me anything about learning!</p>
               </div>
             )}
             {messages.map((message) => (
@@ -318,16 +220,16 @@ const ChatAssistant = ({ isOpen, onClose }: ChatAssistantProps) => {
         <div className="p-4 border-t">
           <div className="flex gap-2">
             <Input
-              placeholder={hasApiKey ? "Type your message..." : "Configure API key first..."}
+              placeholder="Type your message..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={handleKeyPress}
-              disabled={isLoading || !hasApiKey}
+              disabled={isLoading}
               className="flex-1"
             />
             <Button
               onClick={sendMessage}
-              disabled={isLoading || !input.trim() || !hasApiKey}
+              disabled={isLoading || !input.trim()}
               size="icon"
               className="bg-kogidi-green hover:bg-kogidi-green/90"
             >
