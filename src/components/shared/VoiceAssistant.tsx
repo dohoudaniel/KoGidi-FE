@@ -40,6 +40,10 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [response, setResponse] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
+  
+  // Hardcoded API key
+  const apiKey = 'AIzaSyCe1pqmhmX-WyubjoPUp0ySA6rQUOz74_8';
   
   const currentLanguage = i18n.language || 'en';
   const questions = exampleQuestions[currentLanguage] || exampleQuestions.en;
@@ -49,6 +53,7 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
       setIsListening(false);
       setTranscript('');
       setResponse('');
+      setIsProcessing(false);
     }
   }, [isOpen]);
   
@@ -118,40 +123,67 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
     }
   };
   
-  const processQuery = (query: string) => {
-    // Simulate AI processing
+  const processQuery = async (query: string) => {
+    setIsProcessing(true);
     setResponse(t('voice.thinking', 'Thinking...'));
     
-    // In a real implementation, this would call an API
-    setTimeout(() => {
-      // Sample responses (would be replaced with actual AI responses)
-      const responses: Record<string, string> = {
-        photosynthesis: t('voice.responses.photosynthesis', 'Photosynthesis is the process by which green plants and some other organisms use sunlight to synthesize nutrients from carbon dioxide and water.'),
-        equation: t('voice.responses.equation', 'To solve an equation, you need to isolate the variable. For example, in x + 5 = 10, subtract 5 from both sides to get x = 5.'),
-        translate: t('voice.responses.translate', 'Hello in Yoruba is "Pẹlẹ". In Igbo it is "Nnọọ". In Hausa it is "Sannu".'),
-        default: t('voice.responses.default', 'I\'m sorry, I don\'t have an answer for that question. Could you try asking something else?')
-      };
+    try {
+      console.log('Sending voice query to Google Gemini 2.0 Flash API:', query);
       
-      const queryLower = query.toLowerCase();
-      let responseText = responses.default;
-      
-      if (queryLower.includes('photosynthesis')) {
-        responseText = responses.photosynthesis;
-      } else if (queryLower.includes('equation') || queryLower.includes('solve')) {
-        responseText = responses.equation;
-      } else if (queryLower.includes('translate')) {
-        responseText = responses.translate;
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: `You are KoGidi AI Assistant, a helpful educational assistant for the KoGidi learning platform. Provide a clear, concise, and educational response to this question. Keep responses under 200 words for voice delivery. User question: ${query}`
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 300,
+          }
+        }),
+      });
+
+      console.log('Voice API Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Voice API Error:', errorText);
+        throw new Error(`API Error: ${response.status}`);
       }
+
+      const data = await response.json();
+      console.log('Voice API Response:', data);
       
-      setResponse(responseText);
+      const assistantResponse = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, I could not generate a response.';
+      
+      setResponse(assistantResponse);
       
       // Text to speech
       if ('speechSynthesis' in window) {
-        const speech = new SpeechSynthesisUtterance(responseText);
+        const speech = new SpeechSynthesisUtterance(assistantResponse);
         speech.lang = currentLanguage;
+        speech.rate = 0.9;
+        speech.pitch = 1;
         window.speechSynthesis.speak(speech);
       }
-    }, 1500);
+    } catch (error) {
+      console.error('Voice processing error:', error);
+      const errorMessage = t('voice.responses.default', 'I\'m sorry, I encountered an error processing your question. Could you try asking something else?');
+      setResponse(errorMessage);
+      
+      toast({
+        title: 'Voice Processing Error',
+        description: 'Failed to process your voice query. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsProcessing(false);
+    }
   };
   
   const handleQuestionClick = (question: string) => {
@@ -196,6 +228,7 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
                 size="sm"
                 className="w-full justify-start text-left text-sm"
                 onClick={() => handleQuestionClick(question)}
+                disabled={isListening || isProcessing}
               >
                 "{question}"
               </Button>
@@ -219,7 +252,7 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
           transition={{ duration: 0.3 }}
         >
           <p className="text-sm font-medium">KoGidi:</p>
-          <p className="text-sm">{response}</p>
+          <p className="text-sm whitespace-pre-wrap">{response}</p>
         </motion.div>
       )}
       
@@ -227,8 +260,14 @@ const VoiceAssistant = ({ isOpen, onClose }: VoiceAssistantProps) => {
         variant={isListening ? "destructive" : "brand"}
         className="w-full"
         onClick={handleListenClick}
+        disabled={isProcessing}
       >
-        {isListening ? t('voice.listening', 'Listening...') : t('voice.tapToSpeak', 'Tap to speak')}
+        {isListening 
+          ? t('voice.listening', 'Listening...') 
+          : isProcessing 
+          ? 'Processing...'
+          : t('voice.tapToSpeak', 'Tap to speak')
+        }
       </Button>
     </div>
   );
