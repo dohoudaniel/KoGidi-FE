@@ -21,7 +21,7 @@ const Courses = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { isAuthenticated, isLoading } = useAuth();
-  const { courses } = useAppContext();
+  const { courses, isLoadingCourses } = useAppContext();
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredCourses, setFilteredCourses] = useState(courses);
   const [filterLanguage, setFilterLanguage] = useState('all');
@@ -154,10 +154,7 @@ const Courses = () => {
                   <SelectItem value="all">All Languages</SelectItem>
                   {languages.map((lang) => (
                     <SelectItem key={lang} value={lang}>
-                      {lang === 'en' ? 'English' :
-                       lang === 'yo' ? 'Yorùbá' :
-                       lang === 'ig' ? 'Igbo' :
-                       lang === 'ha' ? 'Hausa' : lang}
+                      {lang}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -173,7 +170,7 @@ const Courses = () => {
                   <SelectItem value="all">All Grades</SelectItem>
                   {grades.map((grade) => (
                     <SelectItem key={grade} value={grade}>
-                      {grade}
+                      {grade.replace('_', ' ').toUpperCase()}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -204,7 +201,14 @@ const Courses = () => {
           </div>
         </div>
 
-        {filteredCourses.length === 0 ? (
+        {isLoadingCourses ? (
+          <div className="flex justify-center items-center min-h-[300px]">
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-kogidi-green mx-auto mb-4"></div>
+              <p className="text-gray-600">Loading courses...</p>
+            </div>
+          </div>
+        ) : filteredCourses.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-muted-foreground text-lg">No courses found that match your filters.</p>
             <Button variant="link" onClick={handleResetFilters}>

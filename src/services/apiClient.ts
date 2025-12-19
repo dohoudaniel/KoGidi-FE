@@ -3,14 +3,17 @@ import axios from 'axios';
 
 // API base URLs for different environments
 const API_URLS = {
-  development: 'https://kogidi-be.onrender.com',
+  development: 'http://localhost:8000',
   production: 'https://kogidi-be.onrender.com',
   test: 'http://localhost:8000'
 };
 
 // Get current environment
-const ENV = process.env.NODE_ENV || 'development';
-const BASE_URL = API_URLS[ENV as keyof typeof API_URLS];
+const ENV = (import.meta.env.MODE || 'development') as keyof typeof API_URLS;
+const BASE_URL = API_URLS[ENV] || API_URLS.development;
+
+console.log('API Client - Environment:', ENV);
+console.log('API Client - Base URL:', BASE_URL);
 
 // Create axios instance
 const api = axios.create({
@@ -18,6 +21,7 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  withCredentials: true,  // Enable sending cookies with requests
 });
 
 // Add request interceptor for auth token
@@ -36,7 +40,7 @@ api.interceptors.request.use(
 // Add response interceptor for error handling and token management
 api.interceptors.response.use(
   (response) => {
-    // Store token if received in response
+    // Store token if received in response (for non-cookie flows)
     const token = response.data?.token || response.data?.access_token || response.data?.access;
     if (token) {
       localStorage.setItem('kogidi-token', token);
@@ -48,12 +52,12 @@ api.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       // Dispatch unauthorized event
       window.dispatchEvent(new Event('auth:unauthorized'));
-      
+
       // Clear local storage
       localStorage.removeItem('kogidi-token');
       localStorage.removeItem('kogidi-user');
     }
-    
+
     return Promise.reject(error);
   }
 );

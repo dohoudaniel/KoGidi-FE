@@ -1,28 +1,13 @@
-
-import { createContext, useState, useContext, ReactNode } from 'react';
-
-// Course interface
-interface Course {
-  id: string;
-  title: string;
-  description: string;
-  level: string;
-  language: string;
-  duration: string;
-  lessons: number;
-  category: string;
-  thumbnail: string;
-  grade: string; // Made required to fix build errors
-  subject: string; // Made required to fix build errors
-  isDownloaded?: boolean;
-  progress?: number;
-}
+import { createContext, useState, useContext, ReactNode, useEffect, useCallback } from 'react';
+import { fetchCourses, fetchMyCourses, Course } from '@/services/dashboardService';
+import { useAuth } from '@/hooks/useAuth';
 
 // App states
 interface AppState {
   isVoiceAssistantActive: boolean;
   courses: Course[];
   downloadedCourses: Course[];
+  isLoadingCourses: boolean;
 }
 
 // Authentication states
@@ -43,59 +28,11 @@ interface AppContextType extends AppState, AuthState, ChatState {
   deactivateChatAssistant: () => void;
   downloadCourse: (courseId: string) => void;
   changeLanguage: (language: string) => void;
+  refreshCourses: () => Promise<void>;
 }
 
 // Create context
 const AppContext = createContext<AppContextType | undefined>(undefined);
-
-// Mock courses data with required properties
-const mockCourses: Course[] = [
-  {
-    id: '1',
-    title: 'Introduction to Mathematics',
-    description: 'Learn basic mathematical concepts',
-    level: 'Beginner',
-    language: 'English',
-    duration: '4 weeks',
-    lessons: 12,
-    category: 'Mathematics',
-    grade: 'Primary',
-    subject: 'Mathematics',
-    thumbnail: '/placeholder.svg',
-    isDownloaded: false,
-    progress: 0
-  },
-  {
-    id: '2',
-    title: 'Basic Science',
-    description: 'Explore fundamental science principles',
-    level: 'Beginner',
-    language: 'English',
-    duration: '6 weeks',
-    lessons: 18,
-    category: 'Science',
-    grade: 'Primary',
-    subject: 'Science',
-    thumbnail: '/placeholder.svg',
-    isDownloaded: false,
-    progress: 0
-  },
-  {
-    id: '3',
-    title: 'Yoruba Language',
-    description: 'Learn Yoruba language basics',
-    level: 'Beginner',
-    language: 'Yoruba',
-    duration: '8 weeks',
-    lessons: 24,
-    category: 'Language',
-    grade: 'Primary',
-    subject: 'Language',
-    thumbnail: '/placeholder.svg',
-    isDownloaded: false,
-    progress: 0
-  }
-];
 
 // App provider props
 interface AppProviderProps {
@@ -104,16 +41,57 @@ interface AppProviderProps {
 
 // App provider component
 export const AppProvider = ({ children }: AppProviderProps) => {
+  const { isAuthenticated } = useAuth();
+
   // App state
   const [isVoiceAssistantActive, setIsVoiceAssistantActive] = useState(false);
-  const [courses] = useState<Course[]>(mockCourses);
+  const [courses, setCourses] = useState<Course[]>([]);
   const [downloadedCourses, setDownloadedCourses] = useState<Course[]>([]);
-  
-  // Authentication state (mocked)
-  const [isAuthenticated] = useState(true);
+  const [isLoadingCourses, setIsLoadingCourses] = useState(false);
 
   // Chat assistant state
   const [isChatAssistantActive, setIsChatAssistantActive] = useState(false);
+
+  // Fetch courses from API - memoized to prevent infinite loops
+  const refreshCourses = useCallback(async () => {
+    if (!isAuthenticated) {
+      setCourses([]);
+      setDownloadedCourses([]);
+      return;
+    }
+
+    setIsLoadingCourses(true);
+    try {
+      const [allCourses, myCourses] = await Promise.all([
+        fetchCourses(),
+        fetchMyCourses().catch(() => []) // Fail gracefully if user has no courses
+      ]);
+
+      console.log('Fetched courses:', allCourses.length, 'My courses:', myCourses.length);
+      setCourses(allCourses);
+      setDownloadedCourses(myCourses);
+    } catch (error) {
+      console.error('Failed to fetch courses:', error);
+      // Set empty arrays on error
+      setCourses([]);
+      setDownloadedCourses([]);
+    } finally {
+      setIsLoadingCourses(false);
+    }
+  }, [isAuthenticated]);
+
+  // Fetch courses when user authenticates - only once per auth change
+  useEffect(() => {
+    let mounted = true;
+
+    if (isAuthenticated && mounted) {
+      refreshCourses();
+    }
+
+    return () => {
+      mounted = false;
+    };
+  }, [isAuthenticated, refreshCourses]);
 
   // Voice assistant methods
   const activateVoiceAssistant = () => {
@@ -135,8 +113,8 @@ export const AppProvider = ({ children }: AppProviderProps) => {
 
   // Course methods
   const downloadCourse = (courseId: string) => {
-    const course = courses.find(c => c.id === courseId);
-    if (course && !downloadedCourses.find(dc => dc.id === courseId)) {
+    const course = courses.find(c => c.id.toString() === courseId);
+    if (course && !downloadedCourses.find(dc => dc.id.toString() === courseId)) {
       setDownloadedCourses(prev => [...prev, course]);
     }
   };
@@ -154,6 +132,7 @@ export const AppProvider = ({ children }: AppProviderProps) => {
         isAuthenticated,
         courses,
         downloadedCourses,
+        isLoadingCourses,
         activateVoiceAssistant,
         deactivateVoiceAssistant,
         isChatAssistantActive,
@@ -161,6 +140,7 @@ export const AppProvider = ({ children }: AppProviderProps) => {
         deactivateChatAssistant,
         downloadCourse,
         changeLanguage,
+        refreshCourses,
       }}
     >
       {children}

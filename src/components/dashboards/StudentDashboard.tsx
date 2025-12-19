@@ -8,36 +8,44 @@ import CourseCard from '@/components/shared/CourseCard';
 import ProgressChart from '@/components/shared/ProgressChart';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuth } from '@/hooks/useAuth';
+import { useDashboardData } from '@/hooks/useDashboardData';
 import { Mic, BookOpen, Award, Calendar, Target, MessageCircle } from 'lucide-react';
 
 const StudentDashboard = () => {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const { downloadedCourses, courses, activateVoiceAssistant, activateChatAssistant } = useAppContext();
+  const { activateVoiceAssistant, activateChatAssistant } = useAppContext();
+  const { data: dashboardData, isLoading: isDashboardLoading } = useDashboardData();
   const [activeTab, setActiveTab] = useState('overview');
 
   const userName = user?.first_name || user?.name?.split(' ')[0] || 'Student';
 
-  // Mock student data
-  const studentStats = {
-    totalCourses: 12,
-    completedCourses: 3,
-    currentStreak: 7,
-    totalHours: 45,
-    averageScore: 87
+  // Use real data from backend or fallback to defaults
+  const studentStats = dashboardData?.stats || {
+    total_courses: 0,
+    completed_courses: 0,
+    current_streak: 0,
+    total_hours: 0,
+    average_score: 0
   };
 
-  const upcomingAssignments = [
-    { id: 1, title: 'Mathematics Quiz', course: 'Basic Mathematics', dueDate: '2024-01-15', priority: 'high' },
-    { id: 2, title: 'English Essay', course: 'English Language', dueDate: '2024-01-18', priority: 'medium' },
-    { id: 3, title: 'Science Project', course: 'Basic Science', dueDate: '2024-01-20', priority: 'low' }
-  ];
+  const courses = dashboardData?.courses || [];
+  const upcomingAssignments = dashboardData?.assignments || [];
+  const achievements = dashboardData?.achievements || [];
 
-  const achievements = [
-    { id: 1, title: 'First Course Completed', date: '2024-01-10', icon: '🎯' },
-    { id: 2, title: '7-Day Streak', date: '2024-01-12', icon: '🔥' },
-    { id: 3, title: 'Top Performer', date: '2024-01-08', icon: '⭐' }
-  ];
+  // Show loading state
+  if (isDashboardLoading) {
+    return (
+      <div className="container mx-auto py-8 px-4">
+        <div className="flex justify-center items-center min-h-[400px]">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-kogidi-green mx-auto mb-4"></div>
+            <p className="text-gray-600">Loading your dashboard...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto py-4 sm:py-8 px-4">
@@ -67,34 +75,34 @@ const StudentDashboard = () => {
         <Card>
           <CardContent className="p-3 sm:p-4 text-center">
             <BookOpen className="h-6 sm:h-8 w-6 sm:w-8 mx-auto mb-2 text-blue-500" />
-            <div className="text-lg sm:text-2xl font-bold">{studentStats.totalCourses}</div>
+            <div className="text-lg sm:text-2xl font-bold">{studentStats.total_courses}</div>
             <div className="text-xs sm:text-sm text-gray-600">Total Courses</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-3 sm:p-4 text-center">
             <Award className="h-6 sm:h-8 w-6 sm:w-8 mx-auto mb-2 text-green-500" />
-            <div className="text-lg sm:text-2xl font-bold">{studentStats.completedCourses}</div>
+            <div className="text-lg sm:text-2xl font-bold">{studentStats.completed_courses}</div>
             <div className="text-xs sm:text-sm text-gray-600">Completed</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-3 sm:p-4 text-center">
             <Target className="h-6 sm:h-8 w-6 sm:w-8 mx-auto mb-2 text-orange-500" />
-            <div className="text-lg sm:text-2xl font-bold">{studentStats.currentStreak}</div>
+            <div className="text-lg sm:text-2xl font-bold">{studentStats.current_streak}</div>
             <div className="text-xs sm:text-sm text-gray-600">Day Streak</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-3 sm:p-4 text-center">
             <Calendar className="h-6 sm:h-8 w-6 sm:w-8 mx-auto mb-2 text-purple-500" />
-            <div className="text-lg sm:text-2xl font-bold">{studentStats.totalHours}</div>
+            <div className="text-lg sm:text-2xl font-bold">{studentStats.total_hours}</div>
             <div className="text-xs sm:text-sm text-gray-600">Hours Learned</div>
           </CardContent>
         </Card>
         <Card className="col-span-2 lg:col-span-1">
           <CardContent className="p-3 sm:p-4 text-center">
-            <div className="text-lg sm:text-2xl font-bold text-kogidi-green">{studentStats.averageScore}%</div>
+            <div className="text-lg sm:text-2xl font-bold text-kogidi-green">{Math.round(studentStats.average_score)}%</div>
             <div className="text-xs sm:text-sm text-gray-600">Average Score</div>
           </CardContent>
         </Card>
@@ -127,7 +135,7 @@ const StudentDashboard = () => {
                 <ProgressChart />
               </div>
             </div>
-            
+
             <div className="space-y-6">
               <Card>
                 <CardHeader>
@@ -138,8 +146,8 @@ const StudentDashboard = () => {
                     {upcomingAssignments.map((assignment) => (
                       <div key={assignment.id} className="border-l-4 border-kogidi-green pl-4">
                         <h4 className="font-medium text-sm sm:text-base">{assignment.title}</h4>
-                        <p className="text-xs sm:text-sm text-gray-600">{assignment.course}</p>
-                        <p className="text-xs text-gray-500">Due: {assignment.dueDate}</p>
+                        <p className="text-xs sm:text-sm text-gray-600">{assignment.course_title || 'Assignment'}</p>
+                        <p className="text-xs text-gray-500">Due: {assignment.due_date}</p>
                       </div>
                     ))}
                   </div>
