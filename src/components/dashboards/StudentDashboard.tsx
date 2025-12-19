@@ -9,6 +9,7 @@ import ProgressChart from '@/components/shared/ProgressChart';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuth } from '@/hooks/useAuth';
 import { useDashboardData } from '@/hooks/useDashboardData';
+import { DashboardSkeleton } from '@/components/ui/skeletons';
 import { Mic, BookOpen, Award, Calendar, Target, MessageCircle } from 'lucide-react';
 
 const StudentDashboard = () => {
@@ -33,18 +34,9 @@ const StudentDashboard = () => {
   const upcomingAssignments = dashboardData?.assignments || [];
   const achievements = dashboardData?.achievements || [];
 
-  // Show loading state
+  // Show loading skeleton
   if (isDashboardLoading) {
-    return (
-      <div className="container mx-auto py-8 px-4">
-        <div className="flex justify-center items-center min-h-[400px]">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-kogidi-green mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading your dashboard...</p>
-          </div>
-        </div>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   return (

@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { useAuth } from '@/hooks/useAuth';
 import { useParentDashboard } from '@/hooks/useParentDashboard';
 import { useAppContext } from '@/contexts/AppContext';
+import { DashboardSkeleton } from '@/components/ui/skeletons';
 import { Mic, Users, BookOpen, TrendingUp, Calendar, MessageSquare, Eye, Download, AlertCircle } from 'lucide-react';
 
 const ParentDashboard = () => {
@@ -18,18 +19,9 @@ const ParentDashboard = () => {
 
   const userName = user?.first_name || user?.name?.split(' ')[0] || 'Parent';
 
-  // Show loading state
+  // Show loading skeleton
   if (isLoading) {
-    return (
-      <div className="container mx-auto py-8 px-4">
-        <div className="flex justify-center items-center min-h-[400px]">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-kogidi-green mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading parent dashboard...</p>
-          </div>
-        </div>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   // Get data or defaults
@@ -214,8 +206,8 @@ const ParentDashboard = () => {
                             </div>
                             <div className="text-right">
                               <span className={`px-2 py-1 rounded text-xs ${assignment.status === 'graded' ? 'bg-green-100 text-green-800' :
-                                  assignment.status === 'submitted' ? 'bg-blue-100 text-blue-800' :
-                                    'bg-yellow-100 text-yellow-800'
+                                assignment.status === 'submitted' ? 'bg-blue-100 text-blue-800' :
+                                  'bg-yellow-100 text-yellow-800'
                                 }`}>
                                 {assignment.status}
                               </span>

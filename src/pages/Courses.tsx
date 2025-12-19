@@ -16,6 +16,7 @@ import Layout from '@/components/layout/Layout';
 import CourseCard from '@/components/shared/CourseCard';
 import { useAppContext } from '@/contexts/AppContext';
 import { useAuth } from '@/hooks/useAuth';
+import { Course } from '@/services/dashboardService';
 
 const Courses = () => {
   const { t } = useTranslation();
@@ -23,10 +24,51 @@ const Courses = () => {
   const { isAuthenticated, isLoading } = useAuth();
   const { courses, isLoadingCourses } = useAppContext();
   const [searchQuery, setSearchQuery] = useState('');
-  const [filteredCourses, setFilteredCourses] = useState(courses);
+  const [filteredCourses, setFilteredCourses] = useState<Course[]>([]);
   const [filterLanguage, setFilterLanguage] = useState('all');
   const [filterGrade, setFilterGrade] = useState('all');
   const [filterSubject, setFilterSubject] = useState('all');
+
+  // Extract unique values for filters (moved before conditional returns)
+  const languages = Array.isArray(courses) ? Array.from(new Set(courses.map(course => course.language))) : [];
+  const grades = Array.isArray(courses) ? Array.from(new Set(courses.map(course => course.grade))) : [];
+  const subjects = Array.isArray(courses) ? Array.from(new Set(courses.map(course => course.subject))) : [];
+
+  // Apply filters and search (moved before conditional returns)
+  useEffect(() => {
+    if (!Array.isArray(courses)) {
+      setFilteredCourses([]);
+      return;
+    }
+
+    let filtered = courses;
+
+    // Apply search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(course =>
+        course.title.toLowerCase().includes(query) ||
+        course.description.toLowerCase().includes(query)
+      );
+    }
+
+    // Apply language filter
+    if (filterLanguage && filterLanguage !== 'all') {
+      filtered = filtered.filter(course => course.language === filterLanguage);
+    }
+
+    // Apply grade filter
+    if (filterGrade && filterGrade !== 'all') {
+      filtered = filtered.filter(course => course.grade === filterGrade);
+    }
+
+    // Apply subject filter
+    if (filterSubject && filterSubject !== 'all') {
+      filtered = filtered.filter(course => course.subject === filterSubject);
+    }
+
+    setFilteredCourses(filtered);
+  }, [courses, searchQuery, filterLanguage, filterGrade, filterSubject]);
 
   // Redirect to login if not authenticated
   useEffect(() => {
@@ -81,42 +123,6 @@ const Courses = () => {
       </Layout>
     );
   }
-
-  // Extract unique values for filters
-  const languages = Array.from(new Set(courses.map(course => course.language)));
-  const grades = Array.from(new Set(courses.map(course => course.grade)));
-  const subjects = Array.from(new Set(courses.map(course => course.subject)));
-
-  // Apply filters and search
-  useEffect(() => {
-    let filtered = courses;
-
-    // Apply search filter
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
-      filtered = filtered.filter(course =>
-        course.title.toLowerCase().includes(query) ||
-        course.description.toLowerCase().includes(query)
-      );
-    }
-
-    // Apply language filter
-    if (filterLanguage !== 'all') {
-      filtered = filtered.filter(course => course.language === filterLanguage);
-    }
-
-    // Apply grade filter
-    if (filterGrade !== 'all') {
-      filtered = filtered.filter(course => course.grade === filterGrade);
-    }
-
-    // Apply subject filter
-    if (filterSubject !== 'all') {
-      filtered = filtered.filter(course => course.subject === filterSubject);
-    }
-
-    setFilteredCourses(filtered);
-  }, [searchQuery, filterLanguage, filterGrade, filterSubject, courses]);
 
   // Reset all filters
   const handleResetFilters = () => {

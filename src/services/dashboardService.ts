@@ -21,7 +21,7 @@ export interface DashboardData {
 }
 
 export interface Course {
-    id: string | number;
+    id: number;
     title: string;
     description: string;
     subject: string;

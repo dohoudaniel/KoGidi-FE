@@ -8,7 +8,7 @@ import { useAppContext } from "@/contexts/AppContext";
 import { Download } from "lucide-react";
 
 interface CourseCardProps {
-  id: string;
+  id: number;
   title: string;
   description: string;
   thumbnail: string;
@@ -40,7 +40,7 @@ const CourseCard = ({
 
     // Simulate download
     setTimeout(() => {
-      downloadCourse(id);
+      downloadCourse(id.toString());
       setIsDownloading(false);
     }, 1500);
   };

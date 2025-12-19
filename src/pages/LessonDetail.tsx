@@ -24,10 +24,13 @@ const LessonDetail = () => {
   const { courseId } = useParams();
   const { courses, activateVoiceAssistant } = useAppContext();
   const [showTranscript, setShowTranscript] = useState(false);
-  
-  // Find course by ID
-  const course = courses.find(c => c.id === courseId);
-  
+
+  // Find course by ID - ensure courses is an array and convert courseId to number
+  const course = Array.isArray(courses)
+    ? courses.find(c => c.id === Number(courseId))
+    : undefined;
+
+
   // Mock lesson data
   const lessons = [
     {
@@ -66,7 +69,7 @@ const LessonDetail = () => {
       completed: false
     }
   ];
-  
+
   // Mock transcript text
   const transcriptText = `
     Welcome to this lesson on ${course?.title}. In this video, we'll cover the foundational concepts
@@ -78,11 +81,11 @@ const LessonDetail = () => {
     
     Thank you for watching this introduction. In the next video, we'll dive deeper into specific examples and applications.
   `;
-  
+
   const handleActivateVoiceAssistant = () => {
     activateVoiceAssistant();
   };
-  
+
   if (!course) {
     return (
       <Layout>
@@ -96,7 +99,7 @@ const LessonDetail = () => {
       </Layout>
     );
   }
-  
+
   return (
     <Layout>
       <div className="container mx-auto py-8">
@@ -114,7 +117,7 @@ const LessonDetail = () => {
             </Button>
           </div>
         </div>
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Sidebar */}
           <div className="lg:col-span-1">
@@ -164,7 +167,7 @@ const LessonDetail = () => {
               </Accordion>
             </div>
           </div>
-          
+
           {/* Main Content */}
           <div className="lg:col-span-3">
             <div className="bg-white rounded-lg shadow-sm overflow-hidden mb-6">
@@ -187,14 +190,14 @@ const LessonDetail = () => {
                     </svg>
                   </Button>
                 </div>
-                <img 
-                  src={course.thumbnail} 
-                  alt={course.title} 
-                  className="w-full h-full object-cover opacity-50" 
+                <img
+                  src={course.thumbnail}
+                  alt={course.title}
+                  className="w-full h-full object-cover opacity-50"
                 />
               </div>
             </div>
-            
+
             <Tabs defaultValue="content">
               <TabsList>
                 <TabsTrigger value="content">Lesson Content</TabsTrigger>
@@ -204,7 +207,7 @@ const LessonDetail = () => {
               <TabsContent value="content" className="p-4">
                 <h2 className="text-xl font-semibold mb-4">{lessons[0].title}</h2>
                 <p className="mb-4">
-                  This introductory lesson covers the fundamental concepts of {course.title}. 
+                  This introductory lesson covers the fundamental concepts of {course.title}.
                   Watch the video above to learn more about this topic.
                 </p>
                 <h3 className="text-lg font-medium mb-2">Key Learning Points:</h3>
@@ -215,7 +218,7 @@ const LessonDetail = () => {
                   <li>Preparing for the practice exercises</li>
                 </ul>
                 <p className="mb-4">
-                  After watching this lesson, you should be able to explain the core concepts and 
+                  After watching this lesson, you should be able to explain the core concepts and
                   be ready to move on to the more advanced topics in the next modules.
                 </p>
                 <div className="mt-8 flex gap-4">
@@ -233,8 +236,8 @@ const LessonDetail = () => {
                   <p className="text-muted-foreground mb-4">
                     You haven't added any notes for this lesson yet.
                   </p>
-                  <textarea 
-                    className="w-full p-3 border rounded min-h-[200px]" 
+                  <textarea
+                    className="w-full p-3 border rounded min-h-[200px]"
                     placeholder="Type your notes here..."
                   ></textarea>
                   <div className="mt-4">

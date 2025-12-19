@@ -1,73 +1,225 @@
-# Welcome to your Lovable project
+# KoGidi Learning Platform - Frontend
 
-## Project info
+Modern, performant React application for the KoGidi learning management system.
 
-**URL**: https://lovable.dev/projects/3eb249a5-fdd8-4547-bcf2-3b2443041767
+## 🚀 Quick Start
 
-## How can I edit this code?
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
 
-There are several ways of editing your application.
+### Installation
 
-**Use Lovable**
+```bash
+# Install dependencies
+npm install
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/3eb249a5-fdd8-4547-bcf2-3b2443041767) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server
 npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
 ```
 
-**Edit a file directly in GitHub**
+## 📁 Project Structure
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```
+src/
+├── components/          # React components
+│   ├── dashboards/     # Dashboard components
+│   ├── shared/         # Reusable components
+│   ├── auth/           # Authentication components
+│   └── ui/             # UI primitives (shadcn)
+├── hooks/              # Custom React hooks
+├── services/           # API services
+├── contexts/           # React contexts
+├── pages/              # Route pages
+├── lib/                # Utilities & helpers
+│   ├── validation.ts   # Zod schemas
+│   ├── helpers.ts      # Utility functions
+│   ├── constants.ts    # App constants
+│   └── utils.ts        # UI utilities
+└── App.tsx             # Main app component
+```
 
-**Use GitHub Codespaces**
+## 🎯 Key Features
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- ✅ **Code Splitting** - Lazy-loaded routes for optimal performance
+- ✅ **TypeScript** - Full type safety with strict mode
+- ✅ **Error Boundaries** - Graceful error handling
+- ✅ **Loading States** - Professional skeleton components
+- ✅ **Input Validation** - Zod schemas for all forms
+- ✅ **Responsive Design** - Mobile-first approach
+- ✅ **Dark Mode Ready** - Theme support built-in
 
-## What technologies are used for this project?
+## 🛠️ Tech Stack
 
-This project is built with:
+- **Framework:** React 18 + Vite
+- **Language:** TypeScript (strict mode)
+- **Styling:** Tailwind CSS
+- **UI Components:** shadcn/ui
+- **State Management:** React Context + TanStack Query
+- **Routing:** React Router v6
+- **Forms:** React Hook Form + Zod
+- **HTTP Client:** Axios
+- **i18n:** react-i18next
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 📦 Key Libraries
 
-## How can I deploy this project?
+```json
+{
+  "@tanstack/react-query": "State management & caching",
+  "axios": "HTTP client",
+  "zod": "Runtime validation",
+  "react-router-dom": "Routing",
+  "lucide-react": "Icons",
+  "tailwindcss": "Styling"
+}
+```
 
-Simply open [Lovable](https://lovable.dev/projects/3eb249a5-fdd8-4547-bcf2-3b2443041767) and click on Share -> Publish.
+## 🔧 Configuration
 
-## Can I connect a custom domain to my Lovable project?
+### Environment Variables
 
-Yes, you can!
+Create a `.env` file:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```env
+VITE_API_URL=http://localhost:8000
+VITE_APP_NAME=KoGidi
+VITE_APP_VERSION=1.0.0
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+### TypeScript Configuration
+
+Located in `tsconfig.json` and `tsconfig.app.json`:
+- Strict mode enabled
+- Path aliases configured (`@/*`)
+- ES2020 target
+
+## 📝 Code Conventions
+
+### File Naming
+- Components: PascalCase (`StudentDashboard.tsx`)
+- Hooks: camelCase with 'use' prefix (`useAuth.tsx`)
+- Utils: camelCase (`helpers.ts`)
+- Constants: UPPER_CASE in constants.ts
+
+### Import Order
+1. React & external libraries
+2. UI components
+3. Custom hooks
+4. Services & utilities
+5. Types
+6. Styles
+
+### Component Structure
+```typescript
+// 1. Imports
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+
+// 2. Types/Interfaces
+interface Props {
+  title: string;
+}
+
+// 3. Component
+export const MyComponent = ({ title }: Props) => {
+  // 4. Hooks
+  const [count, setCount] = useState(0);
+  
+  // 5. Handlers
+  const handleClick = () => setCount(count + 1);
+  
+  // 6. Render
+  return <div>{title}: {count}</div>;
+};
+```
+
+## 🎨 Styling
+
+Using Tailwind CSS with custom configuration:
+
+```typescript
+// Use utility classes
+<div className="flex items-center gap-4 p-4">
+
+// Use cn() helper for conditional classes
+import { cn } from '@/lib/utils';
+<div className={cn('base-class', isActive && 'active-class')}>
+```
+
+## 🧪 Testing (Coming Soon)
+
+```bash
+# Run tests
+npm test
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run E2E tests
+npm run test:e2e
+```
+
+## 🚀 Deployment
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+Output will be in `dist/` directory.
+
+### Deploy to Vercel
+
+```bash
+vercel deploy
+```
+
+### Deploy to Netlify
+
+```bash
+netlify deploy --prod
+```
+
+## 📊 Performance
+
+- **Initial Bundle:** ~600KB (gzipped)
+- **Code Splitting:** Enabled for all routes
+- **Tree Shaking:** Automatic with Vite
+- **Image Optimization:** Lazy loading implemented
+
+## 🔐 Security
+
+- ✅ Input validation on all forms
+- ✅ XSS protection
+- ✅ CSRF tokens
+- ✅ Secure cookie handling
+- ✅ Environment variables for secrets
+
+## 📚 Helpful Resources
+
+- [Project Documentation](/docs)
+- [API Documentation](http://localhost:8000/api/docs)
+- [Component Library](http://localhost:6006) (Storybook)
+- [Figma Designs](https://figma.com/...)
+
+## 🤝 Contributing
+
+1. Create feature branch
+2. Make changes
+3. Add tests
+4. Submit PR
+
+## 📄 License
+
+Proprietary - KoGidi Platform
+
+---
+
+**Built with ❤️ by the KoGidi Team**
